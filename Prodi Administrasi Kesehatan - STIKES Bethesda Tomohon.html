@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prodi Administrasi Kesehatan - STIKES Bethesda Tomohon</title>
+<meta name="claude:search" content="Website sederhana program studi Sarjana Administrasi Kesehatan STIKES Bethesda Tomohon. Berisi beranda, profil dan sambutan kaprodi, daftar dosen, berita, informasi PMB, dan kontak, dengan panel admin untuk mengubah teks dan mengunggah foto. Tema merah marun dan emas; konten contoh bersifat placeholder.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: { colors: {
+  maroon: { 50:'#fdf2f2',100:'#fbe3e3',200:'#f5c2c2',600:'#990000',700:'#800000',800:'#660000',900:'#4a0404' },
+  gold: { 400:'#e0b84a', 500:'#c9a227' }
+}}}};
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .page { display: none; }
+  .page.active { display: block; animation: fade .3s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none; } }
+  .nav-btn.active { color: #800000; border-bottom-color: #c9a227; }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- HEADER -->
+<header class="bg-white shadow-sm sticky top-0 z-40">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+    <button onclick="showPage('beranda')" class="flex items-center gap-3 text-left">
+      <img id="site-logo" data-ph="120,120,#800000,LOGO" alt="Logo STIKES" class="w-12 h-12 rounded-full object-cover border-2 border-gold-400">
+      <span>
+        <span id="site-title-main" class="block font-extrabold text-maroon-800 leading-tight">STIKES Bethesda Tomohon</span>
+        <span id="site-title-sub" class="block text-xs text-gray-500">Program Studi Sarjana Administrasi Kesehatan</span>
+      </span>
+    </button>
+    <nav class="hidden md:flex items-center gap-5 text-sm font-semibold">
+      <button data-nav="beranda" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('beranda')">Beranda</button>
+      <button data-nav="profil" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('profil')">Profil</button>
+      <button data-nav="dosen" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('dosen')">Dosen</button>
+      <button data-nav="berita" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('berita')">Berita</button>
+      <button data-nav="pmb" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('pmb')">PMB</button>
+      <button data-nav="kontak" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('kontak')">Kontak</button>
+      <button onclick="openAdmin()" class="bg-maroon-700 hover:bg-maroon-800 text-white px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-lock mr-1"></i>Admin</button>
+    </nav>
+    <button class="md:hidden text-maroon-800 text-xl" aria-label="Menu" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"><i class="fa-solid fa-bars"></i></button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden border-t bg-white px-4 py-2 flex flex-col text-sm font-semibold">
+    <button class="py-2 text-left" onclick="showPage('beranda')">Beranda</button>
+    <button class="py-2 text-left" onclick="showPage('profil')">Profil</button>
+    <button class="py-2 text-left" onclick="showPage('dosen')">Dosen</button>
+    <button class="py-2 text-left" onclick="showPage('berita')">Berita</button>
+    <button class="py-2 text-left" onclick="showPage('pmb')">PMB</button>
+    <button class="py-2 text-left" onclick="showPage('kontak')">Kontak</button>
+    <button class="py-2 text-left text-maroon-700" onclick="openAdmin()"><i class="fa-solid fa-lock mr-1"></i>Admin</button>
+  </div>
+</header>
+
+<main>
+<!-- BERANDA -->
+<section id="page-beranda" class="page active">
+  <div class="relative bg-maroon-800 text-white overflow-hidden">
+    <img id="hero-banner-img" data-ph="1400,600,#660000,Banner Prodi Administrasi Kesehatan" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-40">
+    <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28">
+      <span class="inline-block bg-gold-400 text-maroon-900 text-xs font-bold px-3 py-1 rounded-full mb-4">Terakreditasi &bull; Sarjana (S1)</span>
+      <h1 id="hero-title" class="text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl">Mencetak Administrator Kesehatan yang Profesional, Digital, dan Berintegritas</h1>
+      <p id="hero-desc" class="mt-4 max-w-2xl text-maroon-100 text-base md:text-lg">Program Studi Administrasi Kesehatan STIKES Bethesda Tomohon membekali mahasiswa dengan kompetensi manajemen rumah sakit, mutu layanan, sistem informasi kesehatan, dan kebijakan kesehatan.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <button onclick="showPage('pmb')" class="bg-gold-400 hover:bg-gold-500 text-maroon-900 font-bold px-6 py-3 rounded-xl shadow">Daftar Sekarang</button>
+        <button onclick="showPage('profil')" class="bg-white/10 hover:bg-white/20 border border-white/40 px-6 py-3 rounded-xl font-semibold">Kenali Prodi Kami</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 -mt-8 relative grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div class="text-2xl font-extrabold text-maroon-700">S1</div><div class="text-xs text-gray-500">Jenjang</div></div>
+    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div class="text-2xl font-extrabold text-maroon-700">8 Smt</div><div class="text-xs text-gray-500">Masa Studi</div></div>
+    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div class="text-2xl font-extrabold text-maroon-700">144 SKS</div><div class="text-xs text-gray-500">Beban Studi</div></div>
+    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div class="text-2xl font-extrabold text-maroon-700">S.Adm.Kes</div><div class="text-xs text-gray-500">Gelar Lulusan</div></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 py-14">
+    <h2 class="text-2xl font-extrabold text-maroon-800 mb-6">Mengapa Adminkes Bethesda?</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100"><i class="fa-solid fa-hospital text-2xl text-maroon-700 mb-3"></i><h3 class="font-bold mb-1">Praktik di Rumah Sakit</h3><p class="text-sm text-gray-600">Kerja sama dengan RS dan Puskesmas untuk praktik lapangan dan magang manajemen.</p></div>
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100"><i class="fa-solid fa-laptop-medical text-2xl text-maroon-700 mb-3"></i><h3 class="font-bold mb-1">Sistem Informasi Kesehatan</h3><p class="text-sm text-gray-600">Pembelajaran SIMRS, rekam medis elektronik, dan analisis data kesehatan.</p></div>
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100"><i class="fa-solid fa-hand-holding-heart text-2xl text-maroon-700 mb-3"></i><h3 class="font-bold mb-1">Nilai Kristiani & Pelayanan</h3><p class="text-sm text-gray-600">Pendidikan berkarakter yang menekankan integritas dan pelayanan kepada sesama.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section id="page-profil" class="page">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Profil Program Studi</h2>
+    <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row gap-8">
+      <div class="w-full md:w-64 flex-shrink-0 text-center">
+        <img id="dosen-img-1" data-ph="300,350,#800000,Foto Kaprodi" alt="Kaprodi Adminkes" class="w-full rounded-2xl shadow-md object-cover mb-3">
+        <h4 id="kaprodi-name" class="font-bold text-maroon-800 text-lg">Ns. / Dr. Nama Kaprodi, M.Kes.</h4>
+        <p id="kaprodi-role" class="text-xs text-gray-500">Ketua Program Studi Administrasi Kesehatan</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-maroon-700 mb-3">Sambutan Ketua Program Studi</h3>
+        <p id="sambutan-text" class="text-gray-700 leading-relaxed">Selamat datang di website Program Studi Sarjana Administrasi Kesehatan STIKES Bethesda Tomohon. Kami berkomitmen menyiapkan lulusan yang kompeten mengelola organisasi dan pelayanan kesehatan, menguasai teknologi informasi, serta memiliki integritas dan jiwa pelayanan. Kami mengundang Anda untuk bergabung dan bertumbuh bersama kami.</p>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6 mt-8">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+        <h3 class="font-bold text-maroon-700 mb-2"><i class="fa-solid fa-eye mr-2"></i>Visi</h3>
+        <p class="text-sm text-gray-700">Menjadi program studi administrasi kesehatan yang unggul, inovatif, dan berlandaskan nilai pelayanan Kristiani di tingkat nasional pada tahun 2030.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+        <h3 class="font-bold text-maroon-700 mb-2"><i class="fa-solid fa-bullseye mr-2"></i>Misi</h3>
+        <ul class="text-sm text-gray-700 list-disc ml-5 space-y-1">
+          <li>Menyelenggarakan pendidikan administrasi kesehatan yang bermutu.</li>
+          <li>Melaksanakan penelitian dan pengabdian kepada masyarakat di bidang manajemen kesehatan.</li>
+          <li>Membangun kemitraan dengan fasilitas pelayanan kesehatan.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-xs text-gray-400 mt-4">Catatan: teks visi dan misi di atas adalah contoh, silakan sesuaikan dengan dokumen resmi prodi.</p>
+  </div>
+</section>
+
+<!-- DOSEN -->
+<section id="page-dosen" class="page">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Dosen Program Studi</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Dosen Card 1 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
+        <img id="dosen-img-2" data-ph="250,250,#800000,Foto Dosen 1" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
+        <h4 id="dosen-name-1" class="font-bold text-gray-900 text-lg">Nama Dosen 1, S.KM., M.Kes.</h4>
+        <p id="dosen-nidn-1" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345601</p>
+        <p id="dosen-expert-1" class="text-sm text-gray-600 mb-4">Keahlian: Manajemen Rumah Sakit & Mutu Pelayanan</p>
+        <div class="flex justify-center gap-2">
+          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
+          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
+        </div>
+      </div>
+      <!-- Dosen Card 2 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
+        <img id="dosen-img-3" data-ph="250,250,#660000,Foto Dosen 2" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
+        <h4 id="dosen-name-2" class="font-bold text-gray-900 text-lg">Nama Dosen 2, S.Kes., M.ARS.</h4>
+        <p id="dosen-nidn-2" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345602</p>
+        <p id="dosen-expert-2" class="text-sm text-gray-600 mb-4">Keahlian: Sistem Informasi Kesehatan (SIMRS)</p>
+        <div class="flex justify-center gap-2">
+          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
+          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
+        </div>
+      </div>
+      <!-- Dosen Card 3 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
+        <img id="dosen-img-4" data-ph="250,250,#4a0404,Foto Dosen 3" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
+        <h4 id="dosen-name-3" class="font-bold text-gray-900 text-lg">Nama Dosen 3, S.E., M.M.</h4>
+        <p id="dosen-nidn-3" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345603</p>
+        <p id="dosen-expert-3" class="text-sm text-gray-600 mb-4">Keahlian: Pembiayaan & Kebijakan Kesehatan</p>
+        <div class="flex justify-center gap-2">
+          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
+          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-xs text-gray-400 mt-4">Nama, NIDN, dan foto dosen adalah contoh (placeholder).</p>
+  </div>
+</section>
+
+<!-- BERITA -->
+<section id="page-berita" class="page">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Berita & Pengumuman</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Berita 1 -->
+      <article class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
+        <img id="gallery-img-1" data-ph="600,400,#800000,Kuliah Umum SIMRS" alt="Berita 1" class="w-full h-48 object-cover">
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+            <span id="news-tag-1" class="bg-maroon-50 text-maroon-700 font-semibold px-2.5 py-0.5 rounded-full">Akademik</span>
+            <span id="news-date-1">&bull; 12 Des 2026</span>
+          </div>
+          <h3 id="news-title-1" class="text-lg font-bold text-gray-900 mb-2 hover:text-maroon-700 transition">Kuliah Umum Transformasi Digital & Implementasi SIMRS di Era 5.0</h3>
+          <p id="news-desc-1" class="text-sm text-gray-600 mb-4 flex-grow">Prodi Adminkes menghadirkan praktisi RS Bethesda Tomohon untuk berbagi pengalaman tata kelola rekam medis elektronik.</p>
+          <span class="text-maroon-700 font-semibold text-sm">STIKES Bethesda Tomohon</span>
+        </div>
+      </article>
+      <!-- Berita 2 -->
+      <article class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
+        <img id="gallery-img-2" data-ph="600,400,#660000,Pengabdian Masyarakat" alt="Berita 2" class="w-full h-48 object-cover">
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+            <span id="news-tag-2" class="bg-gold-400/20 text-maroon-800 font-semibold px-2.5 py-0.5 rounded-full">PkM</span>
+            <span id="news-date-2">&bull; 04 Des 2026</span>
+          </div>
+          <h3 id="news-title-2" class="text-lg font-bold text-gray-900 mb-2 hover:text-maroon-700 transition">Pendampingan Manajemen Administrasi Puskesmas di Kota Tomohon</h3>
+          <p id="news-desc-2" class="text-sm text-gray-600 mb-4 flex-grow">Dosen dan mahasiswa semester akhir melaksanakan pendampingan mutu layanan serta pelaporan data kesehatan masyarakat.</p>
+          <span class="text-maroon-700 font-semibold text-sm">HIMA Adminkes</span>
+        </div>
+      </article>
+      <!-- Berita 3 -->
+      <article class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
+        <img id="gallery-img-3" data-ph="600,400,#4a0404,PMB Gelombang Baru" alt="Berita 3" class="w-full h-48 object-cover">
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+            <span id="news-tag-3" class="bg-green-100 text-green-800 font-semibold px-2.5 py-0.5 rounded-full">Pengumuman</span>
+            <span id="news-date-3">&bull; 01 Des 2026</span>
+          </div>
+          <h3 id="news-title-3" class="text-lg font-bold text-gray-900 mb-2 hover:text-maroon-700 transition">Pembukaan Pendaftaran Mahasiswa Baru (PMB) TA 2027/2028</h3>
+          <p id="news-desc-3" class="text-sm text-gray-600 mb-4 flex-grow">Telah dibuka pendaftaran jalur reguler, prestasi, dan beasiswa KIP-Kuliah untuk Program Sarjana Administrasi Kesehatan.</p>
+          <button onclick="showPage('pmb')" class="text-maroon-700 font-semibold text-sm text-left hover:underline">Cek Persyaratan &rarr;</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PMB -->
+<section id="page-pmb" class="page">
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Penerimaan Mahasiswa Baru</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+        <h3 class="font-bold text-maroon-700 mb-3"><i class="fa-solid fa-list-check mr-2"></i>Persyaratan</h3>
+        <ul class="text-sm text-gray-700 list-disc ml-5 space-y-1">
+          <li>Lulusan SMA/SMK/MA sederajat</li>
+          <li>Fotokopi ijazah / SKL dan rapor</li>
+          <li>Fotokopi KTP dan Kartu Keluarga</li>
+          <li>Pas foto terbaru 3x4</li>
+          <li>Mengisi formulir pendaftaran</li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+        <h3 class="font-bold text-maroon-700 mb-3"><i class="fa-solid fa-route mr-2"></i>Jalur Pendaftaran</h3>
+        <ul class="text-sm text-gray-700 space-y-2">
+          <li><span class="font-semibold">Reguler</span> &ndash; seleksi berdasarkan tes dan nilai rapor.</li>
+          <li><span class="font-semibold">Prestasi</span> &ndash; untuk calon dengan prestasi akademik/non-akademik.</li>
+          <li><span class="font-semibold">Beasiswa KIP-Kuliah</span> &ndash; bagi yang memenuhi kriteria.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bg-maroon-50 border border-maroon-200 rounded-2xl p-6 mt-6 text-sm text-maroon-900">
+      Untuk jadwal, biaya, dan formulir resmi, hubungi admin PMB melalui WhatsApp <strong class="contact-wa">+62 812-3456-7890</strong> atau email <strong class="contact-email">adminkes@stikesbethesdatomohon.ac.id</strong>.
+      <p class="text-xs text-maroon-700 mt-2">Persyaratan di atas adalah contoh; sesuaikan dengan ketentuan resmi kampus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="page-kontak" class="page">
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Kontak Kami</h2>
+    <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8 space-y-4 text-sm">
+      <p><i class="fa-solid fa-location-dot w-6 text-maroon-700"></i> STIKES Bethesda Tomohon, Kota Tomohon, Sulawesi Utara</p>
+      <p><i class="fa-brands fa-whatsapp w-6 text-maroon-700"></i> <span class="contact-wa">+62 812-3456-7890</span></p>
+      <p><i class="fa-solid fa-envelope w-6 text-maroon-700"></i> <span class="contact-email">adminkes@stikesbethesdatomohon.ac.id</span></p>
+      <p><i class="fa-regular fa-clock w-6 text-maroon-700"></i> Senin &ndash; Jumat, 08.00 &ndash; 16.00 WITA</p>
+    </div>
+    <p class="text-xs text-gray-400 mt-4">Alamat dan kontak adalah contoh; perbarui lewat panel admin atau ubah langsung di kode.</p>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-maroon-900 text-maroon-100 mt-10">
+  <div class="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-2 gap-4 text-sm">
+    <div>
+      <p class="font-bold text-white">STIKES Bethesda Tomohon</p>
+      <p>Program Studi Sarjana Administrasi Kesehatan</p>
+    </div>
+    <div class="md:text-right">
+      <p><i class="fa-brands fa-whatsapp mr-1"></i><span class="contact-wa">+62 812-3456-7890</span></p>
+      <p><i class="fa-solid fa-envelope mr-1"></i><span class="contact-email">adminkes@stikesbethesdatomohon.ac.id</span></p>
+    </div>
+  </div>
+  <div class="text-center text-xs text-maroon-200 border-t border-white/10 py-3">&copy; 2026 Prodi Administrasi Kesehatan STIKES Bethesda Tomohon</div>
+</footer>
+
+<!-- MODAL ADMIN -->
+<div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-start md:items-center justify-center p-3 overflow-y-auto">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl my-4 relative">
+    <button onclick="closeAdmin()" aria-label="Tutup" class="absolute top-3 right-4 text-gray-400 hover:text-gray-700 text-xl z-10"><i class="fa-solid fa-xmark"></i></button>
+
+    <!-- LOGIN -->
+    <div id="admin-login-view" class="p-8">
+      <h3 class="text-xl font-extrabold text-maroon-800 mb-1">Login Admin</h3>
+      <p class="text-xs text-gray-500 mb-4">Masukkan kata sandi untuk mengedit teks dan foto website.</p>
+      <input type="password" id="admin-password" placeholder="Kata sandi" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm mb-3" onkeydown="if(event.key==='Enter')loginAdmin()">
+      <button onclick="loginAdmin()" class="w-full bg-maroon-700 hover:bg-maroon-800 text-white font-bold py-2.5 rounded-xl text-sm">Masuk</button>
+    </div>
+
+    <!-- DASHBOARD ADMIN (UPLOAD FOTO & EDIT TEKS) -->
+    <div id="admin-dashboard-view" class="hidden p-6 space-y-5">
+      <div class="flex flex-wrap justify-between items-center gap-2 bg-green-50 border border-green-200 p-3 rounded-xl mr-8">
+        <span class="text-sm text-green-800 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i> Mode Editor Penuh Aktif</span>
+        <button onclick="logoutAdmin()" class="text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg font-bold">Logout</button>
+      </div>
+
+      <!-- Tab Navigasi Admin -->
+      <div class="flex flex-wrap gap-1.5 border-b border-gray-200 pb-3">
+        <button onclick="switchAdminTab('beranda')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-maroon-700 text-white" data-tab="beranda"><i class="fa-solid fa-house mr-1"></i>Logo & Banner</button>
+        <button onclick="switchAdminTab('pengumuman')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="pengumuman"><i class="fa-solid fa-bullhorn mr-1"></i>Berita & Galeri</button>
+        <button onclick="switchAdminTab('dosen')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="dosen"><i class="fa-solid fa-chalkboard-user mr-1"></i>Profil & Dosen</button>
+        <button onclick="switchAdminTab('kontak')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="kontak"><i class="fa-solid fa-address-book mr-1"></i>PMB & Kontak</button>
+      </div>
+
+      <!-- ADMIN TAB 1: LOGO & BANNER -->
+      <div id="admin-tab-beranda" class="admin-tab-content space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-3 bg-gray-50 rounded-xl border">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Upload Logo STIKES (Header)</label>
+            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'site-logo')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-maroon-700 file:text-white">
+          </div>
+          <div class="p-3 bg-gray-50 rounded-xl border">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Upload Hero Banner Utama</label>
+            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'hero-banner-img')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-maroon-700 file:text-white">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Judul Header Utama</label>
+          <input type="text" id="edit-site-title-main" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Sub-judul Header</label>
+          <input type="text" id="edit-site-title-sub" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Judul Utama Hero Banner</label>
+          <input type="text" id="edit-hero-title" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Deskripsi Hero Banner</label>
+          <textarea id="edit-hero-desc" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"></textarea>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: BERITA, PENGUMUMAN & GALERI -->
+      <div id="admin-tab-pengumuman" class="admin-tab-content hidden space-y-4">
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 1</h5>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'gallery-img-1')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <input type="text" id="edit-news-title-1" placeholder="Judul Berita 1" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-news-desc-1" rows="2" placeholder="Isi ringkas berita 1" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 2</h5>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'gallery-img-2')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <input type="text" id="edit-news-title-2" placeholder="Judul Berita 2" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-news-desc-2" rows="2" placeholder="Isi ringkas berita 2" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 3</h5>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'gallery-img-3')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <input type="text" id="edit-news-title-3" placeholder="Judul Berita 3" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-news-desc-3" rows="2" placeholder="Isi ringkas berita 3" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 3: PROFIL & DOSEN -->
+      <div id="admin-tab-dosen" class="admin-tab-content hidden space-y-4">
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Sambutan & Foto Kaprodi</h5>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'dosen-img-1')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <input type="text" id="edit-kaprodi-name" placeholder="Nama Kaprodi" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-sambutan-text" rows="3" placeholder="Uraian Sambutan" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 1</h5>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'dosen-img-2')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="edit-dosen-name-1" placeholder="Nama Dosen 1" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            <input type="text" id="edit-dosen-nidn-1" placeholder="NIDN Dosen 1" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          </div>
+          <input type="text" id="edit-dosen-expert-1" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 2</h5>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'dosen-img-3')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="edit-dosen-name-2" placeholder="Nama Dosen 2" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            <input type="text" id="edit-dosen-nidn-2" placeholder="NIDN Dosen 2" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          </div>
+          <input type="text" id="edit-dosen-expert-2" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 3</h5>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'dosen-img-4')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="edit-dosen-name-3" placeholder="Nama Dosen 3" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            <input type="text" id="edit-dosen-nidn-3" placeholder="NIDN Dosen 3" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          </div>
+          <input type="text" id="edit-dosen-expert-3" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 4: PMB & KONTAK -->
+      <div id="admin-tab-kontak" class="admin-tab-content hidden space-y-3">
+        <p class="text-xs text-gray-500">Perbarui informasi kontak yang tampil di halaman PMB, Kontak, dan footer.</p>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Nomor WhatsApp Admin (Info/Footer)</label>
+          <input type="text" id="edit-contact-wa" value="+62 812-3456-7890" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Email Resmi Prodi</label>
+          <input type="text" id="edit-contact-email" value="adminkes@stikesbethesdatomohon.ac.id" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+        </div>
+      </div>
+
+      <!-- Tombol Simpan Semua -->
+      <button onclick="saveTextChanges()" class="w-full bg-maroon-700 hover:bg-maroon-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">
+        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Semua Perubahan Teks
+      </button>
+      <p class="text-[11px] text-gray-400">Perubahan tersimpan di browser ini saja (tidak terlihat oleh pengunjung lain).</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-lg text-sm font-semibold text-white shadow-lg"></div>
+
+<script>
+  // Kata sandi disimpan sebagai hash SHA-256 (bukan teks asli)
+  const ADMIN_HASH = 'c379359d458ebd9f4c6b63673bffaea391269efdd5d937c2156bcc729aafbaba';
+  async function sha256(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  const STORE_KEY = 'adminkes-bethesda-v1';
+  const TEXT_IDS = ['site-title-main','site-title-sub','hero-title','hero-desc','kaprodi-name','sambutan-text',
+    'news-title-1','news-desc-1','news-title-2','news-desc-2','news-title-3','news-desc-3',
+    'dosen-name-1','dosen-nidn-1','dosen-expert-1','dosen-name-2','dosen-nidn-2','dosen-expert-2',
+    'dosen-name-3','dosen-nidn-3','dosen-expert-3'];
+  const IMG_IDS = ['site-logo','hero-banner-img','dosen-img-1','dosen-img-2','dosen-img-3','dosen-img-4',
+    'gallery-img-1','gallery-img-2','gallery-img-3'];
+
+  // Gambar placeholder (SVG inline, karena gambar dari situs luar tidak dimuat)
+  function ph(w, h, c, t) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><rect width='100%' height='100%' fill='${c}'/><text x='50%' y='50%' fill='#ffffff' font-family='sans-serif' font-size='${Math.max(12, Math.round(w/14))}' text-anchor='middle' dominant-baseline='middle'>${t}</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  document.querySelectorAll('img[data-ph]').forEach(img => {
+    const [w, h, c, ...t] = img.dataset.ph.split(',');
+    img.src = ph(w, h, c, t.join(','));
+  });
+
+  // Navigasi halaman
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById('page-' + name);
+    if (el) el.classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
+    document.getElementById('mobile-menu').classList.add('hidden');
+    window.scrollTo({ top: 0 });
+  }
+  showPage('beranda');
+
+  // Toast
+  let toastTimer;
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-lg text-sm font-semibold text-white shadow-lg ' + (type === 'error' ? 'bg-red-600' : 'bg-green-600');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
+  }
+
+  // Admin: buka / tutup / login
+  let isAdmin = false;
+  function openAdmin() {
+    document.getElementById('mobile-menu').classList.add('hidden');
+    document.getElementById('admin-modal').classList.remove('hidden');
+    renderAdminView();
+  }
+  function closeAdmin() { document.getElementById('admin-modal').classList.add('hidden'); }
+  function renderAdminView() {
+    document.getElementById('admin-login-view').classList.toggle('hidden', isAdmin);
+    document.getElementById('admin-dashboard-view').classList.toggle('hidden', !isAdmin);
+    if (isAdmin) populateAdminFields();
+  }
+  async function loginAdmin() {
+    const pw = document.getElementById('admin-password');
+    let ok = false;
+    try { ok = (await sha256(pw.value)) === ADMIN_HASH; } catch (e) {}
+    if (ok) {
+      isAdmin = true; pw.value = '';
+      renderAdminView();
+      showToast('Login berhasil', 'success');
+    } else {
+      pw.value = '';
+      showToast('Kata sandi salah', 'error');
+    }
+  }
+  function logoutAdmin() { isAdmin = false; renderAdminView(); showToast('Anda telah logout', 'success'); }
+
+  function switchAdminTab(tabName) {
+    document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+    const target = document.getElementById('admin-tab-' + tabName);
+    if (target) target.classList.remove('hidden');
+
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      if (btn.dataset.tab === tabName) {
+        btn.className = 'admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-maroon-700 text-white';
+      } else {
+        btn.className = 'admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50';
+      }
+    });
+  }
+
+  function setContact(wa, email) {
+    document.querySelectorAll('.contact-wa').forEach(e => e.textContent = wa);
+    document.querySelectorAll('.contact-email').forEach(e => e.textContent = email);
+  }
+
+  function populateAdminFields() {
+    // Header & Hero
+    document.getElementById('edit-site-title-main').value = document.getElementById('site-title-main').textContent.trim();
+    document.getElementById('edit-site-title-sub').value = document.getElementById('site-title-sub').textContent.trim();
+    document.getElementById('edit-hero-title').value = document.getElementById('hero-title').textContent.trim();
+    document.getElementById('edit-hero-desc').value = document.getElementById('hero-desc').textContent.trim();
+
+    // Berita & Pengumuman
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById(`edit-news-title-${i}`).value = document.getElementById(`news-title-${i}`).textContent.trim();
+      document.getElementById(`edit-news-desc-${i}`).value = document.getElementById(`news-desc-${i}`).textContent.trim();
+    }
+
+    // Kaprodi & Dosen
+    document.getElementById('edit-kaprodi-name').value = document.getElementById('kaprodi-name').textContent.trim();
+    document.getElementById('edit-sambutan-text').value = document.getElementById('sambutan-text').textContent.trim();
+    for (let d = 1; d <= 3; d++) {
+      document.getElementById(`edit-dosen-name-${d}`).value = document.getElementById(`dosen-name-${d}`).textContent.trim();
+      document.getElementById(`edit-dosen-nidn-${d}`).value = document.getElementById(`dosen-nidn-${d}`).textContent.trim();
+      document.getElementById(`edit-dosen-expert-${d}`).value = document.getElementById(`dosen-expert-${d}`).textContent.trim();
+    }
+
+    // Kontak
+    document.getElementById('edit-contact-wa').value = document.querySelector('.contact-wa').textContent.trim();
+    document.getElementById('edit-contact-email').value = document.querySelector('.contact-email').textContent.trim();
+  }
+
+  // Penyimpanan di browser (opsional, aman jika gagal)
+  function persist() {
+    try {
+      const data = { text: {}, img: {}, wa: document.querySelector('.contact-wa').textContent, email: document.querySelector('.contact-email').textContent };
+      TEXT_IDS.forEach(id => data.text[id] = document.getElementById(id).textContent);
+      IMG_IDS.forEach(id => { const s = document.getElementById(id).src; if (s.startsWith('data:image/') && !s.startsWith('data:image/svg+xml')) data.img[id] = s; });
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) { return false; }
+  }
+  function restore() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      Object.entries(data.text || {}).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.textContent = v; });
+      Object.entries(data.img || {}).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.src = v; });
+      if (data.wa && data.email) setContact(data.wa, data.email);
+    } catch (e) {}
+  }
+  restore();
+
+  // Upload & Ganti Gambar secara langsung
+  function handleImageUpload(event, targetElementId) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const imgElement = document.getElementById(targetElementId);
+      if (imgElement) {
+        imgElement.src = e.target.result;
+        const ok = persist();
+        showToast(ok ? 'Foto berhasil diperbarui!' : 'Foto diperbarui (belum bisa disimpan permanen, file terlalu besar)', ok ? 'success' : 'error');
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Simpan Semua Perubahan Teks Web
+  function saveTextChanges() {
+    // Header & Hero
+    document.getElementById('site-title-main').textContent = document.getElementById('edit-site-title-main').value;
+    document.getElementById('site-title-sub').textContent = document.getElementById('edit-site-title-sub').value;
+    document.getElementById('hero-title').textContent = document.getElementById('edit-hero-title').value;
+    document.getElementById('hero-desc').textContent = document.getElementById('edit-hero-desc').value;
+
+    // Berita & Pengumuman
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById(`news-title-${i}`).textContent = document.getElementById(`edit-news-title-${i}`).value;
+      document.getElementById(`news-desc-${i}`).textContent = document.getElementById(`edit-news-desc-${i}`).value;
+    }
+
+    // Kaprodi & Dosen
+    document.getElementById('kaprodi-name').textContent = document.getElementById('edit-kaprodi-name').value;
+    document.getElementById('sambutan-text').textContent = document.getElementById('edit-sambutan-text').value;
+    for (let d = 1; d <= 3; d++) {
+      document.getElementById(`dosen-name-${d}`).textContent = document.getElementById(`edit-dosen-name-${d}`).value;
+      document.getElementById(`dosen-nidn-${d}`).textContent = document.getElementById(`edit-dosen-nidn-${d}`).value;
+      document.getElementById(`dosen-expert-${d}`).textContent = document.getElementById(`edit-dosen-expert-${d}`).value;
+    }
+
+    // Kontak
+    setContact(document.getElementById('edit-contact-wa').value, document.getElementById('edit-contact-email').value);
+
+    persist();
+    showToast('Semua perubahan konten berhasil disimpan!', 'success');
+  }
+</script>
+</body>
+</html>
