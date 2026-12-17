@@ -220,22 +220,25 @@ tailwind.config = { theme: { extend: { colors: {
     <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Penerimaan Mahasiswa Baru</h2>
     <div class="grid md:grid-cols-2 gap-6">
       <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
-        <h3 class="font-bold text-maroon-700 mb-3"><i class="fa-solid fa-list-check mr-2"></i>Persyaratan</h3>
-        <ul class="text-sm text-gray-700 list-disc ml-5 space-y-1">
-          <li>Lulusan SMA/SMK/MA sederajat</li>
-          <li>Fotokopi ijazah / SKL dan rapor</li>
-          <li>Fotokopi KTP dan Kartu Keluarga</li>
-          <li>Pas foto terbaru 3x4</li>
-          <li>Mengisi formulir pendaftaran</li>
-        </ul>
+        <h3 class="font-bold text-maroon-700 mb-2"><i class="fa-solid fa-list-check mr-2"></i>Persyaratan</h3>
+        <p id="pmb-syarat-intro" class="text-sm text-gray-600 mb-3">Calon mahasiswa wajib menyiapkan berkas berikut:</p>
+        <ul id="pmb-syarat-list" class="text-sm text-gray-700 list-disc ml-5 space-y-1"></ul>
       </div>
       <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
-        <h3 class="font-bold text-maroon-700 mb-3"><i class="fa-solid fa-route mr-2"></i>Jalur Pendaftaran</h3>
-        <ul class="text-sm text-gray-700 space-y-2">
-          <li><span class="font-semibold">Reguler</span> &ndash; seleksi berdasarkan tes dan nilai rapor.</li>
-          <li><span class="font-semibold">Prestasi</span> &ndash; untuk calon dengan prestasi akademik/non-akademik.</li>
-          <li><span class="font-semibold">Beasiswa KIP-Kuliah</span> &ndash; bagi yang memenuhi kriteria.</li>
-        </ul>
+        <h3 class="font-bold text-maroon-700 mb-2"><i class="fa-solid fa-route mr-2"></i>Jalur Pendaftaran</h3>
+        <p id="pmb-jalur-intro" class="text-sm text-gray-600 mb-3">Tersedia beberapa jalur seleksi yang dapat dipilih:</p>
+        <ul id="pmb-jalur-list" class="text-sm text-gray-700 space-y-2"></ul>
+      </div>
+    </div>
+
+    <!-- BROSUR PMB -->
+    <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 mt-6 grid md:grid-cols-2 gap-6 items-center">
+      <img id="brosur-img" data-ph="600,800,#800000,Foto Brosur PMB" alt="Brosur PMB" class="w-full max-h-[480px] object-contain rounded-xl bg-gray-50 border">
+      <div>
+        <h3 class="font-bold text-maroon-700 text-xl mb-2"><i class="fa-solid fa-file-lines mr-2"></i>Brosur PMB</h3>
+        <p id="brosur-desc" class="text-sm text-gray-600 mb-4">Unduh brosur untuk melihat informasi lengkap pendaftaran, biaya, dan jadwal seleksi.</p>
+        <a id="brosur-download-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="return onBrosurClick(event)" class="inline-block bg-maroon-700 hover:bg-maroon-800 text-white font-bold px-5 py-3 rounded-xl shadow text-sm"><i class="fa-solid fa-download mr-2"></i>Download Brosur</a>
+        <p id="brosur-file-info" class="text-xs text-gray-400 mt-2"></p>
       </div>
     </div>
     <div class="bg-maroon-50 border border-maroon-200 rounded-2xl p-6 mt-6 text-sm text-maroon-900">
@@ -394,7 +397,32 @@ tailwind.config = { theme: { extend: { colors: {
 
       <!-- ADMIN TAB 4: PMB & KONTAK -->
       <div id="admin-tab-kontak" class="admin-tab-content hidden space-y-3">
-        <p class="text-xs text-gray-500">Perbarui informasi kontak yang tampil di halaman PMB, Kontak, dan footer.</p>
+        <p class="text-xs text-gray-500">Perbarui uraian PMB, brosur, dan informasi kontak yang tampil di website.</p>
+
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Persyaratan Pendaftaran</h5>
+          <input type="text" id="edit-pmb-syarat-intro" placeholder="Kalimat pengantar persyaratan" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-pmb-syarat" rows="5" placeholder="Satu persyaratan per baris" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          <p class="text-[11px] text-gray-400">Tulis satu persyaratan per baris.</p>
+        </div>
+
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Jalur Pendaftaran</h5>
+          <input type="text" id="edit-pmb-jalur-intro" placeholder="Kalimat pengantar jalur pendaftaran" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-pmb-jalur" rows="5" placeholder="Nama jalur | uraian" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          <p class="text-[11px] text-gray-400">Satu jalur per baris dengan format: <code>Nama jalur | uraian</code></p>
+        </div>
+
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Brosur PMB</h5>
+          <label class="block text-xs font-semibold text-gray-700">Foto brosur (tampil di halaman PMB)</label>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'brosur-img')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <label class="block text-xs font-semibold text-gray-700 pt-1">Link download brosur</label>
+          <input type="text" id="edit-brosur-url" placeholder="https://drive.google.com/... (link PDF brosur)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <p class="text-[11px] text-gray-400">Unggah PDF brosur ke Google Drive/hosting (akses &quot;siapa saja dengan link&quot;), lalu tempel link-nya di sini. Tombol Download akan membuka link tersebut.</p>
+          <textarea id="edit-brosur-desc" rows="2" placeholder="Keterangan di samping brosur" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">Nomor WhatsApp Admin (Info/Footer)</label>
           <input type="text" id="edit-contact-wa" value="+62 812-3456-7890" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
@@ -428,9 +456,23 @@ tailwind.config = { theme: { extend: { colors: {
   const TEXT_IDS = ['site-title-main','site-title-sub','hero-title','hero-desc','kaprodi-name','sambutan-text',
     'news-title-1','news-desc-1','news-title-2','news-desc-2','news-title-3','news-desc-3',
     'dosen-name-1','dosen-nidn-1','dosen-expert-1','dosen-name-2','dosen-nidn-2','dosen-expert-2',
-    'dosen-name-3','dosen-nidn-3','dosen-expert-3'];
+    'dosen-name-3','dosen-nidn-3','dosen-expert-3','pmb-syarat-intro','pmb-jalur-intro','brosur-desc'];
   const IMG_IDS = ['site-logo','hero-banner-img','dosen-img-1','dosen-img-2','dosen-img-3','dosen-img-4',
-    'gallery-img-1','gallery-img-2','gallery-img-3'];
+    'gallery-img-1','gallery-img-2','gallery-img-3','brosur-img'];
+  // Link download brosur untuk SEMUA pengunjung: isi di sini (contoh: 'https://drive.google.com/file/d/XXXX/view').
+  // Link yang diisi lewat panel admin hanya tersimpan di browser admin sendiri.
+  const DEFAULT_BROSUR_URL = 'https://drive.google.com/drive/folders/19jpcF_vmOlRXxf4yCjFJmC5Q0u4OcTMj?usp=drive_link';
+
+  // Data PMB (persyaratan & jalur) dan file brosur
+  let PMB = {
+    syarat: ['Lulusan SMA/SMK/MA sederajat', 'Fotokopi ijazah / SKL dan rapor', 'Fotokopi KTP dan Kartu Keluarga', 'Pas foto terbaru 3x4', 'Mengisi formulir pendaftaran'],
+    jalur: [
+      { n: 'Reguler', d: 'seleksi berdasarkan tes dan nilai rapor.' },
+      { n: 'Prestasi', d: 'untuk calon dengan prestasi akademik/non-akademik.' },
+      { n: 'Beasiswa KIP-Kuliah', d: 'bagi yang memenuhi kriteria.' }
+    ]
+  };
+  let brosurUrl = DEFAULT_BROSUR_URL;
 
   // Gambar placeholder (SVG inline, karena gambar dari situs luar tidak dimuat)
   function ph(w, h, c, t) {
@@ -532,15 +574,66 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`edit-dosen-expert-${d}`).value = document.getElementById(`dosen-expert-${d}`).textContent.trim();
     }
 
+    // PMB
+    document.getElementById('edit-pmb-syarat-intro').value = document.getElementById('pmb-syarat-intro').textContent.trim();
+    document.getElementById('edit-pmb-syarat').value = PMB.syarat.join('\n');
+    document.getElementById('edit-pmb-jalur-intro').value = document.getElementById('pmb-jalur-intro').textContent.trim();
+    document.getElementById('edit-pmb-jalur').value = PMB.jalur.map(j => j.n + ' | ' + j.d).join('\n');
+    document.getElementById('edit-brosur-desc').value = document.getElementById('brosur-desc').textContent.trim();
+    document.getElementById('edit-brosur-url').value = brosurUrl;
+
     // Kontak
     document.getElementById('edit-contact-wa').value = document.querySelector('.contact-wa').textContent.trim();
     document.getElementById('edit-contact-email').value = document.querySelector('.contact-email').textContent.trim();
   }
 
+  function renderPmb() {
+    const ul = document.getElementById('pmb-syarat-list');
+    ul.replaceChildren();
+    PMB.syarat.forEach(s => { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+    const uj = document.getElementById('pmb-jalur-list');
+    uj.replaceChildren();
+    PMB.jalur.forEach(j => {
+      const li = document.createElement('li');
+      const b = document.createElement('span');
+      b.className = 'font-semibold'; b.textContent = j.n;
+      li.appendChild(b);
+      if (j.d) li.appendChild(document.createTextNode(' \u2013 ' + j.d));
+      uj.appendChild(li);
+    });
+  }
+
+  function validUrl(u) {
+    try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; } catch (e) { return false; }
+  }
+
+  function renderBrosur() {
+    const btn = document.getElementById('brosur-download-btn');
+    const info = document.getElementById('brosur-file-info');
+    if (brosurUrl && validUrl(brosurUrl)) {
+      btn.href = brosurUrl;
+      btn.classList.remove('opacity-50');
+      info.textContent = '';
+    } else {
+      btn.href = '#';
+      btn.classList.add('opacity-50');
+      info.textContent = 'Link brosur belum tersedia.';
+    }
+  }
+
+  function onBrosurClick(event) {
+    if (!(brosurUrl && validUrl(brosurUrl))) {
+      event.preventDefault();
+      showToast('Link brosur belum tersedia', 'error');
+      return false;
+    }
+    return true;
+  }
+
   // Penyimpanan di browser (opsional, aman jika gagal)
   function persist() {
     try {
-      const data = { text: {}, img: {}, wa: document.querySelector('.contact-wa').textContent, email: document.querySelector('.contact-email').textContent };
+      const data = { pmb: PMB, brosurUrl: brosurUrl, text: {}, img: {}, wa: document.querySelector('.contact-wa').textContent, email: document.querySelector('.contact-email').textContent };
       TEXT_IDS.forEach(id => data.text[id] = document.getElementById(id).textContent);
       IMG_IDS.forEach(id => { const s = document.getElementById(id).src; if (s.startsWith('data:image/') && !s.startsWith('data:image/svg+xml')) data.img[id] = s; });
       localStorage.setItem(STORE_KEY, JSON.stringify(data));
@@ -555,9 +648,13 @@ tailwind.config = { theme: { extend: { colors: {
       Object.entries(data.text || {}).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.textContent = v; });
       Object.entries(data.img || {}).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.src = v; });
       if (data.wa && data.email) setContact(data.wa, data.email);
+      if (typeof data.brosurUrl === 'string' && data.brosurUrl) brosurUrl = data.brosurUrl;
+      if (data.pmb && Array.isArray(data.pmb.syarat) && Array.isArray(data.pmb.jalur)) PMB = data.pmb;
     } catch (e) {}
   }
   restore();
+  renderPmb();
+  renderBrosur();
 
   // Upload & Ganti Gambar secara langsung
   function handleImageUpload(event, targetElementId) {
@@ -597,6 +694,24 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`dosen-nidn-${d}`).textContent = document.getElementById(`edit-dosen-nidn-${d}`).value;
       document.getElementById(`dosen-expert-${d}`).textContent = document.getElementById(`edit-dosen-expert-${d}`).value;
     }
+
+    // PMB
+    document.getElementById('pmb-syarat-intro').textContent = document.getElementById('edit-pmb-syarat-intro').value;
+    document.getElementById('pmb-jalur-intro').textContent = document.getElementById('edit-pmb-jalur-intro').value;
+    document.getElementById('brosur-desc').textContent = document.getElementById('edit-brosur-desc').value;
+    PMB.syarat = document.getElementById('edit-pmb-syarat').value.split('\n').map(s => s.trim()).filter(Boolean);
+    PMB.jalur = document.getElementById('edit-pmb-jalur').value.split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+      const i = line.indexOf('|');
+      return i === -1 ? { n: line, d: '' } : { n: line.slice(0, i).trim(), d: line.slice(i + 1).trim() };
+    });
+    const newUrl = document.getElementById('edit-brosur-url').value.trim();
+    if (newUrl && !validUrl(newUrl)) {
+      showToast('Link brosur harus diawali http:// atau https://', 'error');
+    } else {
+      brosurUrl = newUrl;
+    }
+    renderPmb();
+    renderBrosur();
 
     // Kontak
     setContact(document.getElementById('edit-contact-wa').value, document.getElementById('edit-contact-email').value);
