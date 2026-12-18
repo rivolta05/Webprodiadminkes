@@ -161,6 +161,28 @@ tailwind.config = { theme: { extend: { colors: {
           <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
         </div>
       </div>
+      <!-- Dosen Card 4 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
+        <img id="dosen-img-5" data-ph="250,250,#800000,Foto Dosen 4" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
+        <h4 id="dosen-name-4" class="font-bold text-gray-900 text-lg">Nama Dosen 4, S.KM., M.PH.</h4>
+        <p id="dosen-nidn-4" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345604</p>
+        <p id="dosen-expert-4" class="text-sm text-gray-600 mb-4">Keahlian: Epidemiologi & Surveilans Kesehatan</p>
+        <div class="flex justify-center gap-2">
+          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
+          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
+        </div>
+      </div>
+      <!-- Dosen Card 5 -->
+      <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
+        <img id="dosen-img-6" data-ph="250,250,#660000,Foto Dosen 5" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
+        <h4 id="dosen-name-5" class="font-bold text-gray-900 text-lg">Nama Dosen 5, S.Kom., M.Kom.</h4>
+        <p id="dosen-nidn-5" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345605</p>
+        <p id="dosen-expert-5" class="text-sm text-gray-600 mb-4">Keahlian: Manajemen Data & Rekam Medis Elektronik</p>
+        <div class="flex justify-center gap-2">
+          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
+          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
+        </div>
+      </div>
     </div>
     <p class="text-xs text-gray-400 mt-4">Nama, NIDN, dan foto dosen adalah contoh (placeholder).</p>
   </div>
@@ -172,12 +194,12 @@ tailwind.config = { theme: { extend: { colors: {
     <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Berita & Pengumuman</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <!-- Berita 1 -->
-      <article class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
+      <article id="news-card-1" class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
         <img id="gallery-img-1" data-ph="600,400,#800000,Kuliah Umum SIMRS" alt="Berita 1" class="w-full h-48 object-cover">
         <div class="p-6 flex-grow flex flex-col">
           <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
             <span id="news-tag-1" class="bg-maroon-50 text-maroon-700 font-semibold px-2.5 py-0.5 rounded-full">Akademik</span>
-            <span id="news-date-1">&bull; 12 Des 2026</span>
+            <span id="news-date-1"></span>
           </div>
           <h3 id="news-title-1" class="text-lg font-bold text-gray-900 mb-2 hover:text-maroon-700 transition">Kuliah Umum Transformasi Digital & Implementasi SIMRS di Era 5.0</h3>
           <p id="news-desc-1" class="text-sm text-gray-600 mb-4 flex-grow">Prodi Adminkes menghadirkan praktisi RS Bethesda Tomohon untuk berbagi pengalaman tata kelola rekam medis elektronik.</p>
@@ -185,12 +207,12 @@ tailwind.config = { theme: { extend: { colors: {
         </div>
       </article>
       <!-- Berita 2 -->
-      <article class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
+      <article id="news-card-2" class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
         <img id="gallery-img-2" data-ph="600,400,#660000,Pengabdian Masyarakat" alt="Berita 2" class="w-full h-48 object-cover">
         <div class="p-6 flex-grow flex flex-col">
           <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
             <span id="news-tag-2" class="bg-gold-400/20 text-maroon-800 font-semibold px-2.5 py-0.5 rounded-full">PkM</span>
-            <span id="news-date-2">&bull; 04 Des 2026</span>
+            <span id="news-date-2"></span>
           </div>
           <h3 id="news-title-2" class="text-lg font-bold text-gray-900 mb-2 hover:text-maroon-700 transition">Pendampingan Manajemen Administrasi Puskesmas di Kota Tomohon</h3>
           <p id="news-desc-2" class="text-sm text-gray-600 mb-4 flex-grow">Dosen dan mahasiswa semester akhir melaksanakan pendampingan mutu layanan serta pelaporan data kesehatan masyarakat.</p>
@@ -198,19 +220,59 @@ tailwind.config = { theme: { extend: { colors: {
         </div>
       </article>
       <!-- Berita 3 -->
-      <article class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
+      <article id="news-card-3" class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
         <img id="gallery-img-3" data-ph="600,400,#4a0404,PMB Gelombang Baru" alt="Berita 3" class="w-full h-48 object-cover">
         <div class="p-6 flex-grow flex flex-col">
           <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
             <span id="news-tag-3" class="bg-green-100 text-green-800 font-semibold px-2.5 py-0.5 rounded-full">Pengumuman</span>
-            <span id="news-date-3">&bull; 01 Des 2026</span>
+            <span id="news-date-3"></span>
           </div>
           <h3 id="news-title-3" class="text-lg font-bold text-gray-900 mb-2 hover:text-maroon-700 transition">Pembukaan Pendaftaran Mahasiswa Baru (PMB) TA 2027/2028</h3>
           <p id="news-desc-3" class="text-sm text-gray-600 mb-4 flex-grow">Telah dibuka pendaftaran jalur reguler, prestasi, dan beasiswa KIP-Kuliah untuk Program Sarjana Administrasi Kesehatan.</p>
           <button onclick="showPage('pmb')" class="text-maroon-700 font-semibold text-sm text-left hover:underline">Cek Persyaratan &rarr;</button>
         </div>
       </article>
+      <!-- Berita 4 -->
+      <article id="news-card-4" class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
+        <img id="gallery-img-4" data-ph="600,400,#800000,Praktik Kerja Lapangan" alt="Berita 4" class="w-full h-48 object-cover">
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+            <span id="news-tag-4" class="bg-maroon-50 text-maroon-700 font-semibold px-2.5 py-0.5 rounded-full">Kegiatan</span>
+            <span id="news-date-4"></span>
+          </div>
+          <h3 id="news-title-4" class="text-lg font-bold text-gray-900 mb-2 hover:text-maroon-700 transition">Praktik Kerja Lapangan Mahasiswa di Rumah Sakit Mitra</h3>
+          <p id="news-desc-4" class="text-sm text-gray-600 mb-4 flex-grow">Mahasiswa semester 6 mengikuti praktik kerja lapangan untuk mempelajari manajemen pelayanan dan administrasi rumah sakit.</p>
+          <span class="text-maroon-700 font-semibold text-sm">Prodi Adminkes</span>
+        </div>
+      </article>
+      <!-- Berita 5 -->
+      <article id="news-card-5" class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
+        <img id="gallery-img-5" data-ph="600,400,#660000,Prestasi Mahasiswa" alt="Berita 5" class="w-full h-48 object-cover">
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+            <span id="news-tag-5" class="bg-gold-400/20 text-maroon-800 font-semibold px-2.5 py-0.5 rounded-full">Prestasi</span>
+            <span id="news-date-5"></span>
+          </div>
+          <h3 id="news-title-5" class="text-lg font-bold text-gray-900 mb-2 hover:text-maroon-700 transition">Mahasiswa Adminkes Meraih Juara pada Lomba Karya Tulis Ilmiah Kesehatan</h3>
+          <p id="news-desc-5" class="text-sm text-gray-600 mb-4 flex-grow">Tim mahasiswa prodi Adminkes meraih juara pada lomba karya tulis ilmiah tingkat regional bidang kesehatan.</p>
+          <span class="text-maroon-700 font-semibold text-sm">HIMA Adminkes</span>
+        </div>
+      </article>
+      <!-- Berita 6 -->
+      <article id="news-card-6" class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
+        <img id="gallery-img-6" data-ph="600,400,#4a0404,Seminar Mutu Pasien" alt="Berita 6" class="w-full h-48 object-cover">
+        <div class="p-6 flex-grow flex flex-col">
+          <div class="flex items-center gap-2 text-xs text-gray-500 mb-3">
+            <span id="news-tag-6" class="bg-green-100 text-green-800 font-semibold px-2.5 py-0.5 rounded-full">Seminar</span>
+            <span id="news-date-6"></span>
+          </div>
+          <h3 id="news-title-6" class="text-lg font-bold text-gray-900 mb-2 hover:text-maroon-700 transition">Seminar Nasional Mutu dan Keselamatan Pasien</h3>
+          <p id="news-desc-6" class="text-sm text-gray-600 mb-4 flex-grow">Seminar menghadirkan praktisi dan akademisi untuk membahas penerapan mutu dan keselamatan pasien di fasilitas kesehatan.</p>
+          <span class="text-maroon-700 font-semibold text-sm">STIKES Bethesda Tomohon</span>
+        </div>
+      </article>
     </div>
+    <p class="text-xs text-gray-400 mt-4">Isi berita, kategori, dan tanggal adalah contoh; ubah lewat panel admin.</p>
   </div>
 </section>
 
@@ -242,7 +304,7 @@ tailwind.config = { theme: { extend: { colors: {
       </div>
     </div>
     <div class="bg-maroon-50 border border-maroon-200 rounded-2xl p-6 mt-6 text-sm text-maroon-900">
-      Untuk jadwal, biaya, dan formulir resmi, hubungi admin PMB melalui WhatsApp <strong class="contact-wa">+62 812-3456-7890</strong> atau email <strong class="contact-email">adminkes@stikesbethesdatomohon.ac.id</strong>.
+      Untuk jadwal, biaya, dan formulir resmi, hubungi admin PMB melalui WhatsApp <a class="contact-wa font-bold underline hover:text-maroon-700" target="_blank" rel="noopener noreferrer" href="#">+62 812-3456-7890</a> atau email <a class="contact-email font-bold underline hover:text-maroon-700" target="_blank" rel="noopener noreferrer" href="#">adminkes@stikesbethesdatomohon.ac.id</a>.
       <p class="text-xs text-maroon-700 mt-2">Persyaratan di atas adalah contoh; sesuaikan dengan ketentuan resmi kampus.</p>
     </div>
   </div>
@@ -254,8 +316,8 @@ tailwind.config = { theme: { extend: { colors: {
     <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Kontak Kami</h2>
     <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8 space-y-4 text-sm">
       <p><i class="fa-solid fa-location-dot w-6 text-maroon-700"></i> STIKES Bethesda Tomohon, Kota Tomohon, Sulawesi Utara</p>
-      <p><i class="fa-brands fa-whatsapp w-6 text-maroon-700"></i> <span class="contact-wa">+62 812-3456-7890</span></p>
-      <p><i class="fa-solid fa-envelope w-6 text-maroon-700"></i> <span class="contact-email">adminkes@stikesbethesdatomohon.ac.id</span></p>
+      <p><i class="fa-brands fa-whatsapp w-6 text-maroon-700"></i> <a class="contact-wa hover:underline" target="_blank" rel="noopener noreferrer" href="#">+62 812-3456-7890</a></p>
+      <p><i class="fa-solid fa-envelope w-6 text-maroon-700"></i> <a class="contact-email hover:underline" target="_blank" rel="noopener noreferrer" href="#">adminkes@stikesbethesdatomohon.ac.id</a></p>
       <p><i class="fa-regular fa-clock w-6 text-maroon-700"></i> Senin &ndash; Jumat, 08.00 &ndash; 16.00 WITA</p>
     </div>
     <p class="text-xs text-gray-400 mt-4">Alamat dan kontak adalah contoh; perbarui lewat panel admin atau ubah langsung di kode.</p>
@@ -271,8 +333,8 @@ tailwind.config = { theme: { extend: { colors: {
       <p>Program Studi Sarjana Administrasi Kesehatan</p>
     </div>
     <div class="md:text-right">
-      <p><i class="fa-brands fa-whatsapp mr-1"></i><span class="contact-wa">+62 812-3456-7890</span></p>
-      <p><i class="fa-solid fa-envelope mr-1"></i><span class="contact-email">adminkes@stikesbethesdatomohon.ac.id</span></p>
+      <p><i class="fa-brands fa-whatsapp mr-1"></i><a class="contact-wa hover:underline" target="_blank" rel="noopener noreferrer" href="#">+62 812-3456-7890</a></p>
+      <p><i class="fa-solid fa-envelope mr-1"></i><a class="contact-email hover:underline" target="_blank" rel="noopener noreferrer" href="#">adminkes@stikesbethesdatomohon.ac.id</a></p>
     </div>
   </div>
   <div class="text-center text-xs text-maroon-200 border-t border-white/10 py-3">&copy; 2026 Prodi Administrasi Kesehatan STIKES Bethesda Tomohon</div>
@@ -338,23 +400,120 @@ tailwind.config = { theme: { extend: { colors: {
 
       <!-- ADMIN TAB 2: BERITA, PENGUMUMAN & GALERI -->
       <div id="admin-tab-pengumuman" class="admin-tab-content hidden space-y-4">
+        <p class="text-xs text-gray-500">Atur tanggal terbit, lalu centang &quot;Terbitkan&quot; agar berita tampil di website. Berita yang tidak dicentang disembunyikan.</p>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
-          <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 1</h5>
+          <div class="flex items-center justify-between gap-2">
+            <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 1</h5>
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700"><input type="checkbox" id="edit-news-pub-1" class="accent-maroon-700"> Terbitkan</label>
+          </div>
           <input type="file" accept="image/*" onchange="handleImageUpload(event, 'gallery-img-1')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Tanggal terbit (tgl / bulan / tahun)</label>
+              <input type="date" id="edit-news-date-1" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Kategori</label>
+              <input type="text" id="edit-news-tag-1" placeholder="Mis. Akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+          </div>
           <input type="text" id="edit-news-title-1" placeholder="Judul Berita 1" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           <textarea id="edit-news-desc-1" rows="2" placeholder="Isi ringkas berita 1" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
         </div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
-          <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 2</h5>
+          <div class="flex items-center justify-between gap-2">
+            <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 2</h5>
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700"><input type="checkbox" id="edit-news-pub-2" class="accent-maroon-700"> Terbitkan</label>
+          </div>
           <input type="file" accept="image/*" onchange="handleImageUpload(event, 'gallery-img-2')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Tanggal terbit (tgl / bulan / tahun)</label>
+              <input type="date" id="edit-news-date-2" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Kategori</label>
+              <input type="text" id="edit-news-tag-2" placeholder="Mis. Akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+          </div>
           <input type="text" id="edit-news-title-2" placeholder="Judul Berita 2" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           <textarea id="edit-news-desc-2" rows="2" placeholder="Isi ringkas berita 2" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
         </div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
-          <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 3</h5>
+          <div class="flex items-center justify-between gap-2">
+            <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 3</h5>
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700"><input type="checkbox" id="edit-news-pub-3" class="accent-maroon-700"> Terbitkan</label>
+          </div>
           <input type="file" accept="image/*" onchange="handleImageUpload(event, 'gallery-img-3')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Tanggal terbit (tgl / bulan / tahun)</label>
+              <input type="date" id="edit-news-date-3" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Kategori</label>
+              <input type="text" id="edit-news-tag-3" placeholder="Mis. Akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+          </div>
           <input type="text" id="edit-news-title-3" placeholder="Judul Berita 3" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           <textarea id="edit-news-desc-3" rows="2" placeholder="Isi ringkas berita 3" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 4</h5>
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700"><input type="checkbox" id="edit-news-pub-4" class="accent-maroon-700"> Terbitkan</label>
+          </div>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'gallery-img-4')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Tanggal terbit (tgl / bulan / tahun)</label>
+              <input type="date" id="edit-news-date-4" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Kategori</label>
+              <input type="text" id="edit-news-tag-4" placeholder="Mis. Akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+          </div>
+          <input type="text" id="edit-news-title-4" placeholder="Judul Berita 4" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-news-desc-4" rows="2" placeholder="Isi ringkas berita 4" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 5</h5>
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700"><input type="checkbox" id="edit-news-pub-5" class="accent-maroon-700"> Terbitkan</label>
+          </div>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'gallery-img-5')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Tanggal terbit (tgl / bulan / tahun)</label>
+              <input type="date" id="edit-news-date-5" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Kategori</label>
+              <input type="text" id="edit-news-tag-5" placeholder="Mis. Akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+          </div>
+          <input type="text" id="edit-news-title-5" placeholder="Judul Berita 5" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-news-desc-5" rows="2" placeholder="Isi ringkas berita 5" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h5 class="font-bold text-xs text-maroon-800 uppercase">Berita / Pengumuman 6</h5>
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700"><input type="checkbox" id="edit-news-pub-6" class="accent-maroon-700"> Terbitkan</label>
+          </div>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'gallery-img-6')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Tanggal terbit (tgl / bulan / tahun)</label>
+              <input type="date" id="edit-news-date-6" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Kategori</label>
+              <input type="text" id="edit-news-tag-6" placeholder="Mis. Akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+          </div>
+          <input type="text" id="edit-news-title-6" placeholder="Judul Berita 6" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-news-desc-6" rows="2" placeholder="Isi ringkas berita 6" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
         </div>
       </div>
 
@@ -393,6 +552,24 @@ tailwind.config = { theme: { extend: { colors: {
           </div>
           <input type="text" id="edit-dosen-expert-3" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
         </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 4</h5>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'dosen-img-5')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="edit-dosen-name-4" placeholder="Nama Dosen 4" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            <input type="text" id="edit-dosen-nidn-4" placeholder="NIDN Dosen 4" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          </div>
+          <input type="text" id="edit-dosen-expert-4" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 5</h5>
+          <input type="file" accept="image/*" onchange="handleImageUpload(event, 'dosen-img-6')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="edit-dosen-name-5" placeholder="Nama Dosen 5" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            <input type="text" id="edit-dosen-nidn-5" placeholder="NIDN Dosen 5" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          </div>
+          <input type="text" id="edit-dosen-expert-5" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+        </div>
       </div>
 
       <!-- ADMIN TAB 4: PMB & KONTAK -->
@@ -423,13 +600,21 @@ tailwind.config = { theme: { extend: { colors: {
           <textarea id="edit-brosur-desc" rows="2" placeholder="Keterangan di samping brosur" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
         </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-gray-700 mb-1">Nomor WhatsApp Admin (Info/Footer)</label>
-          <input type="text" id="edit-contact-wa" value="+62 812-3456-7890" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">WhatsApp Admin</h5>
+          <label class="block text-xs font-semibold text-gray-700">Nomor yang ditampilkan</label>
+          <input type="text" id="edit-contact-wa" value="+62 812-3456-7890" class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
+          <label class="block text-xs font-semibold text-gray-700">Link WhatsApp (opsional)</label>
+          <input type="text" id="edit-contact-wa-link" placeholder="https://wa.me/6281234567890" class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
+          <p class="text-[11px] text-gray-400">Tempel link chat WhatsApp. Jika dikosongkan, link dibuat otomatis dari nomor di atas (wa.me).</p>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-gray-700 mb-1">Email Resmi Prodi</label>
-          <input type="text" id="edit-contact-email" value="adminkes@stikesbethesdatomohon.ac.id" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Email Prodi</h5>
+          <label class="block text-xs font-semibold text-gray-700">Alamat email yang ditampilkan</label>
+          <input type="text" id="edit-contact-email" value="adminkes@stikesbethesdatomohon.ac.id" class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
+          <label class="block text-xs font-semibold text-gray-700">Link Gmail / email (opsional)</label>
+          <input type="text" id="edit-contact-email-link" placeholder="https://mail.google.com/mail/?view=cm&to=alamat@gmail.com" class="w-full px-3 py-1.5 border border-gray-300 rounded-lg text-xs">
+          <p class="text-[11px] text-gray-400">Tempel link Gmail atau <code>mailto:</code>. Jika dikosongkan, link Gmail (tulis pesan baru) dibuat otomatis dari alamat email di atas.</p>
         </div>
       </div>
 
@@ -453,12 +638,12 @@ tailwind.config = { theme: { extend: { colors: {
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
   const STORE_KEY = 'adminkes-bethesda-v1';
+  const N_NEWS = 6, N_DOSEN = 5;
   const TEXT_IDS = ['site-title-main','site-title-sub','hero-title','hero-desc','kaprodi-name','sambutan-text',
-    'news-title-1','news-desc-1','news-title-2','news-desc-2','news-title-3','news-desc-3',
-    'dosen-name-1','dosen-nidn-1','dosen-expert-1','dosen-name-2','dosen-nidn-2','dosen-expert-2',
-    'dosen-name-3','dosen-nidn-3','dosen-expert-3','pmb-syarat-intro','pmb-jalur-intro','brosur-desc'];
-  const IMG_IDS = ['site-logo','hero-banner-img','dosen-img-1','dosen-img-2','dosen-img-3','dosen-img-4',
-    'gallery-img-1','gallery-img-2','gallery-img-3','brosur-img'];
+    'pmb-syarat-intro','pmb-jalur-intro','brosur-desc'];
+  const IMG_IDS = ['site-logo','hero-banner-img','dosen-img-1','brosur-img'];
+  for (let i = 1; i <= N_NEWS; i++) { TEXT_IDS.push('news-tag-' + i, 'news-title-' + i, 'news-desc-' + i); IMG_IDS.push('gallery-img-' + i); }
+  for (let d = 1; d <= N_DOSEN; d++) { TEXT_IDS.push('dosen-name-' + d, 'dosen-nidn-' + d, 'dosen-expert-' + d); IMG_IDS.push('dosen-img-' + (d + 1)); }
   // Link download brosur untuk SEMUA pengunjung: isi di sini (contoh: 'https://drive.google.com/file/d/XXXX/view').
   // Link yang diisi lewat panel admin hanya tersimpan di browser admin sendiri.
   const DEFAULT_BROSUR_URL = 'https://drive.google.com/drive/folders/19jpcF_vmOlRXxf4yCjFJmC5Q0u4OcTMj?usp=drive_link';
@@ -473,6 +658,14 @@ tailwind.config = { theme: { extend: { colors: {
     ]
   };
   let brosurUrl = DEFAULT_BROSUR_URL;
+
+  // Tanggal & status terbit berita (format tanggal: YYYY-MM-DD)
+  let NEWS = [
+    { d: '2026-12-12', p: true }, { d: '2026-12-04', p: true }, { d: '2026-12-01', p: true },
+    { d: '2026-11-25', p: true }, { d: '2026-11-18', p: true }, { d: '2026-11-10', p: true }
+  ];
+  // Kontak: teks tampilan + link (link kosong = dibuat otomatis)
+  let CONTACT = { wa: '+62 812-3456-7890', waUrl: '', email: 'adminkes@stikesbethesdatomohon.ac.id', emailUrl: '' };
 
   // Gambar placeholder (SVG inline, karena gambar dari situs luar tidak dimuat)
   function ph(w, h, c, t) {
@@ -547,9 +740,41 @@ tailwind.config = { theme: { extend: { colors: {
     });
   }
 
-  function setContact(wa, email) {
-    document.querySelectorAll('.contact-wa').forEach(e => e.textContent = wa);
-    document.querySelectorAll('.contact-email').forEach(e => e.textContent = email);
+  const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  function fmtDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    return m[3] + ' ' + MONTHS[parseInt(m[2], 10) - 1] + ' ' + m[1];
+  }
+  function renderNews() {
+    for (let i = 1; i <= N_NEWS; i++) {
+      const n = NEWS[i - 1] || { d: '', p: true };
+      const f = fmtDate(n.d);
+      document.getElementById('news-date-' + i).textContent = f ? '\u2022 ' + f : '';
+      document.getElementById('news-card-' + i).style.display = n.p ? '' : 'none';
+    }
+  }
+
+  function validLink(u, allowMailto) {
+    try {
+      const x = new URL(u);
+      return x.protocol === 'https:' || x.protocol === 'http:' || (allowMailto && x.protocol === 'mailto:');
+    } catch (e) { return false; }
+  }
+  function waHref() {
+    if (CONTACT.waUrl && validLink(CONTACT.waUrl, false)) return CONTACT.waUrl;
+    let digits = CONTACT.wa.replace(/\D/g, '');
+    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+    return digits ? 'https://wa.me/' + digits : '';
+  }
+  function emailHref() {
+    if (CONTACT.emailUrl && validLink(CONTACT.emailUrl, true)) return CONTACT.emailUrl;
+    return CONTACT.email.includes('@') ? 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT.email.trim()) : '';
+  }
+  function renderContact() {
+    const wa = waHref(), em = emailHref();
+    document.querySelectorAll('.contact-wa').forEach(e => { e.textContent = CONTACT.wa; if (wa) e.href = wa; else e.removeAttribute('href'); });
+    document.querySelectorAll('.contact-email').forEach(e => { e.textContent = CONTACT.email; if (em) e.href = em; else e.removeAttribute('href'); });
   }
 
   function populateAdminFields() {
@@ -560,15 +785,18 @@ tailwind.config = { theme: { extend: { colors: {
     document.getElementById('edit-hero-desc').value = document.getElementById('hero-desc').textContent.trim();
 
     // Berita & Pengumuman
-    for (let i = 1; i <= 3; i++) {
+    for (let i = 1; i <= N_NEWS; i++) {
       document.getElementById(`edit-news-title-${i}`).value = document.getElementById(`news-title-${i}`).textContent.trim();
       document.getElementById(`edit-news-desc-${i}`).value = document.getElementById(`news-desc-${i}`).textContent.trim();
+      document.getElementById(`edit-news-tag-${i}`).value = document.getElementById(`news-tag-${i}`).textContent.trim();
+      document.getElementById(`edit-news-date-${i}`).value = NEWS[i - 1].d;
+      document.getElementById(`edit-news-pub-${i}`).checked = !!NEWS[i - 1].p;
     }
 
     // Kaprodi & Dosen
     document.getElementById('edit-kaprodi-name').value = document.getElementById('kaprodi-name').textContent.trim();
     document.getElementById('edit-sambutan-text').value = document.getElementById('sambutan-text').textContent.trim();
-    for (let d = 1; d <= 3; d++) {
+    for (let d = 1; d <= N_DOSEN; d++) {
       document.getElementById(`edit-dosen-name-${d}`).value = document.getElementById(`dosen-name-${d}`).textContent.trim();
       document.getElementById(`edit-dosen-nidn-${d}`).value = document.getElementById(`dosen-nidn-${d}`).textContent.trim();
       document.getElementById(`edit-dosen-expert-${d}`).value = document.getElementById(`dosen-expert-${d}`).textContent.trim();
@@ -583,8 +811,10 @@ tailwind.config = { theme: { extend: { colors: {
     document.getElementById('edit-brosur-url').value = brosurUrl;
 
     // Kontak
-    document.getElementById('edit-contact-wa').value = document.querySelector('.contact-wa').textContent.trim();
-    document.getElementById('edit-contact-email').value = document.querySelector('.contact-email').textContent.trim();
+    document.getElementById('edit-contact-wa').value = CONTACT.wa;
+    document.getElementById('edit-contact-wa-link').value = CONTACT.waUrl;
+    document.getElementById('edit-contact-email').value = CONTACT.email;
+    document.getElementById('edit-contact-email-link').value = CONTACT.emailUrl;
   }
 
   function renderPmb() {
@@ -633,7 +863,7 @@ tailwind.config = { theme: { extend: { colors: {
   // Penyimpanan di browser (opsional, aman jika gagal)
   function persist() {
     try {
-      const data = { pmb: PMB, brosurUrl: brosurUrl, text: {}, img: {}, wa: document.querySelector('.contact-wa').textContent, email: document.querySelector('.contact-email').textContent };
+      const data = { pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, text: {}, img: {} };
       TEXT_IDS.forEach(id => data.text[id] = document.getElementById(id).textContent);
       IMG_IDS.forEach(id => { const s = document.getElementById(id).src; if (s.startsWith('data:image/') && !s.startsWith('data:image/svg+xml')) data.img[id] = s; });
       localStorage.setItem(STORE_KEY, JSON.stringify(data));
@@ -647,7 +877,10 @@ tailwind.config = { theme: { extend: { colors: {
       const data = JSON.parse(raw);
       Object.entries(data.text || {}).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.textContent = v; });
       Object.entries(data.img || {}).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.src = v; });
-      if (data.wa && data.email) setContact(data.wa, data.email);
+      if (data.contact && typeof data.contact.wa === 'string' && typeof data.contact.email === 'string') {
+        CONTACT = Object.assign(CONTACT, data.contact);
+      } else if (data.wa && data.email) { CONTACT.wa = data.wa; CONTACT.email = data.email; }
+      if (Array.isArray(data.news)) data.news.slice(0, N_NEWS).forEach((n, i) => { if (n && typeof n.d === 'string') NEWS[i] = { d: n.d, p: n.p !== false }; });
       if (typeof data.brosurUrl === 'string' && data.brosurUrl) brosurUrl = data.brosurUrl;
       if (data.pmb && Array.isArray(data.pmb.syarat) && Array.isArray(data.pmb.jalur)) PMB = data.pmb;
     } catch (e) {}
@@ -655,6 +888,8 @@ tailwind.config = { theme: { extend: { colors: {
   restore();
   renderPmb();
   renderBrosur();
+  renderNews();
+  renderContact();
 
   // Upload & Ganti Gambar secara langsung
   function handleImageUpload(event, targetElementId) {
@@ -681,15 +916,18 @@ tailwind.config = { theme: { extend: { colors: {
     document.getElementById('hero-desc').textContent = document.getElementById('edit-hero-desc').value;
 
     // Berita & Pengumuman
-    for (let i = 1; i <= 3; i++) {
+    for (let i = 1; i <= N_NEWS; i++) {
       document.getElementById(`news-title-${i}`).textContent = document.getElementById(`edit-news-title-${i}`).value;
       document.getElementById(`news-desc-${i}`).textContent = document.getElementById(`edit-news-desc-${i}`).value;
+      document.getElementById(`news-tag-${i}`).textContent = document.getElementById(`edit-news-tag-${i}`).value;
+      NEWS[i - 1] = { d: document.getElementById(`edit-news-date-${i}`).value, p: document.getElementById(`edit-news-pub-${i}`).checked };
     }
+    renderNews();
 
     // Kaprodi & Dosen
     document.getElementById('kaprodi-name').textContent = document.getElementById('edit-kaprodi-name').value;
     document.getElementById('sambutan-text').textContent = document.getElementById('edit-sambutan-text').value;
-    for (let d = 1; d <= 3; d++) {
+    for (let d = 1; d <= N_DOSEN; d++) {
       document.getElementById(`dosen-name-${d}`).textContent = document.getElementById(`edit-dosen-name-${d}`).value;
       document.getElementById(`dosen-nidn-${d}`).textContent = document.getElementById(`edit-dosen-nidn-${d}`).value;
       document.getElementById(`dosen-expert-${d}`).textContent = document.getElementById(`edit-dosen-expert-${d}`).value;
@@ -705,8 +943,9 @@ tailwind.config = { theme: { extend: { colors: {
       return i === -1 ? { n: line, d: '' } : { n: line.slice(0, i).trim(), d: line.slice(i + 1).trim() };
     });
     const newUrl = document.getElementById('edit-brosur-url').value.trim();
+    let warn = '';
     if (newUrl && !validUrl(newUrl)) {
-      showToast('Link brosur harus diawali http:// atau https://', 'error');
+      warn = 'Link brosur harus diawali http:// atau https://';
     } else {
       brosurUrl = newUrl;
     }
@@ -714,10 +953,19 @@ tailwind.config = { theme: { extend: { colors: {
     renderBrosur();
 
     // Kontak
-    setContact(document.getElementById('edit-contact-wa').value, document.getElementById('edit-contact-email').value);
+    const waUrl = document.getElementById('edit-contact-wa-link').value.trim();
+    const emailUrl = document.getElementById('edit-contact-email-link').value.trim();
+    CONTACT.wa = document.getElementById('edit-contact-wa').value.trim();
+    CONTACT.email = document.getElementById('edit-contact-email').value.trim();
+    if (waUrl && !validLink(waUrl, false)) warn = warn || 'Link WhatsApp harus diawali https://';
+    else CONTACT.waUrl = waUrl;
+    if (emailUrl && !validLink(emailUrl, true)) warn = warn || 'Link email harus diawali https:// atau mailto:';
+    else CONTACT.emailUrl = emailUrl;
+    renderContact();
 
     persist();
-    showToast('Semua perubahan konten berhasil disimpan!', 'success');
+    if (warn) showToast('Tersimpan, tetapi: ' + warn, 'error');
+    else showToast('Semua perubahan konten berhasil disimpan!', 'success');
   }
 </script>
 </body>
