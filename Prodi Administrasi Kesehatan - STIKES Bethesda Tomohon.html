@@ -40,6 +40,15 @@ tailwind.config = { theme: { extend: { colors: {
       <button data-nav="profil" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('profil')">Profil</button>
       <button data-nav="dosen" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('dosen')">Dosen</button>
       <button data-nav="berita" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('berita')">Berita</button>
+      <div id="nav-kegiatan-wrap" class="relative" onmouseenter="toggleKegiatanMenu(true)" onmouseleave="toggleKegiatanMenu(false)">
+        <button data-nav="kegiatan" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700 flex items-center gap-1" onclick="toggleKegiatanMenu()">Kegiatan Mahasiswa <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+        <div id="kegiatan-menu" class="hidden absolute left-0 top-full pt-2 w-48 z-50">
+          <div class="bg-white rounded-xl shadow-lg border border-gray-100 py-1 overflow-hidden">
+            <button class="block w-full text-left px-4 py-2 hover:bg-maroon-50 hover:text-maroon-700" onclick="showPage('akademik')">Akademik</button>
+            <button class="block w-full text-left px-4 py-2 hover:bg-maroon-50 hover:text-maroon-700" onclick="showPage('nonakademik')">Non Akademik</button>
+          </div>
+        </div>
+      </div>
       <button data-nav="pmb" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('pmb')">PMB</button>
       <button data-nav="kontak" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('kontak')">Kontak</button>
       <button onclick="openAdmin()" class="bg-maroon-700 hover:bg-maroon-800 text-white px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-lock mr-1"></i>Admin</button>
@@ -51,6 +60,11 @@ tailwind.config = { theme: { extend: { colors: {
     <button class="py-2 text-left" onclick="showPage('profil')">Profil</button>
     <button class="py-2 text-left" onclick="showPage('dosen')">Dosen</button>
     <button class="py-2 text-left" onclick="showPage('berita')">Berita</button>
+    <button class="py-2 text-left flex items-center justify-between" onclick="document.getElementById('mobile-kegiatan').classList.toggle('hidden')">Kegiatan Mahasiswa <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+    <div id="mobile-kegiatan" class="hidden pl-4 flex flex-col border-l-2 border-gold-400 ml-1">
+      <button class="py-2 text-left font-normal" onclick="showPage('akademik')">Akademik</button>
+      <button class="py-2 text-left font-normal" onclick="showPage('nonakademik')">Non Akademik</button>
+    </div>
     <button class="py-2 text-left" onclick="showPage('pmb')">PMB</button>
     <button class="py-2 text-left" onclick="showPage('kontak')">Kontak</button>
     <button class="py-2 text-left text-maroon-700" onclick="openAdmin()"><i class="fa-solid fa-lock mr-1"></i>Admin</button>
@@ -133,55 +147,45 @@ tailwind.config = { theme: { extend: { colors: {
         <img id="dosen-img-2" data-ph="250,250,#800000,Foto Dosen 1" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
         <h4 id="dosen-name-1" class="font-bold text-gray-900 text-lg">Nama Dosen 1, S.KM., M.Kes.</h4>
         <p id="dosen-nidn-1" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345601</p>
-        <p id="dosen-expert-1" class="text-sm text-gray-600 mb-4">Keahlian: Manajemen Rumah Sakit & Mutu Pelayanan</p>
-        <div class="flex justify-center gap-2">
-          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
-          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
-        </div>
+        <p id="dosen-expert-1" class="text-sm text-gray-600 mb-3">Keahlian: Manajemen Rumah Sakit & Mutu Pelayanan</p>
+        <div id="dosen-links-1" class="flex justify-center gap-2 flex-wrap min-h-[2rem] mb-2"></div>
+        <p id="dosen-jab-1" class="inline-block text-xs font-semibold text-gray-700 bg-gray-100 px-3 py-1 rounded-full"></p>
       </div>
       <!-- Dosen Card 2 -->
       <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
         <img id="dosen-img-3" data-ph="250,250,#660000,Foto Dosen 2" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
         <h4 id="dosen-name-2" class="font-bold text-gray-900 text-lg">Nama Dosen 2, S.Kes., M.ARS.</h4>
         <p id="dosen-nidn-2" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345602</p>
-        <p id="dosen-expert-2" class="text-sm text-gray-600 mb-4">Keahlian: Sistem Informasi Kesehatan (SIMRS)</p>
-        <div class="flex justify-center gap-2">
-          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
-          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
-        </div>
+        <p id="dosen-expert-2" class="text-sm text-gray-600 mb-3">Keahlian: Sistem Informasi Kesehatan (SIMRS)</p>
+        <div id="dosen-links-2" class="flex justify-center gap-2 flex-wrap min-h-[2rem] mb-2"></div>
+        <p id="dosen-jab-2" class="inline-block text-xs font-semibold text-gray-700 bg-gray-100 px-3 py-1 rounded-full"></p>
       </div>
       <!-- Dosen Card 3 -->
       <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
         <img id="dosen-img-4" data-ph="250,250,#4a0404,Foto Dosen 3" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
         <h4 id="dosen-name-3" class="font-bold text-gray-900 text-lg">Nama Dosen 3, S.E., M.M.</h4>
         <p id="dosen-nidn-3" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345603</p>
-        <p id="dosen-expert-3" class="text-sm text-gray-600 mb-4">Keahlian: Pembiayaan & Kebijakan Kesehatan</p>
-        <div class="flex justify-center gap-2">
-          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
-          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
-        </div>
+        <p id="dosen-expert-3" class="text-sm text-gray-600 mb-3">Keahlian: Pembiayaan & Kebijakan Kesehatan</p>
+        <div id="dosen-links-3" class="flex justify-center gap-2 flex-wrap min-h-[2rem] mb-2"></div>
+        <p id="dosen-jab-3" class="inline-block text-xs font-semibold text-gray-700 bg-gray-100 px-3 py-1 rounded-full"></p>
       </div>
       <!-- Dosen Card 4 -->
       <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
         <img id="dosen-img-5" data-ph="250,250,#800000,Foto Dosen 4" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
         <h4 id="dosen-name-4" class="font-bold text-gray-900 text-lg">Nama Dosen 4, S.KM., M.PH.</h4>
         <p id="dosen-nidn-4" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345604</p>
-        <p id="dosen-expert-4" class="text-sm text-gray-600 mb-4">Keahlian: Epidemiologi & Surveilans Kesehatan</p>
-        <div class="flex justify-center gap-2">
-          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
-          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
-        </div>
+        <p id="dosen-expert-4" class="text-sm text-gray-600 mb-3">Keahlian: Epidemiologi & Surveilans Kesehatan</p>
+        <div id="dosen-links-4" class="flex justify-center gap-2 flex-wrap min-h-[2rem] mb-2"></div>
+        <p id="dosen-jab-4" class="inline-block text-xs font-semibold text-gray-700 bg-gray-100 px-3 py-1 rounded-full"></p>
       </div>
       <!-- Dosen Card 5 -->
       <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
         <img id="dosen-img-6" data-ph="250,250,#660000,Foto Dosen 5" alt="Dosen" class="w-32 h-32 rounded-full mx-auto object-cover border-4 border-maroon-100 mb-4">
         <h4 id="dosen-name-5" class="font-bold text-gray-900 text-lg">Nama Dosen 5, S.Kom., M.Kom.</h4>
         <p id="dosen-nidn-5" class="text-xs text-maroon-700 font-semibold mb-2">NIDN: 0912345605</p>
-        <p id="dosen-expert-5" class="text-sm text-gray-600 mb-4">Keahlian: Manajemen Data & Rekam Medis Elektronik</p>
-        <div class="flex justify-center gap-2">
-          <a href="#" class="text-xs bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">SINTA</a>
-          <a href="#" class="text-xs bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white px-3 py-1.5 rounded-full font-semibold transition">Google Scholar</a>
-        </div>
+        <p id="dosen-expert-5" class="text-sm text-gray-600 mb-3">Keahlian: Manajemen Data & Rekam Medis Elektronik</p>
+        <div id="dosen-links-5" class="flex justify-center gap-2 flex-wrap min-h-[2rem] mb-2"></div>
+        <p id="dosen-jab-5" class="inline-block text-xs font-semibold text-gray-700 bg-gray-100 px-3 py-1 rounded-full"></p>
       </div>
     </div>
     <p class="text-xs text-gray-400 mt-4">Nama, NIDN, dan foto dosen adalah contoh (placeholder).</p>
@@ -276,6 +280,28 @@ tailwind.config = { theme: { extend: { colors: {
   </div>
 </section>
 
+<!-- KEGIATAN MAHASISWA: AKADEMIK -->
+<section id="page-akademik" class="page">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <p class="text-xs font-bold text-gold-500 uppercase tracking-wider mb-1">Kegiatan Mahasiswa</p>
+    <h2 id="act-title-akademik" class="text-3xl font-extrabold text-maroon-800 mb-3"></h2>
+    <p id="act-desc-akademik" class="text-gray-700 leading-relaxed max-w-3xl mb-8"></p>
+    <div id="act-gallery-akademik" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+    <p class="text-xs text-gray-400 mt-6">Foto dan uraian kegiatan diperbarui oleh admin prodi.</p>
+  </div>
+</section>
+
+<!-- KEGIATAN MAHASISWA: NONAKADEMIK -->
+<section id="page-nonakademik" class="page">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <p class="text-xs font-bold text-gold-500 uppercase tracking-wider mb-1">Kegiatan Mahasiswa</p>
+    <h2 id="act-title-nonakademik" class="text-3xl font-extrabold text-maroon-800 mb-3"></h2>
+    <p id="act-desc-nonakademik" class="text-gray-700 leading-relaxed max-w-3xl mb-8"></p>
+    <div id="act-gallery-nonakademik" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+    <p class="text-xs text-gray-400 mt-6">Foto dan uraian kegiatan diperbarui oleh admin prodi.</p>
+  </div>
+</section>
+
 <!-- PMB -->
 <section id="page-pmb" class="page">
   <div class="max-w-4xl mx-auto px-4 py-12">
@@ -365,6 +391,7 @@ tailwind.config = { theme: { extend: { colors: {
         <button onclick="switchAdminTab('beranda')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-maroon-700 text-white" data-tab="beranda"><i class="fa-solid fa-house mr-1"></i>Logo & Banner</button>
         <button onclick="switchAdminTab('pengumuman')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="pengumuman"><i class="fa-solid fa-bullhorn mr-1"></i>Berita & Galeri</button>
         <button onclick="switchAdminTab('dosen')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="dosen"><i class="fa-solid fa-chalkboard-user mr-1"></i>Profil & Dosen</button>
+        <button onclick="switchAdminTab('kegiatan')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="kegiatan"><i class="fa-solid fa-images mr-1"></i>Kegiatan</button>
         <button onclick="switchAdminTab('kontak')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="kontak"><i class="fa-solid fa-address-book mr-1"></i>PMB & Kontak</button>
       </div>
 
@@ -533,6 +560,19 @@ tailwind.config = { theme: { extend: { colors: {
             <input type="text" id="edit-dosen-nidn-1" placeholder="NIDN Dosen 1" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           </div>
           <input type="text" id="edit-dosen-expert-1" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-sinta-1" placeholder="Link akun SINTA (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scholar-1" placeholder="Link akun Google Scholar (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scopus-1" placeholder="Link akun SCOPUS (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Jabatan Fungsional</label>
+            <select id="edit-dosen-jab-1" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="">Belum diisi</option>
+              <option value="Asisten Ahli">Asisten Ahli</option>
+              <option value="Lektor">Lektor</option>
+              <option value="Lektor Kepala">Lektor Kepala</option>
+              <option value="Guru Besar">Guru Besar</option>
+            </select>
+          </div>
         </div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 2</h5>
@@ -542,6 +582,19 @@ tailwind.config = { theme: { extend: { colors: {
             <input type="text" id="edit-dosen-nidn-2" placeholder="NIDN Dosen 2" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           </div>
           <input type="text" id="edit-dosen-expert-2" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-sinta-2" placeholder="Link akun SINTA (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scholar-2" placeholder="Link akun Google Scholar (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scopus-2" placeholder="Link akun SCOPUS (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Jabatan Fungsional</label>
+            <select id="edit-dosen-jab-2" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="">Belum diisi</option>
+              <option value="Asisten Ahli">Asisten Ahli</option>
+              <option value="Lektor">Lektor</option>
+              <option value="Lektor Kepala">Lektor Kepala</option>
+              <option value="Guru Besar">Guru Besar</option>
+            </select>
+          </div>
         </div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 3</h5>
@@ -551,6 +604,19 @@ tailwind.config = { theme: { extend: { colors: {
             <input type="text" id="edit-dosen-nidn-3" placeholder="NIDN Dosen 3" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           </div>
           <input type="text" id="edit-dosen-expert-3" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-sinta-3" placeholder="Link akun SINTA (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scholar-3" placeholder="Link akun Google Scholar (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scopus-3" placeholder="Link akun SCOPUS (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Jabatan Fungsional</label>
+            <select id="edit-dosen-jab-3" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="">Belum diisi</option>
+              <option value="Asisten Ahli">Asisten Ahli</option>
+              <option value="Lektor">Lektor</option>
+              <option value="Lektor Kepala">Lektor Kepala</option>
+              <option value="Guru Besar">Guru Besar</option>
+            </select>
+          </div>
         </div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 4</h5>
@@ -560,6 +626,19 @@ tailwind.config = { theme: { extend: { colors: {
             <input type="text" id="edit-dosen-nidn-4" placeholder="NIDN Dosen 4" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           </div>
           <input type="text" id="edit-dosen-expert-4" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-sinta-4" placeholder="Link akun SINTA (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scholar-4" placeholder="Link akun Google Scholar (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scopus-4" placeholder="Link akun SCOPUS (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Jabatan Fungsional</label>
+            <select id="edit-dosen-jab-4" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="">Belum diisi</option>
+              <option value="Asisten Ahli">Asisten Ahli</option>
+              <option value="Lektor">Lektor</option>
+              <option value="Lektor Kepala">Lektor Kepala</option>
+              <option value="Guru Besar">Guru Besar</option>
+            </select>
+          </div>
         </div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 5</h5>
@@ -569,6 +648,40 @@ tailwind.config = { theme: { extend: { colors: {
             <input type="text" id="edit-dosen-nidn-5" placeholder="NIDN Dosen 5" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           </div>
           <input type="text" id="edit-dosen-expert-5" placeholder="Bidang Keahlian" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-sinta-5" placeholder="Link akun SINTA (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scholar-5" placeholder="Link akun Google Scholar (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <input type="text" id="edit-dosen-scopus-5" placeholder="Link akun SCOPUS (https://...)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <div>
+            <label class="block text-[11px] font-semibold text-gray-600 mb-0.5">Jabatan Fungsional</label>
+            <select id="edit-dosen-jab-5" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="">Belum diisi</option>
+              <option value="Asisten Ahli">Asisten Ahli</option>
+              <option value="Lektor">Lektor</option>
+              <option value="Lektor Kepala">Lektor Kepala</option>
+              <option value="Guru Besar">Guru Besar</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB: KEGIATAN MAHASISWA -->
+      <div id="admin-tab-kegiatan" class="admin-tab-content hidden space-y-4">
+        <p class="text-xs text-gray-500">Kelola galeri foto dan uraian untuk menu Kegiatan Mahasiswa. Foto otomatis diperkecil agar muat disimpan. Ubah keterangan foto lalu klik Simpan.</p>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Kegiatan Akademik</h5>
+          <input type="text" id="edit-act-title-akademik" placeholder="Judul halaman" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-act-desc-akademik" rows="3" placeholder="Uraian kegiatan akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          <label class="block text-[11px] font-semibold text-gray-600">Unggah foto galeri (boleh pilih banyak foto sekaligus)</label>
+          <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(event, 'akademik')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div id="act-admin-list-akademik" class="space-y-2"></div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Kegiatan Non Akademik</h5>
+          <input type="text" id="edit-act-title-nonakademik" placeholder="Judul halaman" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-act-desc-nonakademik" rows="3" placeholder="Uraian kegiatan non akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          <label class="block text-[11px] font-semibold text-gray-600">Unggah foto galeri (boleh pilih banyak foto sekaligus)</label>
+          <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(event, 'nonakademik')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div id="act-admin-list-nonakademik" class="space-y-2"></div>
         </div>
       </div>
 
@@ -627,6 +740,13 @@ tailwind.config = { theme: { extend: { colors: {
   </div>
 </div>
 
+<!-- LIGHTBOX FOTO KEGIATAN -->
+<div id="lightbox" class="hidden fixed inset-0 z-[70] bg-black/85 flex flex-col items-center justify-center p-4 cursor-pointer" onclick="closeLightbox()">
+  <img id="lightbox-img" alt="" class="max-w-full max-h-[80vh] rounded-lg shadow-2xl">
+  <p id="lightbox-cap" class="text-white text-sm mt-3 text-center max-w-2xl"></p>
+  <span class="text-white/60 text-xs mt-2">Klik di mana saja untuk menutup</span>
+</div>
+
 <!-- TOAST -->
 <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-lg text-sm font-semibold text-white shadow-lg"></div>
 
@@ -640,7 +760,8 @@ tailwind.config = { theme: { extend: { colors: {
   const STORE_KEY = 'adminkes-bethesda-v1';
   const N_NEWS = 6, N_DOSEN = 5;
   const TEXT_IDS = ['site-title-main','site-title-sub','hero-title','hero-desc','kaprodi-name','sambutan-text',
-    'pmb-syarat-intro','pmb-jalur-intro','brosur-desc'];
+    'pmb-syarat-intro','pmb-jalur-intro','brosur-desc',
+    'act-title-akademik','act-desc-akademik','act-title-nonakademik','act-desc-nonakademik'];
   const IMG_IDS = ['site-logo','hero-banner-img','dosen-img-1','brosur-img'];
   for (let i = 1; i <= N_NEWS; i++) { TEXT_IDS.push('news-tag-' + i, 'news-title-' + i, 'news-desc-' + i); IMG_IDS.push('gallery-img-' + i); }
   for (let d = 1; d <= N_DOSEN; d++) { TEXT_IDS.push('dosen-name-' + d, 'dosen-nidn-' + d, 'dosen-expert-' + d); IMG_IDS.push('dosen-img-' + (d + 1)); }
@@ -667,6 +788,32 @@ tailwind.config = { theme: { extend: { colors: {
   // Kontak: teks tampilan + link (link kosong = dibuat otomatis)
   let CONTACT = { wa: '+62 812-3456-7890', waUrl: '', email: 'adminkes@stikesbethesdatomohon.ac.id', emailUrl: '' };
 
+  // Dosen: link akun & jabatan fungsional
+  let DOSEN = [
+    { sinta: '', scholar: '', scopus: '', jab: 'Lektor Kepala' },
+    { sinta: '', scholar: '', scopus: '', jab: 'Lektor' },
+    { sinta: '', scholar: '', scopus: '', jab: 'Lektor' },
+    { sinta: '', scholar: '', scopus: '', jab: 'Asisten Ahli' },
+    { sinta: '', scholar: '', scopus: '', jab: 'Asisten Ahli' }
+  ];
+  const JABATAN = ['Asisten Ahli', 'Lektor', 'Lektor Kepala', 'Guru Besar'];
+
+  // Galeri Kegiatan Mahasiswa (foto disimpan terpisah agar tidak mengganggu data lain)
+  const GAL_KEY = 'adminkes-bethesda-gallery-v1';
+  const ACT_KEYS = ['akademik', 'nonakademik'];
+  let ACT = {
+    akademik: { photos: [
+      { src: ph(600, 450, '#800000', 'Contoh Foto 1'), cap: 'Contoh: kuliah umum (ganti dengan foto asli)' },
+      { src: ph(600, 450, '#660000', 'Contoh Foto 2'), cap: 'Contoh: praktik laboratorium SIMRS' },
+      { src: ph(600, 450, '#4a0404', 'Contoh Foto 3'), cap: 'Contoh: seminar mutu pelayanan' }
+    ] },
+    nonakademik: { photos: [
+      { src: ph(600, 450, '#800000', 'Contoh Foto 1'), cap: 'Contoh: kegiatan HIMA Adminkes' },
+      { src: ph(600, 450, '#660000', 'Contoh Foto 2'), cap: 'Contoh: bakti sosial mahasiswa' },
+      { src: ph(600, 450, '#4a0404', 'Contoh Foto 3'), cap: 'Contoh: kegiatan olahraga dan seni' }
+    ] }
+  };
+
   // Gambar placeholder (SVG inline, karena gambar dari situs luar tidak dimuat)
   function ph(w, h, c, t) {
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><rect width='100%' height='100%' fill='${c}'/><text x='50%' y='50%' fill='#ffffff' font-family='sans-serif' font-size='${Math.max(12, Math.round(w/14))}' text-anchor='middle' dominant-baseline='middle'>${t}</text></svg>`;
@@ -682,7 +829,10 @@ tailwind.config = { theme: { extend: { colors: {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const el = document.getElementById('page-' + name);
     if (el) el.classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
+    const navKey = (name === 'akademik' || name === 'nonakademik') ? 'kegiatan' : name;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === navKey));
+    toggleKegiatanMenu(false);
+    document.getElementById('mobile-kegiatan').classList.add('hidden');
     document.getElementById('mobile-menu').classList.add('hidden');
     window.scrollTo({ top: 0 });
   }
@@ -802,6 +952,21 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`edit-dosen-expert-${d}`).value = document.getElementById(`dosen-expert-${d}`).textContent.trim();
     }
 
+    for (let d = 1; d <= N_DOSEN; d++) {
+      const x = DOSEN[d - 1];
+      document.getElementById(`edit-dosen-sinta-${d}`).value = x.sinta;
+      document.getElementById(`edit-dosen-scholar-${d}`).value = x.scholar;
+      document.getElementById(`edit-dosen-scopus-${d}`).value = x.scopus;
+      document.getElementById(`edit-dosen-jab-${d}`).value = JABATAN.includes(x.jab) ? x.jab : '';
+    }
+
+    // Kegiatan Mahasiswa
+    ACT_KEYS.forEach(k => {
+      document.getElementById('edit-act-title-' + k).value = document.getElementById('act-title-' + k).textContent.trim();
+      document.getElementById('edit-act-desc-' + k).value = document.getElementById('act-desc-' + k).textContent.trim();
+    });
+    renderAdminGallery();
+
     // PMB
     document.getElementById('edit-pmb-syarat-intro').value = document.getElementById('pmb-syarat-intro').textContent.trim();
     document.getElementById('edit-pmb-syarat').value = PMB.syarat.join('\n');
@@ -860,10 +1025,179 @@ tailwind.config = { theme: { extend: { colors: {
     return true;
   }
 
+
+  // ---------- Dosen: link akun & jabatan ----------
+  function renderDosen() {
+    const defs = [['SINTA', 'sinta', 'bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white'],
+                  ['Google Scholar', 'scholar', 'bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white'],
+                  ['SCOPUS', 'scopus', 'bg-gold-400/20 text-maroon-800 hover:bg-maroon-800 hover:text-white']];
+    for (let d = 1; d <= N_DOSEN; d++) {
+      const x = DOSEN[d - 1];
+      const box = document.getElementById('dosen-links-' + d);
+      box.replaceChildren();
+      defs.forEach(([label, k, cls]) => {
+        if (x[k] && validUrl(x[k])) {
+          const a = document.createElement('a');
+          a.href = x[k]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.className = 'text-xs ' + cls + ' px-3 py-1.5 rounded-full font-semibold transition';
+          a.textContent = label;
+          box.appendChild(a);
+        }
+      });
+      document.getElementById('dosen-jab-' + d).textContent = 'Jabatan Fungsional: ' + (x.jab || '-');
+    }
+  }
+
+  // ---------- Kegiatan Mahasiswa ----------
+  function toggleKegiatanMenu(force) {
+    const m = document.getElementById('kegiatan-menu');
+    const show = typeof force === 'boolean' ? force : m.classList.contains('hidden');
+    m.classList.toggle('hidden', !show);
+  }
+  document.addEventListener('click', e => { if (!e.target.closest('#nav-kegiatan-wrap')) toggleKegiatanMenu(false); });
+
+  function openLightbox(src, cap) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox-cap').textContent = cap || '';
+    document.getElementById('lightbox').classList.remove('hidden');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
+
+  function renderActivities() {
+    ACT_KEYS.forEach(key => {
+      const box = document.getElementById('act-gallery-' + key);
+      box.replaceChildren();
+      const photos = ACT[key].photos;
+      if (!photos.length) {
+        const p = document.createElement('p');
+        p.className = 'col-span-full text-sm text-gray-500 bg-white border border-dashed rounded-xl p-8 text-center';
+        p.textContent = 'Belum ada foto kegiatan.';
+        box.appendChild(p);
+        return;
+      }
+      photos.forEach(ph_ => {
+        const fig = document.createElement('figure');
+        fig.className = 'bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden';
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'block w-full';
+        btn.addEventListener('click', () => openLightbox(ph_.src, ph_.cap));
+        const img = document.createElement('img');
+        img.src = ph_.src; img.alt = ph_.cap || 'Foto kegiatan';
+        img.className = 'w-full aspect-[4/3] object-cover hover:opacity-90 transition';
+        btn.appendChild(img); fig.appendChild(btn);
+        if (ph_.cap) {
+          const fc = document.createElement('figcaption');
+          fc.className = 'px-3 py-2 text-xs text-gray-600';
+          fc.textContent = ph_.cap;
+          fig.appendChild(fc);
+        }
+        box.appendChild(fig);
+      });
+    });
+  }
+
+  function syncCaptions() {
+    ACT_KEYS.forEach(key => {
+      document.querySelectorAll('.act-cap-' + key).forEach(inp => {
+        const i = parseInt(inp.dataset.idx, 10);
+        if (ACT[key].photos[i]) ACT[key].photos[i].cap = inp.value;
+      });
+    });
+  }
+
+  function renderAdminGallery() {
+    ACT_KEYS.forEach(key => {
+      const box = document.getElementById('act-admin-list-' + key);
+      box.replaceChildren();
+      if (!ACT[key].photos.length) {
+        const p = document.createElement('p');
+        p.className = 'text-[11px] text-gray-400'; p.textContent = 'Belum ada foto.';
+        box.appendChild(p);
+      }
+      ACT[key].photos.forEach((ph_, i) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2 bg-white border rounded-lg p-2';
+        const img = document.createElement('img');
+        img.src = ph_.src; img.alt = ''; img.className = 'w-14 h-14 object-cover rounded';
+        const cap = document.createElement('input');
+        cap.type = 'text'; cap.value = ph_.cap || ''; cap.placeholder = 'Keterangan foto';
+        cap.dataset.idx = i; cap.className = 'act-cap-' + key + ' flex-1 min-w-0 px-2 py-1.5 border rounded text-xs';
+        const del = document.createElement('button');
+        del.type = 'button'; del.title = 'Hapus foto';
+        del.className = 'text-xs bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-bold';
+        del.innerHTML = '<i class="fa-solid fa-trash"></i>';
+        del.addEventListener('click', () => removeActPhoto(key, i));
+        row.append(img, cap, del);
+        box.appendChild(row);
+      });
+    });
+  }
+
+  function persistGallery() {
+    try {
+      const out = {};
+      ACT_KEYS.forEach(k => out[k] = ACT[k].photos);
+      localStorage.setItem(GAL_KEY, JSON.stringify(out));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function removeActPhoto(key, i) {
+    syncCaptions();
+    ACT[key].photos.splice(i, 1);
+    persistGallery();
+    renderAdminGallery(); renderActivities();
+    showToast('Foto dihapus', 'success');
+  }
+
+  // Perkecil foto agar muat di penyimpanan browser
+  function compressImage(file, maxDim, quality) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onerror = reject;
+      r.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const s = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const w = Math.round(img.width * s), h = Math.round(img.height * s);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', quality));
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+
+  async function handleGalleryUpload(event, key) {
+    const input = event.target;
+    const files = Array.from(input.files || []);
+    if (!files.length) return;
+    syncCaptions();
+    let added = 0;
+    for (const f of files) {
+      try {
+        const src = await compressImage(f, 1000, 0.75);
+        ACT[key].photos.push({ src, cap: '' });
+        added++;
+      } catch (e) {}
+    }
+    input.value = '';
+    const ok = persistGallery();
+    renderAdminGallery(); renderActivities();
+    if (!added) showToast('Foto tidak dapat dibaca', 'error');
+    else showToast(ok ? added + ' foto ditambahkan ke galeri' : 'Foto aktif, tetapi terlalu banyak untuk disimpan permanen di browser', ok ? 'success' : 'error');
+  }
+
   // Penyimpanan di browser (opsional, aman jika gagal)
   function persist() {
     try {
-      const data = { pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, text: {}, img: {} };
+      const data = { pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, dosen: DOSEN, text: {}, img: {} };
       TEXT_IDS.forEach(id => data.text[id] = document.getElementById(id).textContent);
       IMG_IDS.forEach(id => { const s = document.getElementById(id).src; if (s.startsWith('data:image/') && !s.startsWith('data:image/svg+xml')) data.img[id] = s; });
       localStorage.setItem(STORE_KEY, JSON.stringify(data));
@@ -880,16 +1214,32 @@ tailwind.config = { theme: { extend: { colors: {
       if (data.contact && typeof data.contact.wa === 'string' && typeof data.contact.email === 'string') {
         CONTACT = Object.assign(CONTACT, data.contact);
       } else if (data.wa && data.email) { CONTACT.wa = data.wa; CONTACT.email = data.email; }
+      if (Array.isArray(data.dosen)) data.dosen.slice(0, N_DOSEN).forEach((x, i) => { if (x) DOSEN[i] = Object.assign(DOSEN[i], x); });
       if (Array.isArray(data.news)) data.news.slice(0, N_NEWS).forEach((n, i) => { if (n && typeof n.d === 'string') NEWS[i] = { d: n.d, p: n.p !== false }; });
       if (typeof data.brosurUrl === 'string' && data.brosurUrl) brosurUrl = data.brosurUrl;
       if (data.pmb && Array.isArray(data.pmb.syarat) && Array.isArray(data.pmb.jalur)) PMB = data.pmb;
     } catch (e) {}
   }
+  // teks awal halaman kegiatan (bila belum pernah disimpan)
+  const ACT_DEFAULT = {
+    akademik: ['Kegiatan Akademik', 'Kegiatan akademik mahasiswa Prodi Administrasi Kesehatan meliputi kuliah umum, seminar, praktik lapangan, penelitian, dan pengabdian kepada masyarakat.'],
+    nonakademik: ['Kegiatan Non Akademik', 'Kegiatan non akademik mencakup organisasi kemahasiswaan (HIMA), olahraga, seni, pelayanan sosial, dan kegiatan kerohanian yang membentuk karakter mahasiswa.']
+  };
+  ACT_KEYS.forEach(k => {
+    document.getElementById('act-title-' + k).textContent = ACT_DEFAULT[k][0];
+    document.getElementById('act-desc-' + k).textContent = ACT_DEFAULT[k][1];
+  });
   restore();
+  try {
+    const g = JSON.parse(localStorage.getItem(GAL_KEY) || 'null');
+    if (g) ACT_KEYS.forEach(k => { if (Array.isArray(g[k])) ACT[k].photos = g[k].filter(p => p && typeof p.src === 'string' && p.src.startsWith('data:image/')).map(p => ({ src: p.src, cap: String(p.cap || '') })); });
+  } catch (e) {}
   renderPmb();
   renderBrosur();
   renderNews();
   renderContact();
+  renderDosen();
+  renderActivities();
 
   // Upload & Ganti Gambar secara langsung
   function handleImageUpload(event, targetElementId) {
@@ -933,6 +1283,27 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`dosen-expert-${d}`).textContent = document.getElementById(`edit-dosen-expert-${d}`).value;
     }
 
+    let warn = '';
+    for (let d = 1; d <= N_DOSEN; d++) {
+      const x = DOSEN[d - 1];
+      [['sinta', 'SINTA'], ['scholar', 'Google Scholar'], ['scopus', 'SCOPUS']].forEach(([k, label]) => {
+        const v = document.getElementById(`edit-dosen-${k}-${d}`).value.trim();
+        if (v && !validUrl(v)) warn = warn || `Link ${label} Dosen ${d} harus diawali https://`;
+        else x[k] = v;
+      });
+      x.jab = document.getElementById(`edit-dosen-jab-${d}`).value;
+    }
+    renderDosen();
+
+    // Kegiatan Mahasiswa
+    syncCaptions();
+    ACT_KEYS.forEach(k => {
+      document.getElementById('act-title-' + k).textContent = document.getElementById('edit-act-title-' + k).value;
+      document.getElementById('act-desc-' + k).textContent = document.getElementById('edit-act-desc-' + k).value;
+    });
+    renderActivities();
+    if (!persistGallery()) warn = warn || 'galeri terlalu besar untuk disimpan permanen di browser';
+
     // PMB
     document.getElementById('pmb-syarat-intro').textContent = document.getElementById('edit-pmb-syarat-intro').value;
     document.getElementById('pmb-jalur-intro').textContent = document.getElementById('edit-pmb-jalur-intro').value;
@@ -943,9 +1314,8 @@ tailwind.config = { theme: { extend: { colors: {
       return i === -1 ? { n: line, d: '' } : { n: line.slice(0, i).trim(), d: line.slice(i + 1).trim() };
     });
     const newUrl = document.getElementById('edit-brosur-url').value.trim();
-    let warn = '';
     if (newUrl && !validUrl(newUrl)) {
-      warn = 'Link brosur harus diawali http:// atau https://';
+      warn = warn || 'Link brosur harus diawali http:// atau https://';
     } else {
       brosurUrl = newUrl;
     }
