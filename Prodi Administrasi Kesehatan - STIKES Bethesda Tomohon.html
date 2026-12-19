@@ -29,7 +29,7 @@ tailwind.config = { theme: { extend: { colors: {
 <header class="bg-white shadow-sm sticky top-0 z-40">
   <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
     <button onclick="showPage('beranda')" class="flex items-center gap-3 text-left">
-      <span class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-full bg-white border-2 border-gold-400 shadow-sm p-1 flex items-center justify-center overflow-hidden"><img id="site-logo" data-ph="512,512,#800000,LOGO" alt="Logo STIKES" class="w-full h-full object-contain"></span>
+      <img id="site-logo" data-ph="512,512,#800000,LOGO" alt="Logo STIKES" class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 object-contain">
       <span>
         <span id="site-title-main" class="block font-extrabold text-maroon-800 leading-tight">STIKES Bethesda Tomohon</span>
         <span id="site-title-sub" class="block text-xs text-gray-500">Program Studi Sarjana Administrasi Kesehatan</span>
@@ -77,7 +77,7 @@ tailwind.config = { theme: { extend: { colors: {
   <div class="relative bg-maroon-800 text-white overflow-hidden">
     <img id="hero-banner-img" data-ph="1400,600,#660000,Banner Prodi Administrasi Kesehatan" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-40">
     <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28">
-      <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white shadow-lg border-2 border-gold-400 p-1.5 mb-4 flex items-center justify-center overflow-hidden"><img id="campus-logo-img" data-ph="512,512,#800000,LOGO" alt="Logo Kampus" class="w-full h-full object-contain"></div>
+      <img id="campus-logo-img" data-ph="512,512,#800000,LOGO" alt="Logo Kampus" class="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 object-contain mb-5 drop-shadow-xl">
       <span class="inline-block bg-gold-400 text-maroon-900 text-xs font-bold px-3 py-1 rounded-full mb-4">Terakreditasi Unggul | Sarjana (S1)</span>
       <h1 id="hero-title" class="text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl">Mencetak Administrator Kesehatan yang Profesional, Digital, dan Berintegritas</h1>
       <p id="hero-desc" class="mt-4 max-w-2xl text-maroon-100 text-base md:text-lg">Program Studi Administrasi Kesehatan STIKES Bethesda Tomohon membekali mahasiswa dengan kompetensi manajemen rumah sakit, mutu layanan, sistem informasi kesehatan, dan kebijakan kesehatan.</p>
@@ -1121,7 +1121,8 @@ tailwind.config = { theme: { extend: { colors: {
 
   // Gambar placeholder (SVG inline, karena gambar dari situs luar tidak dimuat)
   function ph(w, h, c, t) {
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><rect width='100%' height='100%' fill='${c}'/><text x='50%' y='50%' fill='#ffffff' font-family='sans-serif' font-size='${Math.max(12, Math.round(w/14))}' text-anchor='middle' dominant-baseline='middle'>${t}</text></svg>`;
+    const bg = t === 'LOGO' ? `<circle cx='50%' cy='50%' r='48%' fill='${c}'/>` : `<rect width='100%' height='100%' fill='${c}'/>`;
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${bg}<text x='50%' y='50%' fill='#ffffff' font-family='sans-serif' font-size='${Math.max(12, Math.round(w/14))}' text-anchor='middle' dominant-baseline='middle'>${t}</text></svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
   document.querySelectorAll('img[data-ph]').forEach(img => {
