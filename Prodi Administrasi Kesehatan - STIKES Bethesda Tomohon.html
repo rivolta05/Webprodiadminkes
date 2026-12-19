@@ -41,14 +41,15 @@ tailwind.config = { theme: { extend: { colors: {
       <button data-nav="dosen" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('dosen')">Dosen</button>
       <button data-nav="berita" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('berita')">Berita</button>
       <div id="nav-kegiatan-wrap" class="relative" onmouseenter="toggleKegiatanMenu(true)" onmouseleave="toggleKegiatanMenu(false)">
-        <button data-nav="kegiatan" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700 flex items-center gap-1" onclick="toggleKegiatanMenu()">Kegiatan Mahasiswa <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
-        <div id="kegiatan-menu" class="hidden absolute left-0 top-full pt-2 w-48 z-50">
+        <button data-nav="kegiatan" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700 flex items-center gap-1" onclick="toggleKegiatanMenu()">Mahasiswa <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+        <div id="kegiatan-menu" class="hidden absolute left-0 top-full pt-2 w-60 z-50">
           <div class="bg-white rounded-xl shadow-lg border border-gray-100 py-1 overflow-hidden">
-            <button class="block w-full text-left px-4 py-2 hover:bg-maroon-50 hover:text-maroon-700" onclick="showPage('akademik')">Akademik</button>
-            <button class="block w-full text-left px-4 py-2 hover:bg-maroon-50 hover:text-maroon-700" onclick="showPage('nonakademik')">Non Akademik</button>
+            <button class="block w-full text-left px-4 py-2 hover:bg-maroon-50 hover:text-maroon-700" onclick="showPage('akademik')">Kegiatan Akademik</button>
+            <button class="block w-full text-left px-4 py-2 hover:bg-maroon-50 hover:text-maroon-700" onclick="showPage('nonakademik')">Kegiatan Non Akademik</button>
           </div>
         </div>
       </div>
+      <button data-nav="alumni" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('alumni')">Alumni</button>
       <button data-nav="pmb" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('pmb')">PMB</button>
       <button data-nav="kontak" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('kontak')">Kontak</button>
       <button onclick="openAdmin()" class="bg-maroon-700 hover:bg-maroon-800 text-white px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-lock mr-1"></i>Admin</button>
@@ -60,11 +61,12 @@ tailwind.config = { theme: { extend: { colors: {
     <button class="py-2 text-left" onclick="showPage('profil')">Profil</button>
     <button class="py-2 text-left" onclick="showPage('dosen')">Dosen</button>
     <button class="py-2 text-left" onclick="showPage('berita')">Berita</button>
-    <button class="py-2 text-left flex items-center justify-between" onclick="document.getElementById('mobile-kegiatan').classList.toggle('hidden')">Kegiatan Mahasiswa <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+    <button class="py-2 text-left flex items-center justify-between" onclick="document.getElementById('mobile-kegiatan').classList.toggle('hidden')">Mahasiswa <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
     <div id="mobile-kegiatan" class="hidden pl-4 flex flex-col border-l-2 border-gold-400 ml-1">
-      <button class="py-2 text-left font-normal" onclick="showPage('akademik')">Akademik</button>
-      <button class="py-2 text-left font-normal" onclick="showPage('nonakademik')">Non Akademik</button>
+      <button class="py-2 text-left font-normal" onclick="showPage('akademik')">Kegiatan Akademik</button>
+      <button class="py-2 text-left font-normal" onclick="showPage('nonakademik')">Kegiatan Non Akademik</button>
     </div>
+    <button class="py-2 text-left" onclick="showPage('alumni')">Alumni</button>
     <button class="py-2 text-left" onclick="showPage('pmb')">PMB</button>
     <button class="py-2 text-left" onclick="showPage('kontak')">Kontak</button>
     <button class="py-2 text-left text-maroon-700" onclick="openAdmin()"><i class="fa-solid fa-lock mr-1"></i>Admin</button>
@@ -324,7 +326,7 @@ tailwind.config = { theme: { extend: { colors: {
     <img id="banner-img-akademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
     <div class="absolute inset-0 bg-black/40"></div>
     <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
-      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">Kegiatan Mahasiswa</p>
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">Mahasiswa</p>
       <h1 id="act-title-akademik" class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight"></h1>
     </div>
   </div>
@@ -340,13 +342,29 @@ tailwind.config = { theme: { extend: { colors: {
     <img id="banner-img-nonakademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
     <div class="absolute inset-0 bg-black/40"></div>
     <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
-      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">Kegiatan Mahasiswa</p>
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">Mahasiswa</p>
       <h1 id="act-title-nonakademik" class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight"></h1>
     </div>
   </div>
   <div class="max-w-6xl mx-auto px-4 py-12">
     <p id="act-desc-nonakademik" class="text-gray-700 leading-relaxed max-w-3xl mb-8"></p>
     <div id="act-gallery-nonakademik" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+  </div>
+</section>
+
+<!-- ALUMNI -->
+<section id="page-alumni" class="page">
+  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
+    <img id="banner-img-alumni" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">STIKES Bethesda Tomohon</p>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">Alumni</h1>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <p id="alumni-intro" class="text-gray-700 leading-relaxed max-w-3xl mb-8">Testimoni dan kiprah lulusan Program Studi Administrasi Kesehatan yang telah bekerja di berbagai instansi pelayanan kesehatan.</p>
+    <div id="alumni-list" class="space-y-6"></div>
   </div>
 </section>
 
@@ -425,7 +443,7 @@ tailwind.config = { theme: { extend: { colors: {
   </div>
   <div class="text-center border-t border-white/10 py-4 space-y-1">
     <p class="text-xs text-maroon-200">&copy; 2027 Prodi Administrasi Kesehatan STIKES Bethesda Tomohon</p>
-    <p class="text-sm font-bold text-white tracking-wide">Design by Rivolta Alfiko</p>
+    <p class="text-sm font-bold text-white tracking-wide">Web Design by Rivolta Alfiko</p>
   </div>
 </footer>
 
@@ -456,6 +474,7 @@ tailwind.config = { theme: { extend: { colors: {
         <button onclick="switchAdminTab('pengumuman')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="pengumuman"><i class="fa-solid fa-bullhorn mr-1"></i>Berita & Galeri</button>
         <button onclick="switchAdminTab('dosen')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="dosen"><i class="fa-solid fa-chalkboard-user mr-1"></i>Profil & Dosen</button>
         <button onclick="switchAdminTab('kegiatan')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="kegiatan"><i class="fa-solid fa-images mr-1"></i>Kegiatan</button>
+        <button onclick="switchAdminTab('alumni')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="alumni"><i class="fa-solid fa-user-graduate mr-1"></i>Alumni</button>
         <button onclick="switchAdminTab('banner')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="banner"><i class="fa-solid fa-panorama mr-1"></i>Banner</button>
         <button onclick="switchAdminTab('kontak')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="kontak"><i class="fa-solid fa-address-book mr-1"></i>PMB & Kontak</button>
       </div>
@@ -781,7 +800,7 @@ tailwind.config = { theme: { extend: { colors: {
 
       <!-- ADMIN TAB: KEGIATAN MAHASISWA -->
       <div id="admin-tab-kegiatan" class="admin-tab-content hidden space-y-4">
-        <p class="text-xs text-gray-500">Kelola galeri foto dan uraian untuk menu Kegiatan Mahasiswa. Foto otomatis diperkecil agar muat disimpan. Ubah keterangan foto lalu klik Simpan.</p>
+        <p class="text-xs text-gray-500">Kelola galeri foto dan uraian untuk menu Mahasiswa. Foto otomatis diperkecil agar muat disimpan. Ubah keterangan foto lalu klik Simpan.</p>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Kegiatan Akademik</h5>
           <input type="text" id="edit-act-title-akademik" placeholder="Judul halaman" class="w-full px-3 py-1.5 border rounded-lg text-xs">
@@ -798,6 +817,17 @@ tailwind.config = { theme: { extend: { colors: {
           <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(event, 'nonakademik')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
           <div id="act-admin-list-nonakademik" class="space-y-2"></div>
         </div>
+      </div>
+
+      <!-- ADMIN TAB: ALUMNI -->
+      <div id="admin-tab-alumni" class="admin-tab-content hidden space-y-4">
+        <p class="text-xs text-gray-500">Kelola foto, judul, dan uraian kegiatan atau testimoni alumni. Klik &quot;Tambah Kegiatan Alumni&quot; untuk menambah baris baru setelah baris yang ada.</p>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Pengantar Halaman Alumni</h5>
+          <textarea id="edit-alumni-intro" rows="2" placeholder="Kalimat pengantar" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div id="alumni-admin-list" class="space-y-3"></div>
+        <button type="button" onclick="addAlumni()" class="w-full bg-gold-400 hover:bg-gold-500 text-maroon-900 font-bold py-2.5 rounded-xl text-sm"><i class="fa-solid fa-plus mr-1.5"></i>Tambah Kegiatan Alumni</button>
       </div>
 
       <!-- ADMIN TAB: BANNER -->
@@ -942,6 +972,29 @@ tailwind.config = { theme: { extend: { colors: {
           </div>
         </div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Alumni</h5>
+          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'alumni')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
+            <select id="banner-pos-alumni" onchange="setBannerPos('alumni', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="atas">Atas</option>
+              <option value="tengah">Tengah</option>
+              <option value="bawah">Bawah</option>
+            </select>
+            <button type="button" onclick="removeBanner('alumni')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
+              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-alumni" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
+              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-alumni" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner PMB</h5>
           <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'pmb')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
           <div class="flex items-center gap-2">
@@ -1071,7 +1124,7 @@ tailwind.config = { theme: { extend: { colors: {
     'pmb-syarat-intro','pmb-jalur-intro','brosur-desc',
     'act-title-akademik','act-desc-akademik','act-title-nonakademik','act-desc-nonakademik'];
   const IMG_IDS = ['dosen-img-1','brosur-img'];
-  TEXT_IDS.push('visi-text');
+  TEXT_IDS.push('visi-text', 'alumni-intro');
   for (let i = 1; i <= 4; i++) TEXT_IDS.push('stat-val-' + i, 'stat-label-' + i, 'stat-desc-' + i);
   for (let i = 1; i <= N_NEWS; i++) { TEXT_IDS.push('news-tag-' + i, 'news-title-' + i, 'news-desc-' + i); IMG_IDS.push('gallery-img-' + i); }
   for (let d = 1; d <= N_DOSEN; d++) { TEXT_IDS.push('dosen-name-' + d, 'dosen-nidn-' + d, 'dosen-expert-' + d); IMG_IDS.push('dosen-img-' + (d + 1)); }
@@ -1298,6 +1351,8 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`edit-stat-label-${i}`).value = document.getElementById(`stat-label-${i}`).textContent.trim();
       document.getElementById(`edit-stat-desc-${i}`).value = document.getElementById(`stat-desc-${i}`).textContent.trim();
     }
+    document.getElementById('edit-alumni-intro').value = document.getElementById('alumni-intro').textContent.trim();
+    renderAdminAlumni();
     document.getElementById('edit-visi-text').value = document.getElementById('visi-text').textContent.trim();
     document.getElementById('edit-misi').value = MISI.join('\n');
     renderAdminGallery();
@@ -1365,7 +1420,7 @@ tailwind.config = { theme: { extend: { colors: {
 
   // ---------- Banner halaman ----------
   const BANNER_KEY = 'adminkes-bethesda-banner-v1';
-  const BANNER_KEYS = ['beranda','profil','dosen','berita','akademik','nonakademik','pmb','kontak'];
+  const BANNER_KEYS = ['beranda','profil','dosen','berita','akademik','nonakademik','alumni','pmb','kontak'];
   const POS = { atas: 'center top', tengah: 'center center', bawah: 'center bottom' };
   let BANNERS = {};
   BANNER_KEYS.forEach(k => BANNERS[k] = { src: '', pos: 'tengah' });
@@ -1481,6 +1536,112 @@ tailwind.config = { theme: { extend: { colors: {
     if (key === 'site') { const el = document.getElementById('site-logo'); el.src = ph(512, 512, '#800000', 'LOGO'); }
     applyLogos(); persistLogos();
     showToast('Logo dikembalikan', 'success');
+  }
+
+
+  // ---------- Alumni ----------
+  const ALUMNI_KEY = 'adminkes-bethesda-alumni-v1';
+  let ALUMNI = [
+    { src: ph(600, 450, '#800000', 'Foto Alumni 1'), title: 'Nama Alumni, S.Kes \u2013 Jabatan di Instansi', desc: 'Uraian kegiatan atau testimoni alumni yang sudah bekerja ditampilkan di sini.' },
+    { src: ph(600, 450, '#660000', 'Foto Alumni 2'), title: 'Nama Alumni, S.Kes \u2013 Jabatan di Instansi', desc: 'Uraian kegiatan atau testimoni alumni yang sudah bekerja ditampilkan di sini.' },
+    { src: ph(600, 450, '#4a0404', 'Foto Alumni 3'), title: 'Nama Alumni, S.Kes \u2013 Jabatan di Instansi', desc: 'Uraian kegiatan atau testimoni alumni yang sudah bekerja ditampilkan di sini.' }
+  ];
+
+  function renderAlumni() {
+    const box = document.getElementById('alumni-list');
+    box.replaceChildren();
+    if (!ALUMNI.length) {
+      const p = document.createElement('p');
+      p.className = 'text-sm text-gray-500 bg-white border border-dashed rounded-xl p-8 text-center';
+      p.textContent = 'Belum ada data alumni.';
+      box.appendChild(p);
+      return;
+    }
+    ALUMNI.forEach((a, i) => {
+      const card = document.createElement('article');
+      card.className = 'bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden flex flex-col ' + (i % 2 ? 'md:flex-row-reverse' : 'md:flex-row');
+      const img = document.createElement('img');
+      img.src = a.src; img.alt = a.title || 'Foto alumni';
+      img.className = 'w-full aspect-[4/3] md:aspect-auto md:w-80 md:flex-shrink-0 md:min-h-[14rem] object-cover';
+      const body = document.createElement('div');
+      body.className = 'p-6 flex flex-col justify-center';
+      if (a.title) {
+        const t = document.createElement('h3');
+        t.className = 'font-bold text-lg text-maroon-800 mb-2'; t.textContent = a.title; body.appendChild(t);
+      }
+      if (a.desc) {
+        const p = document.createElement('p');
+        p.className = 'text-sm text-gray-700 leading-relaxed whitespace-pre-line'; p.textContent = a.desc; body.appendChild(p);
+      }
+      card.append(img, body);
+      box.appendChild(card);
+    });
+  }
+
+  function syncAlumni() {
+    document.querySelectorAll('.al-title').forEach(inp => { const a = ALUMNI[parseInt(inp.dataset.idx, 10)]; if (a) a.title = inp.value; });
+    document.querySelectorAll('.al-desc').forEach(inp => { const a = ALUMNI[parseInt(inp.dataset.idx, 10)]; if (a) a.desc = inp.value; });
+  }
+
+  function persistAlumni() {
+    try { localStorage.setItem(ALUMNI_KEY, JSON.stringify(ALUMNI)); return true; } catch (e) { return false; }
+  }
+
+  function renderAdminAlumni() {
+    const box = document.getElementById('alumni-admin-list');
+    box.replaceChildren();
+    ALUMNI.forEach((a, i) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'p-3 bg-gray-50 rounded-xl border space-y-2';
+      const head = document.createElement('div');
+      head.className = 'flex items-center justify-between gap-2';
+      const h5 = document.createElement('h5');
+      h5.className = 'font-bold text-xs text-maroon-800 uppercase'; h5.textContent = 'Baris Alumni ' + (i + 1);
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'text-xs bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1 rounded font-bold';
+      del.innerHTML = '<i class="fa-solid fa-trash mr-1"></i>Hapus';
+      del.addEventListener('click', () => removeAlumni(i));
+      head.append(h5, del);
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2';
+      const th = document.createElement('img');
+      th.src = a.src; th.alt = ''; th.className = 'w-16 h-12 object-cover rounded flex-shrink-0';
+      const file = document.createElement('input');
+      file.type = 'file'; file.accept = 'image/*';
+      file.className = 'w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white';
+      file.addEventListener('change', ev => handleAlumniPhoto(ev, i));
+      row.append(th, file);
+      const title = document.createElement('input');
+      title.type = 'text'; title.value = a.title || ''; title.placeholder = 'Judul kegiatan / nama alumni';
+      title.dataset.idx = i; title.className = 'al-title w-full px-3 py-1.5 border rounded-lg text-xs';
+      const desc = document.createElement('textarea');
+      desc.rows = 3; desc.value = a.desc || ''; desc.placeholder = 'Uraian kegiatan atau testimoni';
+      desc.dataset.idx = i; desc.className = 'al-desc w-full px-3 py-1.5 border rounded-lg text-xs';
+      wrap.append(head, row, title, desc);
+      box.appendChild(wrap);
+    });
+  }
+
+  function addAlumni() {
+    syncAlumni();
+    ALUMNI.push({ src: ph(600, 450, '#800000', 'Foto Alumni ' + (ALUMNI.length + 1)), title: '', desc: '' });
+    persistAlumni(); renderAdminAlumni(); renderAlumni();
+    showToast('Baris alumni baru ditambahkan', 'success');
+  }
+  function removeAlumni(i) {
+    syncAlumni();
+    ALUMNI.splice(i, 1);
+    persistAlumni(); renderAdminAlumni(); renderAlumni();
+    showToast('Baris alumni dihapus', 'success');
+  }
+  async function handleAlumniPhoto(event, i) {
+    const input = event.target, file = input.files && input.files[0];
+    if (!file) return;
+    syncAlumni();
+    try { ALUMNI[i].src = await compressImage(file, 1000, 0.78); } catch (e) { showToast('Foto tidak dapat dibaca', 'error'); return; }
+    const ok = persistAlumni();
+    renderAdminAlumni(); renderAlumni();
+    showToast(ok ? 'Foto alumni diperbarui' : 'Foto aktif, tetapi terlalu besar untuk disimpan permanen di browser', ok ? 'success' : 'error');
   }
 
   // ---------- Dosen: link akun & jabatan ----------
@@ -1700,6 +1861,11 @@ tailwind.config = { theme: { extend: { colors: {
     const lg = JSON.parse(localStorage.getItem(LOGO_KEY) || 'null');
     if (lg) ['site', 'campus'].forEach(k => { if (typeof lg[k] === 'string' && lg[k].startsWith('data:image/')) LOGOS[k] = lg[k]; });
   } catch (e) {}
+  try {
+    const al = JSON.parse(localStorage.getItem(ALUMNI_KEY) || 'null');
+    if (Array.isArray(al)) ALUMNI = al.filter(x => x && typeof x.src === 'string' && x.src.startsWith('data:image/')).map(x => ({ src: x.src, title: String(x.title || ''), desc: String(x.desc || '') }));
+  } catch (e) {}
+  renderAlumni();
   applyLogos();
   renderStats();
   applyBanners();
@@ -1772,6 +1938,10 @@ tailwind.config = { theme: { extend: { colors: {
     }
     renderStats();
 
+    document.getElementById('alumni-intro').textContent = document.getElementById('edit-alumni-intro').value;
+    syncAlumni();
+    renderAlumni();
+    if (!persistAlumni()) warn = warn || 'data alumni terlalu besar untuk disimpan permanen di browser';
     document.getElementById('visi-text').textContent = document.getElementById('edit-visi-text').value;
     MISI = document.getElementById('edit-misi').value.split('\n').map(s => s.trim()).filter(Boolean);
     renderMisi();
