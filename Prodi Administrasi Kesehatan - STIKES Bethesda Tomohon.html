@@ -106,8 +106,15 @@ tailwind.config = { theme: { extend: { colors: {
 
 <!-- PROFIL -->
 <section id="page-profil" class="page">
+  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
+    <img id="banner-img-profil" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">STIKES Bethesda Tomohon</p>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">Profil Program Studi</h1>
+    </div>
+  </div>
   <div class="max-w-6xl mx-auto px-4 py-12">
-    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Profil Program Studi</h2>
     <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row gap-8">
       <div class="w-full md:w-64 flex-shrink-0 text-center">
         <img id="dosen-img-1" data-ph="300,350,#800000,Foto Kaprodi" alt="Kaprodi Adminkes" class="w-full rounded-2xl shadow-md object-cover mb-3">
@@ -133,14 +140,20 @@ tailwind.config = { theme: { extend: { colors: {
         </ul>
       </div>
     </div>
-    <p class="text-xs text-gray-400 mt-4">Catatan: teks visi dan misi di atas adalah contoh, silakan sesuaikan dengan dokumen resmi prodi.</p>
   </div>
 </section>
 
 <!-- DOSEN -->
 <section id="page-dosen" class="page">
+  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
+    <img id="banner-img-dosen" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">STIKES Bethesda Tomohon</p>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">Dosen Program Studi</h1>
+    </div>
+  </div>
   <div class="max-w-6xl mx-auto px-4 py-12">
-    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Dosen Program Studi</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <!-- Dosen Card 1 -->
       <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 text-center p-6">
@@ -188,14 +201,20 @@ tailwind.config = { theme: { extend: { colors: {
         <p id="dosen-jab-5" class="inline-block text-xs font-semibold text-gray-700 bg-gray-100 px-3 py-1 rounded-full"></p>
       </div>
     </div>
-    <p class="text-xs text-gray-400 mt-4">Nama, NIDN, dan foto dosen adalah contoh (placeholder).</p>
   </div>
 </section>
 
 <!-- BERITA -->
 <section id="page-berita" class="page">
+  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
+    <img id="banner-img-berita" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">STIKES Bethesda Tomohon</p>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">Berita & Pengumuman</h1>
+    </div>
+  </div>
   <div class="max-w-6xl mx-auto px-4 py-12">
-    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Berita & Pengumuman</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <!-- Berita 1 -->
       <article id="news-card-1" class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition flex flex-col">
@@ -276,36 +295,52 @@ tailwind.config = { theme: { extend: { colors: {
         </div>
       </article>
     </div>
-    <p class="text-xs text-gray-400 mt-4">Isi berita, kategori, dan tanggal adalah contoh; ubah lewat panel admin.</p>
   </div>
 </section>
 
 <!-- KEGIATAN MAHASISWA: AKADEMIK -->
 <section id="page-akademik" class="page">
+  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
+    <img id="banner-img-akademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">Kegiatan Mahasiswa</p>
+      <h1 id="act-title-akademik" class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight"></h1>
+    </div>
+  </div>
   <div class="max-w-6xl mx-auto px-4 py-12">
-    <p class="text-xs font-bold text-gold-500 uppercase tracking-wider mb-1">Kegiatan Mahasiswa</p>
-    <h2 id="act-title-akademik" class="text-3xl font-extrabold text-maroon-800 mb-3"></h2>
     <p id="act-desc-akademik" class="text-gray-700 leading-relaxed max-w-3xl mb-8"></p>
     <div id="act-gallery-akademik" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
-    <p class="text-xs text-gray-400 mt-6">Foto dan uraian kegiatan diperbarui oleh admin prodi.</p>
   </div>
 </section>
 
 <!-- KEGIATAN MAHASISWA: NONAKADEMIK -->
 <section id="page-nonakademik" class="page">
+  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
+    <img id="banner-img-nonakademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">Kegiatan Mahasiswa</p>
+      <h1 id="act-title-nonakademik" class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight"></h1>
+    </div>
+  </div>
   <div class="max-w-6xl mx-auto px-4 py-12">
-    <p class="text-xs font-bold text-gold-500 uppercase tracking-wider mb-1">Kegiatan Mahasiswa</p>
-    <h2 id="act-title-nonakademik" class="text-3xl font-extrabold text-maroon-800 mb-3"></h2>
     <p id="act-desc-nonakademik" class="text-gray-700 leading-relaxed max-w-3xl mb-8"></p>
     <div id="act-gallery-nonakademik" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
-    <p class="text-xs text-gray-400 mt-6">Foto dan uraian kegiatan diperbarui oleh admin prodi.</p>
   </div>
 </section>
 
 <!-- PMB -->
 <section id="page-pmb" class="page">
+  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
+    <img id="banner-img-pmb" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">STIKES Bethesda Tomohon</p>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">Penerimaan Mahasiswa Baru</h1>
+    </div>
+  </div>
   <div class="max-w-4xl mx-auto px-4 py-12">
-    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Penerimaan Mahasiswa Baru</h2>
     <div class="grid md:grid-cols-2 gap-6">
       <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
         <h3 class="font-bold text-maroon-700 mb-2"><i class="fa-solid fa-list-check mr-2"></i>Persyaratan</h3>
@@ -331,22 +366,27 @@ tailwind.config = { theme: { extend: { colors: {
     </div>
     <div class="bg-maroon-50 border border-maroon-200 rounded-2xl p-6 mt-6 text-sm text-maroon-900">
       Untuk jadwal, biaya, dan formulir resmi, hubungi admin PMB melalui WhatsApp <a class="contact-wa font-bold underline hover:text-maroon-700" target="_blank" rel="noopener noreferrer" href="#">+62 812-3456-7890</a> atau email <a class="contact-email font-bold underline hover:text-maroon-700" target="_blank" rel="noopener noreferrer" href="#">adminkes@stikesbethesdatomohon.ac.id</a>.
-      <p class="text-xs text-maroon-700 mt-2">Persyaratan di atas adalah contoh; sesuaikan dengan ketentuan resmi kampus.</p>
     </div>
   </div>
 </section>
 
 <!-- KONTAK -->
 <section id="page-kontak" class="page">
+  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
+    <img id="banner-img-kontak" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
+      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">STIKES Bethesda Tomohon</p>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">Kontak Kami</h1>
+    </div>
+  </div>
   <div class="max-w-4xl mx-auto px-4 py-12">
-    <h2 class="text-3xl font-extrabold text-maroon-800 mb-8">Kontak Kami</h2>
     <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8 space-y-4 text-sm">
       <p><i class="fa-solid fa-location-dot w-6 text-maroon-700"></i> STIKES Bethesda Tomohon, Kota Tomohon, Sulawesi Utara</p>
       <p><i class="fa-brands fa-whatsapp w-6 text-maroon-700"></i> <a class="contact-wa hover:underline" target="_blank" rel="noopener noreferrer" href="#">+62 812-3456-7890</a></p>
       <p><i class="fa-solid fa-envelope w-6 text-maroon-700"></i> <a class="contact-email hover:underline" target="_blank" rel="noopener noreferrer" href="#">adminkes@stikesbethesdatomohon.ac.id</a></p>
       <p><i class="fa-regular fa-clock w-6 text-maroon-700"></i> Senin &ndash; Jumat, 08.00 &ndash; 16.00 WITA</p>
     </div>
-    <p class="text-xs text-gray-400 mt-4">Alamat dan kontak adalah contoh; perbarui lewat panel admin atau ubah langsung di kode.</p>
   </div>
 </section>
 </main>
@@ -392,6 +432,7 @@ tailwind.config = { theme: { extend: { colors: {
         <button onclick="switchAdminTab('pengumuman')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="pengumuman"><i class="fa-solid fa-bullhorn mr-1"></i>Berita & Galeri</button>
         <button onclick="switchAdminTab('dosen')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="dosen"><i class="fa-solid fa-chalkboard-user mr-1"></i>Profil & Dosen</button>
         <button onclick="switchAdminTab('kegiatan')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="kegiatan"><i class="fa-solid fa-images mr-1"></i>Kegiatan</button>
+        <button onclick="switchAdminTab('banner')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="banner"><i class="fa-solid fa-panorama mr-1"></i>Banner</button>
         <button onclick="switchAdminTab('kontak')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="kontak"><i class="fa-solid fa-address-book mr-1"></i>PMB & Kontak</button>
       </div>
 
@@ -403,8 +444,8 @@ tailwind.config = { theme: { extend: { colors: {
             <input type="file" accept="image/*" onchange="handleImageUpload(event, 'site-logo')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-maroon-700 file:text-white">
           </div>
           <div class="p-3 bg-gray-50 rounded-xl border">
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Upload Hero Banner Utama</label>
-            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'hero-banner-img')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-maroon-700 file:text-white">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Banner semua halaman</label>
+            <button type="button" onclick="switchAdminTab('banner')" class="text-xs bg-maroon-700 hover:bg-maroon-800 text-white px-3 py-1.5 rounded-lg font-bold"><i class="fa-solid fa-image mr-1"></i>Buka tab Banner</button>
           </div>
         </div>
         <div>
@@ -685,6 +726,195 @@ tailwind.config = { theme: { extend: { colors: {
         </div>
       </div>
 
+      <!-- ADMIN TAB: BANNER -->
+      <div id="admin-tab-banner" class="admin-tab-content hidden space-y-4">
+        <p class="text-xs text-gray-500">Ganti banner tiap halaman kapan saja. Gunakan foto lebar (landscape). Foto otomatis diperkecil dan dipotong rata di tengah mengikuti layar; pilih &quot;Fokus foto&quot; agar bagian penting tetap terlihat di desktop maupun HP. Perubahan langsung tersimpan.</p>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Beranda</h5>
+          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'beranda')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
+            <select id="banner-pos-beranda" onchange="setBannerPos('beranda', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="atas">Atas</option>
+              <option value="tengah">Tengah</option>
+              <option value="bawah">Bawah</option>
+            </select>
+            <button type="button" onclick="removeBanner('beranda')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
+              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-beranda" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
+              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-beranda" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Profil</h5>
+          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'profil')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
+            <select id="banner-pos-profil" onchange="setBannerPos('profil', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="atas">Atas</option>
+              <option value="tengah">Tengah</option>
+              <option value="bawah">Bawah</option>
+            </select>
+            <button type="button" onclick="removeBanner('profil')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
+              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-profil" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
+              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-profil" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Dosen</h5>
+          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'dosen')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
+            <select id="banner-pos-dosen" onchange="setBannerPos('dosen', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="atas">Atas</option>
+              <option value="tengah">Tengah</option>
+              <option value="bawah">Bawah</option>
+            </select>
+            <button type="button" onclick="removeBanner('dosen')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
+              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-dosen" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
+              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-dosen" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Berita &amp; Pengumuman</h5>
+          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'berita')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
+            <select id="banner-pos-berita" onchange="setBannerPos('berita', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="atas">Atas</option>
+              <option value="tengah">Tengah</option>
+              <option value="bawah">Bawah</option>
+            </select>
+            <button type="button" onclick="removeBanner('berita')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
+              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-berita" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
+              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-berita" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Kegiatan Akademik</h5>
+          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'akademik')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
+            <select id="banner-pos-akademik" onchange="setBannerPos('akademik', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="atas">Atas</option>
+              <option value="tengah">Tengah</option>
+              <option value="bawah">Bawah</option>
+            </select>
+            <button type="button" onclick="removeBanner('akademik')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
+              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-akademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
+              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-akademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Kegiatan Non Akademik</h5>
+          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'nonakademik')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
+            <select id="banner-pos-nonakademik" onchange="setBannerPos('nonakademik', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="atas">Atas</option>
+              <option value="tengah">Tengah</option>
+              <option value="bawah">Bawah</option>
+            </select>
+            <button type="button" onclick="removeBanner('nonakademik')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
+              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-nonakademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
+              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-nonakademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner PMB</h5>
+          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'pmb')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
+            <select id="banner-pos-pmb" onchange="setBannerPos('pmb', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="atas">Atas</option>
+              <option value="tengah">Tengah</option>
+              <option value="bawah">Bawah</option>
+            </select>
+            <button type="button" onclick="removeBanner('pmb')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
+              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-pmb" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
+              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-pmb" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Kontak</h5>
+          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'kontak')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          <div class="flex items-center gap-2">
+            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
+            <select id="banner-pos-kontak" onchange="setBannerPos('kontak', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
+              <option value="atas">Atas</option>
+              <option value="tengah">Tengah</option>
+              <option value="bawah">Bawah</option>
+            </select>
+            <button type="button" onclick="removeBanner('kontak')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
+          </div>
+          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
+              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-kontak" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+            <div>
+              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
+              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-kontak" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ADMIN TAB 4: PMB & KONTAK -->
       <div id="admin-tab-kontak" class="admin-tab-content hidden space-y-3">
         <p class="text-xs text-gray-500">Perbarui uraian PMB, brosur, dan informasi kontak yang tampil di website.</p>
@@ -762,7 +992,7 @@ tailwind.config = { theme: { extend: { colors: {
   const TEXT_IDS = ['site-title-main','site-title-sub','hero-title','hero-desc','kaprodi-name','sambutan-text',
     'pmb-syarat-intro','pmb-jalur-intro','brosur-desc',
     'act-title-akademik','act-desc-akademik','act-title-nonakademik','act-desc-nonakademik'];
-  const IMG_IDS = ['site-logo','hero-banner-img','dosen-img-1','brosur-img'];
+  const IMG_IDS = ['site-logo','dosen-img-1','brosur-img'];
   for (let i = 1; i <= N_NEWS; i++) { TEXT_IDS.push('news-tag-' + i, 'news-title-' + i, 'news-desc-' + i); IMG_IDS.push('gallery-img-' + i); }
   for (let d = 1; d <= N_DOSEN; d++) { TEXT_IDS.push('dosen-name-' + d, 'dosen-nidn-' + d, 'dosen-expert-' + d); IMG_IDS.push('dosen-img-' + (d + 1)); }
   // Link download brosur untuk SEMUA pengunjung: isi di sini (contoh: 'https://drive.google.com/file/d/XXXX/view').
@@ -966,6 +1196,7 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById('edit-act-desc-' + k).value = document.getElementById('act-desc-' + k).textContent.trim();
     });
     renderAdminGallery();
+    renderAdminBanners();
 
     // PMB
     document.getElementById('edit-pmb-syarat-intro').value = document.getElementById('pmb-syarat-intro').textContent.trim();
@@ -1025,6 +1256,66 @@ tailwind.config = { theme: { extend: { colors: {
     return true;
   }
 
+
+
+  // ---------- Banner halaman ----------
+  const BANNER_KEY = 'adminkes-bethesda-banner-v1';
+  const BANNER_KEYS = ['beranda','profil','dosen','berita','akademik','nonakademik','pmb','kontak'];
+  const POS = { atas: 'center top', tengah: 'center center', bawah: 'center bottom' };
+  let BANNERS = {};
+  BANNER_KEYS.forEach(k => BANNERS[k] = { src: '', pos: 'tengah' });
+
+  function bannerEl(key) { return document.getElementById(key === 'beranda' ? 'hero-banner-img' : 'banner-img-' + key); }
+
+  function applyBanners() {
+    BANNER_KEYS.forEach(key => {
+      const b = BANNERS[key], img = bannerEl(key);
+      img.style.objectPosition = POS[b.pos] || POS.tengah;
+      if (b.src) { img.src = b.src; img.classList.remove('hidden'); }
+      else if (key !== 'beranda') { img.removeAttribute('src'); img.classList.add('hidden'); }
+    });
+  }
+
+  function renderAdminBanners() {
+    BANNER_KEYS.forEach(key => {
+      const b = BANNERS[key];
+      const src = b.src || (key === 'beranda' ? bannerEl('beranda').src : '');
+      document.getElementById('banner-pos-' + key).value = b.pos;
+      ['d', 'm'].forEach(t => {
+        const p = document.getElementById('banner-prev-' + t + '-' + key);
+        p.style.objectPosition = POS[b.pos] || POS.tengah;
+        if (src) { p.src = src; p.classList.remove('hidden'); } else { p.removeAttribute('src'); p.classList.add('hidden'); }
+      });
+    });
+  }
+
+  function persistBanners() {
+    try { localStorage.setItem(BANNER_KEY, JSON.stringify(BANNERS)); return true; } catch (e) { return false; }
+  }
+
+  async function handleBannerUpload(event, key) {
+    const input = event.target, file = input.files && input.files[0];
+    if (!file) return;
+    try {
+      BANNERS[key].src = await compressImage(file, 1600, 0.78);
+    } catch (e) { showToast('Foto tidak dapat dibaca', 'error'); return; }
+    input.value = '';
+    applyBanners(); renderAdminBanners();
+    const ok = persistBanners();
+    showToast(ok ? 'Banner berhasil diperbarui!' : 'Banner aktif, tetapi terlalu besar untuk disimpan permanen di browser', ok ? 'success' : 'error');
+  }
+
+  function setBannerPos(key, pos) {
+    BANNERS[key].pos = POS[pos] ? pos : 'tengah';
+    applyBanners(); renderAdminBanners(); persistBanners();
+  }
+
+  function removeBanner(key) {
+    BANNERS[key].src = '';
+    if (key === 'beranda') bannerEl('beranda').src = ph(1400, 600, '#660000', 'Banner Prodi Administrasi Kesehatan');
+    applyBanners(); renderAdminBanners(); persistBanners();
+    showToast('Banner dikembalikan ke tampilan standar', 'success');
+  }
 
   // ---------- Dosen: link akun & jabatan ----------
   function renderDosen() {
@@ -1234,6 +1525,11 @@ tailwind.config = { theme: { extend: { colors: {
     const g = JSON.parse(localStorage.getItem(GAL_KEY) || 'null');
     if (g) ACT_KEYS.forEach(k => { if (Array.isArray(g[k])) ACT[k].photos = g[k].filter(p => p && typeof p.src === 'string' && p.src.startsWith('data:image/')).map(p => ({ src: p.src, cap: String(p.cap || '') })); });
   } catch (e) {}
+  try {
+    const bs = JSON.parse(localStorage.getItem(BANNER_KEY) || 'null');
+    if (bs) BANNER_KEYS.forEach(k => { if (bs[k]) BANNERS[k] = { src: (typeof bs[k].src === 'string' && bs[k].src.startsWith('data:image/')) ? bs[k].src : '', pos: POS[bs[k].pos] ? bs[k].pos : 'tengah' }; });
+  } catch (e) {}
+  applyBanners();
   renderPmb();
   renderBrosur();
   renderNews();
