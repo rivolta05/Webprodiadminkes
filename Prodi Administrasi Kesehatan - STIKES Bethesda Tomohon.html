@@ -130,15 +130,11 @@ tailwind.config = { theme: { extend: { colors: {
     <div class="grid md:grid-cols-2 gap-6 mt-8">
       <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
         <h3 class="font-bold text-maroon-700 mb-2"><i class="fa-solid fa-eye mr-2"></i>Visi</h3>
-        <p class="text-sm text-gray-700">Menjadi program studi administrasi kesehatan yang unggul, inovatif, dan berlandaskan nilai pelayanan Kristiani di tingkat nasional pada tahun 2030.</p>
+        <p id="visi-text" class="text-sm text-gray-700 leading-relaxed">Menjadi program studi administrasi kesehatan yang unggul, inovatif, dan berlandaskan nilai pelayanan Kristiani di tingkat nasional pada tahun 2030.</p>
       </div>
       <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
         <h3 class="font-bold text-maroon-700 mb-2"><i class="fa-solid fa-bullseye mr-2"></i>Misi</h3>
-        <ul class="text-sm text-gray-700 list-disc ml-5 space-y-1">
-          <li>Menyelenggarakan pendidikan administrasi kesehatan yang bermutu.</li>
-          <li>Melaksanakan penelitian dan pengabdian kepada masyarakat di bidang manajemen kesehatan.</li>
-          <li>Membangun kemitraan dengan fasilitas pelayanan kesehatan.</li>
-        </ul>
+        <ul id="misi-list" class="text-sm text-gray-700 list-disc ml-5 space-y-1"></ul>
       </div>
     </div>
     <h3 class="text-xl font-bold text-maroon-800 mt-10 mb-4">Informasi Program Studi</h3>
@@ -631,6 +627,14 @@ tailwind.config = { theme: { extend: { colors: {
           <input type="text" id="edit-kaprodi-name" placeholder="Nama Kaprodi" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           <textarea id="edit-sambutan-text" rows="3" placeholder="Uraian Sambutan" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
         </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Visi &amp; Misi Program Studi</h5>
+          <label class="block text-[11px] font-semibold text-gray-600">Uraian Visi</label>
+          <textarea id="edit-visi-text" rows="3" placeholder="Tulis visi program studi" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          <label class="block text-[11px] font-semibold text-gray-600">Uraian Misi</label>
+          <textarea id="edit-misi" rows="6" placeholder="Satu butir misi per baris" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          <p class="text-[11px] text-gray-400">Tulis satu butir misi per baris; tiap baris tampil sebagai satu poin di halaman Profil.</p>
+        </div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-3">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Ringkasan Prodi (Beranda) &amp; Uraian di Profil</h5>
           <p class="text-[11px] text-gray-500">Nilai dan nama tampil di kartu Beranda. Uraian tampil di halaman Profil Program Studi.</p>
@@ -1067,6 +1071,7 @@ tailwind.config = { theme: { extend: { colors: {
     'pmb-syarat-intro','pmb-jalur-intro','brosur-desc',
     'act-title-akademik','act-desc-akademik','act-title-nonakademik','act-desc-nonakademik'];
   const IMG_IDS = ['dosen-img-1','brosur-img'];
+  TEXT_IDS.push('visi-text');
   for (let i = 1; i <= 4; i++) TEXT_IDS.push('stat-val-' + i, 'stat-label-' + i, 'stat-desc-' + i);
   for (let i = 1; i <= N_NEWS; i++) { TEXT_IDS.push('news-tag-' + i, 'news-title-' + i, 'news-desc-' + i); IMG_IDS.push('gallery-img-' + i); }
   for (let d = 1; d <= N_DOSEN; d++) { TEXT_IDS.push('dosen-name-' + d, 'dosen-nidn-' + d, 'dosen-expert-' + d); IMG_IDS.push('dosen-img-' + (d + 1)); }
@@ -1084,6 +1089,18 @@ tailwind.config = { theme: { extend: { colors: {
     ]
   };
   let brosurUrl = DEFAULT_BROSUR_URL;
+
+  // Butir misi (satu item per baris di panel admin)
+  let MISI = [
+    'Menyelenggarakan pendidikan administrasi kesehatan yang bermutu.',
+    'Melaksanakan penelitian dan pengabdian kepada masyarakat di bidang manajemen kesehatan.',
+    'Membangun kemitraan dengan fasilitas pelayanan kesehatan.'
+  ];
+  function renderMisi() {
+    const ul = document.getElementById('misi-list');
+    ul.replaceChildren();
+    MISI.forEach(m => { const li = document.createElement('li'); li.textContent = m; ul.appendChild(li); });
+  }
 
   // Tanggal & status terbit berita (format tanggal: YYYY-MM-DD)
   let NEWS = [
@@ -1281,6 +1298,8 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`edit-stat-label-${i}`).value = document.getElementById(`stat-label-${i}`).textContent.trim();
       document.getElementById(`edit-stat-desc-${i}`).value = document.getElementById(`stat-desc-${i}`).textContent.trim();
     }
+    document.getElementById('edit-visi-text').value = document.getElementById('visi-text').textContent.trim();
+    document.getElementById('edit-misi').value = MISI.join('\n');
     renderAdminGallery();
     renderAdminBanners();
 
@@ -1635,7 +1654,7 @@ tailwind.config = { theme: { extend: { colors: {
   // Penyimpanan di browser (opsional, aman jika gagal)
   function persist() {
     try {
-      const data = { pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, dosen: DOSEN, text: {}, img: {} };
+      const data = { pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, dosen: DOSEN, misi: MISI, text: {}, img: {} };
       TEXT_IDS.forEach(id => data.text[id] = document.getElementById(id).textContent);
       IMG_IDS.forEach(id => { const s = document.getElementById(id).src; if (s.startsWith('data:image/') && !s.startsWith('data:image/svg+xml')) data.img[id] = s; });
       localStorage.setItem(STORE_KEY, JSON.stringify(data));
@@ -1652,6 +1671,7 @@ tailwind.config = { theme: { extend: { colors: {
       if (data.contact && typeof data.contact.wa === 'string' && typeof data.contact.email === 'string') {
         CONTACT = Object.assign(CONTACT, data.contact);
       } else if (data.wa && data.email) { CONTACT.wa = data.wa; CONTACT.email = data.email; }
+      if (Array.isArray(data.misi) && data.misi.every(x => typeof x === 'string')) MISI = data.misi;
       if (Array.isArray(data.dosen)) data.dosen.slice(0, N_DOSEN).forEach((x, i) => { if (x) DOSEN[i] = Object.assign(DOSEN[i], x); });
       if (Array.isArray(data.news)) data.news.slice(0, N_NEWS).forEach((n, i) => { if (n && typeof n.d === 'string') NEWS[i] = { d: n.d, p: n.p !== false }; });
       if (typeof data.brosurUrl === 'string' && data.brosurUrl) brosurUrl = data.brosurUrl;
@@ -1683,6 +1703,7 @@ tailwind.config = { theme: { extend: { colors: {
   applyLogos();
   renderStats();
   applyBanners();
+  renderMisi();
   renderPmb();
   renderBrosur();
   renderNews();
@@ -1750,6 +1771,10 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`stat-desc-${i}`).textContent = document.getElementById(`edit-stat-desc-${i}`).value;
     }
     renderStats();
+
+    document.getElementById('visi-text').textContent = document.getElementById('edit-visi-text').value;
+    MISI = document.getElementById('edit-misi').value.split('\n').map(s => s.trim()).filter(Boolean);
+    renderMisi();
 
     // Kegiatan Mahasiswa
     syncCaptions();
