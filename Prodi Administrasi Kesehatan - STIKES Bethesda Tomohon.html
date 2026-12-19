@@ -29,7 +29,7 @@ tailwind.config = { theme: { extend: { colors: {
 <header class="bg-white shadow-sm sticky top-0 z-40">
   <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
     <button onclick="showPage('beranda')" class="flex items-center gap-3 text-left">
-      <img id="site-logo" data-ph="120,120,#800000,LOGO" alt="Logo STIKES" class="w-12 h-12 rounded-full object-cover border-2 border-gold-400">
+      <span class="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-full bg-white border-2 border-gold-400 shadow-sm p-1 flex items-center justify-center overflow-hidden"><img id="site-logo" data-ph="512,512,#800000,LOGO" alt="Logo STIKES" class="w-full h-full object-contain"></span>
       <span>
         <span id="site-title-main" class="block font-extrabold text-maroon-800 leading-tight">STIKES Bethesda Tomohon</span>
         <span id="site-title-sub" class="block text-xs text-gray-500">Program Studi Sarjana Administrasi Kesehatan</span>
@@ -77,7 +77,8 @@ tailwind.config = { theme: { extend: { colors: {
   <div class="relative bg-maroon-800 text-white overflow-hidden">
     <img id="hero-banner-img" data-ph="1400,600,#660000,Banner Prodi Administrasi Kesehatan" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-40">
     <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28">
-      <span class="inline-block bg-gold-400 text-maroon-900 text-xs font-bold px-3 py-1 rounded-full mb-4">Terakreditasi &bull; Sarjana (S1)</span>
+      <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white shadow-lg border-2 border-gold-400 p-1.5 mb-4 flex items-center justify-center overflow-hidden"><img id="campus-logo-img" data-ph="512,512,#800000,LOGO" alt="Logo Kampus" class="w-full h-full object-contain"></div>
+      <span class="inline-block bg-gold-400 text-maroon-900 text-xs font-bold px-3 py-1 rounded-full mb-4">Terakreditasi Unggul | Sarjana (S1)</span>
       <h1 id="hero-title" class="text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl">Mencetak Administrator Kesehatan yang Profesional, Digital, dan Berintegritas</h1>
       <p id="hero-desc" class="mt-4 max-w-2xl text-maroon-100 text-base md:text-lg">Program Studi Administrasi Kesehatan STIKES Bethesda Tomohon membekali mahasiswa dengan kompetensi manajemen rumah sakit, mutu layanan, sistem informasi kesehatan, dan kebijakan kesehatan.</p>
       <div class="mt-8 flex flex-wrap gap-3">
@@ -88,10 +89,10 @@ tailwind.config = { theme: { extend: { colors: {
   </div>
 
   <div class="max-w-6xl mx-auto px-4 -mt-8 relative grid grid-cols-2 md:grid-cols-4 gap-4">
-    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div class="text-2xl font-extrabold text-maroon-700">S1</div><div class="text-xs text-gray-500">Jenjang</div></div>
-    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div class="text-2xl font-extrabold text-maroon-700">8 Smt</div><div class="text-xs text-gray-500">Masa Studi</div></div>
-    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div class="text-2xl font-extrabold text-maroon-700">144 SKS</div><div class="text-xs text-gray-500">Beban Studi</div></div>
-    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div class="text-2xl font-extrabold text-maroon-700">S.Adm.Kes</div><div class="text-xs text-gray-500">Gelar Lulusan</div></div>
+    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div id="stat-val-1" class="text-xl sm:text-2xl font-extrabold text-maroon-700">S1</div><div id="stat-label-1" class="text-xs text-gray-500">Jenjang</div></div>
+    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div id="stat-val-2" class="text-xl sm:text-2xl font-extrabold text-maroon-700">8 Semester</div><div id="stat-label-2" class="text-xs text-gray-500">Masa Studi</div></div>
+    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div id="stat-val-3" class="text-xl sm:text-2xl font-extrabold text-maroon-700">145 SKS</div><div id="stat-label-3" class="text-xs text-gray-500">Beban Studi</div></div>
+    <div class="bg-white rounded-2xl shadow-md p-5 text-center"><div id="stat-val-4" class="text-xl sm:text-2xl font-extrabold text-maroon-700">S.Kes</div><div id="stat-label-4" class="text-xs text-gray-500">Gelar Lulusan</div></div>
   </div>
 
   <div class="max-w-6xl mx-auto px-4 py-14">
@@ -138,6 +139,29 @@ tailwind.config = { theme: { extend: { colors: {
           <li>Melaksanakan penelitian dan pengabdian kepada masyarakat di bidang manajemen kesehatan.</li>
           <li>Membangun kemitraan dengan fasilitas pelayanan kesehatan.</li>
         </ul>
+      </div>
+    </div>
+    <h3 class="text-xl font-bold text-maroon-800 mt-10 mb-4">Informasi Program Studi</h3>
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+        <p id="stat-p-label-1" class="text-xs text-gray-500 uppercase tracking-wide"></p>
+        <h4 id="stat-p-val-1" class="text-xl font-extrabold text-maroon-700 mb-2"></h4>
+        <p id="stat-desc-1" class="text-sm text-gray-700 leading-relaxed">Program Sarjana (S1) Administrasi Kesehatan.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+        <p id="stat-p-label-2" class="text-xs text-gray-500 uppercase tracking-wide"></p>
+        <h4 id="stat-p-val-2" class="text-xl font-extrabold text-maroon-700 mb-2"></h4>
+        <p id="stat-desc-2" class="text-sm text-gray-700 leading-relaxed">Masa studi normal ditempuh selama 8 semester.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+        <p id="stat-p-label-3" class="text-xs text-gray-500 uppercase tracking-wide"></p>
+        <h4 id="stat-p-val-3" class="text-xl font-extrabold text-maroon-700 mb-2"></h4>
+        <p id="stat-desc-3" class="text-sm text-gray-700 leading-relaxed">Total beban studi 145 SKS yang terdiri dari mata kuliah teori, praktik, dan kegiatan lapangan.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-6">
+        <p id="stat-p-label-4" class="text-xs text-gray-500 uppercase tracking-wide"></p>
+        <h4 id="stat-p-val-4" class="text-xl font-extrabold text-maroon-700 mb-2"></h4>
+        <p id="stat-desc-4" class="text-sm text-gray-700 leading-relaxed">Lulusan berhak menyandang gelar Sarjana Kesehatan (S.Kes).</p>
       </div>
     </div>
   </div>
@@ -403,7 +427,10 @@ tailwind.config = { theme: { extend: { colors: {
       <p><i class="fa-solid fa-envelope mr-1"></i><a class="contact-email hover:underline" target="_blank" rel="noopener noreferrer" href="#">adminkes@stikesbethesdatomohon.ac.id</a></p>
     </div>
   </div>
-  <div class="text-center text-xs text-maroon-200 border-t border-white/10 py-3">&copy; 2026 Prodi Administrasi Kesehatan STIKES Bethesda Tomohon</div>
+  <div class="text-center border-t border-white/10 py-4 space-y-1">
+    <p class="text-xs text-maroon-200">&copy; 2027 Prodi Administrasi Kesehatan STIKES Bethesda Tomohon</p>
+    <p class="text-sm font-bold text-white tracking-wide">Design by Rivolta Alfiko</p>
+  </div>
 </footer>
 
 <!-- MODAL ADMIN -->
@@ -442,10 +469,17 @@ tailwind.config = { theme: { extend: { colors: {
       <div id="admin-scroll" class="flex-1 min-h-0 overflow-y-auto px-6 py-4 space-y-5">
       <!-- ADMIN TAB 1: LOGO & BANNER -->
       <div id="admin-tab-beranda" class="admin-tab-content space-y-4">
+        <p class="text-[11px] text-gray-500">Gunakan logo persegi (rasio 1:1), sebaiknya PNG transparan minimal 500 x 500 px agar tampil tajam dan simetris. Logo tidak dipotong.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-3 bg-gray-50 rounded-xl border">
             <label class="block text-xs font-semibold text-gray-700 mb-1">Upload Logo STIKES (Header)</label>
-            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'site-logo')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-maroon-700 file:text-white">
+            <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'site')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-maroon-700 file:text-white">
+            <button type="button" onclick="resetLogo('site')" class="mt-1.5 text-[11px] text-red-700 hover:underline">Kembalikan standar</button>
+          </div>
+          <div class="p-3 bg-gray-50 rounded-xl border">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Upload Logo Kampus (Beranda, di atas tulisan Terakreditasi)</label>
+            <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'campus')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-maroon-700 file:text-white">
+            <button type="button" onclick="resetLogo('campus')" class="mt-1.5 text-[11px] text-red-700 hover:underline">Samakan dengan logo header</button>
           </div>
           <div class="p-3 bg-gray-50 rounded-xl border">
             <label class="block text-xs font-semibold text-gray-700 mb-1">Banner semua halaman</label>
@@ -596,6 +630,38 @@ tailwind.config = { theme: { extend: { colors: {
           <input type="file" accept="image/*" onchange="handleImageUpload(event, 'dosen-img-1')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
           <input type="text" id="edit-kaprodi-name" placeholder="Nama Kaprodi" class="w-full px-3 py-1.5 border rounded-lg text-xs">
           <textarea id="edit-sambutan-text" rows="3" placeholder="Uraian Sambutan" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-3">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Ringkasan Prodi (Beranda) &amp; Uraian di Profil</h5>
+          <p class="text-[11px] text-gray-500">Nilai dan nama tampil di kartu Beranda. Uraian tampil di halaman Profil Program Studi.</p>
+          <div class="space-y-1.5 border-t pt-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="edit-stat-val-1" placeholder="Nilai (mis. 145 SKS)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+              <input type="text" id="edit-stat-label-1" placeholder="Nama (mis. Beban Studi)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <textarea id="edit-stat-desc-1" rows="2" placeholder="Uraian rinci untuk halaman Profil" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          </div>
+          <div class="space-y-1.5 border-t pt-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="edit-stat-val-2" placeholder="Nilai (mis. 145 SKS)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+              <input type="text" id="edit-stat-label-2" placeholder="Nama (mis. Beban Studi)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <textarea id="edit-stat-desc-2" rows="2" placeholder="Uraian rinci untuk halaman Profil" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          </div>
+          <div class="space-y-1.5 border-t pt-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="edit-stat-val-3" placeholder="Nilai (mis. 145 SKS)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+              <input type="text" id="edit-stat-label-3" placeholder="Nama (mis. Beban Studi)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <textarea id="edit-stat-desc-3" rows="2" placeholder="Uraian rinci untuk halaman Profil" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          </div>
+          <div class="space-y-1.5 border-t pt-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="edit-stat-val-4" placeholder="Nilai (mis. 145 SKS)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+              <input type="text" id="edit-stat-label-4" placeholder="Nama (mis. Beban Studi)" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+            </div>
+            <textarea id="edit-stat-desc-4" rows="2" placeholder="Uraian rinci untuk halaman Profil" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+          </div>
         </div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Identitas Dosen 1</h5>
@@ -1000,7 +1066,8 @@ tailwind.config = { theme: { extend: { colors: {
   const TEXT_IDS = ['site-title-main','site-title-sub','hero-title','hero-desc','kaprodi-name','sambutan-text',
     'pmb-syarat-intro','pmb-jalur-intro','brosur-desc',
     'act-title-akademik','act-desc-akademik','act-title-nonakademik','act-desc-nonakademik'];
-  const IMG_IDS = ['site-logo','dosen-img-1','brosur-img'];
+  const IMG_IDS = ['dosen-img-1','brosur-img'];
+  for (let i = 1; i <= 4; i++) TEXT_IDS.push('stat-val-' + i, 'stat-label-' + i, 'stat-desc-' + i);
   for (let i = 1; i <= N_NEWS; i++) { TEXT_IDS.push('news-tag-' + i, 'news-title-' + i, 'news-desc-' + i); IMG_IDS.push('gallery-img-' + i); }
   for (let d = 1; d <= N_DOSEN; d++) { TEXT_IDS.push('dosen-name-' + d, 'dosen-nidn-' + d, 'dosen-expert-' + d); IMG_IDS.push('dosen-img-' + (d + 1)); }
   // Link download brosur untuk SEMUA pengunjung: isi di sini (contoh: 'https://drive.google.com/file/d/XXXX/view').
@@ -1208,6 +1275,11 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById('edit-act-title-' + k).value = document.getElementById('act-title-' + k).textContent.trim();
       document.getElementById('edit-act-desc-' + k).value = document.getElementById('act-desc-' + k).textContent.trim();
     });
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById(`edit-stat-val-${i}`).value = document.getElementById(`stat-val-${i}`).textContent.trim();
+      document.getElementById(`edit-stat-label-${i}`).value = document.getElementById(`stat-label-${i}`).textContent.trim();
+      document.getElementById(`edit-stat-desc-${i}`).value = document.getElementById(`stat-desc-${i}`).textContent.trim();
+    }
     renderAdminGallery();
     renderAdminBanners();
 
@@ -1328,6 +1400,67 @@ tailwind.config = { theme: { extend: { colors: {
     if (key === 'beranda') bannerEl('beranda').src = ph(1400, 600, '#660000', 'Banner Prodi Administrasi Kesehatan');
     applyBanners(); renderAdminBanners(); persistBanners();
     showToast('Banner dikembalikan ke tampilan standar', 'success');
+  }
+
+
+  // ---------- Statistik prodi (Beranda -> uraian di Profil) ----------
+  function renderStats() {
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('stat-p-label-' + i).textContent = document.getElementById('stat-label-' + i).textContent;
+      document.getElementById('stat-p-val-' + i).textContent = document.getElementById('stat-val-' + i).textContent;
+    }
+  }
+
+  // ---------- Logo (header & kampus), disimpan terpisah dan tetap tajam ----------
+  const LOGO_KEY = 'adminkes-bethesda-logo-v1';
+  let LOGOS = { site: '', campus: '' };
+  function applyLogos() {
+    const site = document.getElementById('site-logo'), campus = document.getElementById('campus-logo-img');
+    if (LOGOS.site) site.src = LOGOS.site;
+    campus.src = LOGOS.campus || LOGOS.site || site.src;
+  }
+  function persistLogos() {
+    try { localStorage.setItem(LOGO_KEY, JSON.stringify(LOGOS)); return true; } catch (e) { return false; }
+  }
+  function processLogo(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onerror = reject;
+      r.onload = () => {
+        if (file.type === 'image/svg+xml') { resolve(r.result); return; }
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const s = Math.min(1, 640 / Math.max(img.width, img.height));
+          const w = Math.round(img.width * s), h = Math.round(img.height * s);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.imageSmoothingQuality = 'high';
+          const keepAlpha = /png|webp|gif/.test(file.type);
+          if (!keepAlpha) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(keepAlpha ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.92));
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+  async function handleLogoUpload(event, key) {
+    const input = event.target, file = input.files && input.files[0];
+    if (!file) return;
+    try { LOGOS[key] = await processLogo(file); } catch (e) { showToast('Logo tidak dapat dibaca', 'error'); return; }
+    input.value = '';
+    applyLogos();
+    const ok = persistLogos();
+    showToast(ok ? 'Logo berhasil diperbarui!' : 'Logo aktif, tetapi terlalu besar untuk disimpan permanen di browser', ok ? 'success' : 'error');
+  }
+  function resetLogo(key) {
+    LOGOS[key] = '';
+    if (key === 'site') { const el = document.getElementById('site-logo'); el.src = ph(512, 512, '#800000', 'LOGO'); }
+    applyLogos(); persistLogos();
+    showToast('Logo dikembalikan', 'success');
   }
 
   // ---------- Dosen: link akun & jabatan ----------
@@ -1542,6 +1675,12 @@ tailwind.config = { theme: { extend: { colors: {
     const bs = JSON.parse(localStorage.getItem(BANNER_KEY) || 'null');
     if (bs) BANNER_KEYS.forEach(k => { if (bs[k]) BANNERS[k] = { src: (typeof bs[k].src === 'string' && bs[k].src.startsWith('data:image/')) ? bs[k].src : '', pos: POS[bs[k].pos] ? bs[k].pos : 'tengah' }; });
   } catch (e) {}
+  try {
+    const lg = JSON.parse(localStorage.getItem(LOGO_KEY) || 'null');
+    if (lg) ['site', 'campus'].forEach(k => { if (typeof lg[k] === 'string' && lg[k].startsWith('data:image/')) LOGOS[k] = lg[k]; });
+  } catch (e) {}
+  applyLogos();
+  renderStats();
   applyBanners();
   renderPmb();
   renderBrosur();
@@ -1603,6 +1742,13 @@ tailwind.config = { theme: { extend: { colors: {
       x.jab = document.getElementById(`edit-dosen-jab-${d}`).value;
     }
     renderDosen();
+
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById(`stat-val-${i}`).textContent = document.getElementById(`edit-stat-val-${i}`).value;
+      document.getElementById(`stat-label-${i}`).textContent = document.getElementById(`edit-stat-label-${i}`).value;
+      document.getElementById(`stat-desc-${i}`).textContent = document.getElementById(`edit-stat-desc-${i}`).value;
+    }
+    renderStats();
 
     // Kegiatan Mahasiswa
     syncCaptions();
