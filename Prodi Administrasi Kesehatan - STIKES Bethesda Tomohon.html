@@ -20,7 +20,11 @@ tailwind.config = { theme: { extend: { colors: {
   .page.active { display: block; animation: fade .3s ease; }
   @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none; } }
   .nav-btn.active { color: #800000; border-bottom-color: #c9a227; }
+  .ticker-track { display: inline-flex; white-space: nowrap; animation: tickerRight 40s linear infinite; will-change: transform; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  @keyframes tickerRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{display:block;white-space:normal;transform:none;text-align:center;padding:0 1rem}.ticker-dup{display:none}}
 </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -76,11 +80,15 @@ tailwind.config = { theme: { extend: { colors: {
 <main>
 <!-- BERANDA -->
 <section id="page-beranda" class="page active">
+  <div class="ticker bg-gold-400 text-maroon-900 overflow-hidden border-b border-gold-500/40" role="marquee" aria-label="Informasi berjalan">
+    <div id="ticker-track" class="ticker-track py-2 text-sm font-semibold"></div>
+    <span id="ticker-text" class="hidden">Selamat Datang di Website Resmi Program Studi S1 Administrasi Kesehatan, Kurikulum Berbasis Teknologi Informasi Kesehatan, Siap Kerja di Rumah Sakit, Dinas Kesehatan, &amp; Fasilitas Pelayanan Kesehatan Modern.</span>
+  </div>
   <div class="relative bg-maroon-800 text-white overflow-hidden">
     <img id="hero-banner-img" data-ph="1400,600,#660000,Banner Prodi Administrasi Kesehatan" alt="Banner" class="absolute inset-0 w-full h-full object-cover opacity-40">
     <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-28">
-      <img id="campus-logo-img" data-ph="512,512,#800000,LOGO" alt="Logo Kampus" class="w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 object-contain mb-5 drop-shadow-xl">
-      <span class="inline-block bg-gold-400 text-maroon-900 text-xs font-bold px-3 py-1 rounded-full mb-4">Terakreditasi Unggul | Sarjana (S1)</span>
+      <img id="campus-logo-img" data-ph="512,512,#800000,LOGO" alt="Logo Kampus" class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 object-contain mb-4 drop-shadow-lg">
+      <span id="hero-badge" class="inline-block bg-gold-400 text-maroon-900 text-xs font-bold px-3 py-1 rounded-full mb-4">Terakreditasi Unggul | Sarjana Administrasi Kesehatan</span>
       <h1 id="hero-title" class="text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl">Mencetak Administrator Kesehatan yang Profesional, Digital, dan Berintegritas</h1>
       <p id="hero-desc" class="mt-4 max-w-2xl text-maroon-100 text-base md:text-lg">Program Studi Administrasi Kesehatan STIKES Bethesda Tomohon membekali mahasiswa dengan kompetensi manajemen rumah sakit, mutu layanan, sistem informasi kesehatan, dan kebijakan kesehatan.</p>
       <div class="mt-8 flex flex-wrap gap-3">
@@ -98,11 +106,29 @@ tailwind.config = { theme: { extend: { colors: {
   </div>
 
   <div class="max-w-6xl mx-auto px-4 py-14">
-    <h2 class="text-2xl font-extrabold text-maroon-800 mb-6">Mengapa Adminkes Bethesda?</h2>
+    <h2 id="why-heading" class="text-2xl font-extrabold text-maroon-800 mb-6">Mengapa Adminkes Bethesda?</h2>
     <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100"><i class="fa-solid fa-hospital text-2xl text-maroon-700 mb-3"></i><h3 class="font-bold mb-1">Praktik di Rumah Sakit</h3><p class="text-sm text-gray-600">Kerja sama dengan RS dan Puskesmas untuk praktik lapangan dan magang manajemen.</p></div>
-      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100"><i class="fa-solid fa-laptop-medical text-2xl text-maroon-700 mb-3"></i><h3 class="font-bold mb-1">Sistem Informasi Kesehatan</h3><p class="text-sm text-gray-600">Pembelajaran SIMRS, rekam medis elektronik, dan analisis data kesehatan.</p></div>
-      <div class="bg-white rounded-2xl shadow-md p-6 border border-gray-100"><i class="fa-solid fa-hand-holding-heart text-2xl text-maroon-700 mb-3"></i><h3 class="font-bold mb-1">Nilai Kristiani & Pelayanan</h3><p class="text-sm text-gray-600">Pendidikan berkarakter yang menekankan integritas dan pelayanan kepada sesama.</p></div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+        <img id="why-img-1" data-ph="600,450,#800000,Foto 1" alt="" class="w-full aspect-[4/3] object-cover">
+        <div class="p-5">
+          <h3 id="why-title-1" class="font-bold text-gray-900 mb-1">Praktik di Rumah Sakit</h3>
+          <p id="why-desc-1" class="text-sm text-gray-600 leading-relaxed">Kerja sama dengan RS dan Puskesmas untuk praktik lapangan dan magang manajemen.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+        <img id="why-img-2" data-ph="600,450,#660000,Foto 2" alt="" class="w-full aspect-[4/3] object-cover">
+        <div class="p-5">
+          <h3 id="why-title-2" class="font-bold text-gray-900 mb-1">Sistem Informasi Kesehatan</h3>
+          <p id="why-desc-2" class="text-sm text-gray-600 leading-relaxed">Pembelajaran SIMRS, rekam medis elektronik, dan analisis data kesehatan.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden">
+        <img id="why-img-3" data-ph="600,450,#4a0404,Foto 3" alt="" class="w-full aspect-[4/3] object-cover">
+        <div class="p-5">
+          <h3 id="why-title-3" class="font-bold text-gray-900 mb-1">Nilai Kristiani &amp; Pelayanan</h3>
+          <p id="why-desc-3" class="text-sm text-gray-600 leading-relaxed">Pendidikan berkarakter yang menekankan integritas dan pelayanan kepada sesama.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -516,6 +542,45 @@ tailwind.config = { theme: { extend: { colors: {
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">Deskripsi Hero Banner</label>
           <textarea id="edit-hero-desc" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Tulisan di bawah logo kampus (badge Beranda)</label>
+          <input type="text" id="edit-hero-badge" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Teks berjalan di bawah menu (hanya tampil di Beranda)</label>
+          <textarea id="edit-ticker-text" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"></textarea>
+        </div>
+        <div class="space-y-3 pt-2 border-t">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Bagian &quot;Mengapa Adminkes Bethesda?&quot;</h5>
+          <input type="text" id="edit-why-heading" placeholder="Judul bagian" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Kartu 1</h5>
+          <div class="flex items-center gap-2">
+            <img id="why-prev-1" alt="" class="w-16 h-12 object-cover rounded flex-shrink-0 bg-gray-200">
+            <input type="file" accept="image/*" onchange="handleWhyPhoto(event, 0)" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          </div>
+          <input type="text" id="edit-why-title-1" placeholder="Judul kartu 1" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-why-desc-1" rows="3" placeholder="Uraian keterangan di bawah foto" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Kartu 2</h5>
+          <div class="flex items-center gap-2">
+            <img id="why-prev-2" alt="" class="w-16 h-12 object-cover rounded flex-shrink-0 bg-gray-200">
+            <input type="file" accept="image/*" onchange="handleWhyPhoto(event, 1)" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          </div>
+          <input type="text" id="edit-why-title-2" placeholder="Judul kartu 2" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-why-desc-2" rows="3" placeholder="Uraian keterangan di bawah foto" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase">Kartu 3</h5>
+          <div class="flex items-center gap-2">
+            <img id="why-prev-3" alt="" class="w-16 h-12 object-cover rounded flex-shrink-0 bg-gray-200">
+            <input type="file" accept="image/*" onchange="handleWhyPhoto(event, 2)" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
+          </div>
+          <input type="text" id="edit-why-title-3" placeholder="Judul kartu 3" class="w-full px-3 py-1.5 border rounded-lg text-xs">
+          <textarea id="edit-why-desc-3" rows="3" placeholder="Uraian keterangan di bawah foto" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
+        </div>
         </div>
       </div>
 
@@ -1124,7 +1189,8 @@ tailwind.config = { theme: { extend: { colors: {
     'pmb-syarat-intro','pmb-jalur-intro','brosur-desc',
     'act-title-akademik','act-desc-akademik','act-title-nonakademik','act-desc-nonakademik'];
   const IMG_IDS = ['dosen-img-1','brosur-img'];
-  TEXT_IDS.push('visi-text', 'alumni-intro');
+  TEXT_IDS.push('visi-text', 'alumni-intro', 'hero-badge', 'ticker-text', 'why-heading');
+  for (let i = 1; i <= 3; i++) TEXT_IDS.push('why-title-' + i, 'why-desc-' + i);
   for (let i = 1; i <= 4; i++) TEXT_IDS.push('stat-val-' + i, 'stat-label-' + i, 'stat-desc-' + i);
   for (let i = 1; i <= N_NEWS; i++) { TEXT_IDS.push('news-tag-' + i, 'news-title-' + i, 'news-desc-' + i); IMG_IDS.push('gallery-img-' + i); }
   for (let d = 1; d <= N_DOSEN; d++) { TEXT_IDS.push('dosen-name-' + d, 'dosen-nidn-' + d, 'dosen-expert-' + d); IMG_IDS.push('dosen-img-' + (d + 1)); }
@@ -1210,6 +1276,7 @@ tailwind.config = { theme: { extend: { colors: {
     toggleKegiatanMenu(false);
     document.getElementById('mobile-kegiatan').classList.add('hidden');
     document.getElementById('mobile-menu').classList.add('hidden');
+    if (name === 'beranda') buildTicker();
     window.scrollTo({ top: 0 });
   }
   showPage('beranda');
@@ -1351,6 +1418,14 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`edit-stat-label-${i}`).value = document.getElementById(`stat-label-${i}`).textContent.trim();
       document.getElementById(`edit-stat-desc-${i}`).value = document.getElementById(`stat-desc-${i}`).textContent.trim();
     }
+    document.getElementById('edit-hero-badge').value = document.getElementById('hero-badge').textContent.trim();
+    document.getElementById('edit-ticker-text').value = document.getElementById('ticker-text').textContent.trim();
+    document.getElementById('edit-why-heading').value = document.getElementById('why-heading').textContent.trim();
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById(`edit-why-title-${i}`).value = document.getElementById(`why-title-${i}`).textContent.trim();
+      document.getElementById(`edit-why-desc-${i}`).value = document.getElementById(`why-desc-${i}`).textContent.trim();
+    }
+    applyWhyImgs();
     document.getElementById('edit-alumni-intro').value = document.getElementById('alumni-intro').textContent.trim();
     renderAdminAlumni();
     document.getElementById('edit-visi-text').value = document.getElementById('visi-text').textContent.trim();
@@ -1644,6 +1719,52 @@ tailwind.config = { theme: { extend: { colors: {
     showToast(ok ? 'Foto alumni diperbarui' : 'Foto aktif, tetapi terlalu besar untuk disimpan permanen di browser', ok ? 'success' : 'error');
   }
 
+
+  // ---------- Teks berjalan (hanya Beranda; bergerak kiri ke kanan) ----------
+  function buildTicker() {
+    const track = document.getElementById('ticker-track');
+    const txt = document.getElementById('ticker-text').textContent.trim();
+    track.replaceChildren();
+    if (!txt) return;
+    const mk = () => { const s = document.createElement('span'); s.className = 'pr-16'; s.textContent = txt; return s; };
+    const first = mk();
+    track.appendChild(first);
+    const w = first.offsetWidth || (txt.length * 8.5 + 64);
+    const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0, 360);
+    const k = Math.max(1, Math.ceil(vw / w));
+    track.replaceChildren();
+    for (let i = 0; i < 2 * k; i++) {
+      const s = mk();
+      if (i > 0) { s.setAttribute('aria-hidden', 'true'); s.classList.add('ticker-dup'); }
+      track.appendChild(s);
+    }
+    track.style.animationDuration = Math.max(12, (w * k) / 60) + 's'; // kecepatan normal, sekitar 60 px/detik
+  }
+  let tickerTimer;
+  window.addEventListener('resize', () => { clearTimeout(tickerTimer); tickerTimer = setTimeout(() => { if (document.getElementById('page-beranda').classList.contains('active')) buildTicker(); }, 250); });
+
+  // ---------- Foto "Mengapa Adminkes Bethesda?" ----------
+  const WHY_KEY = 'adminkes-bethesda-why-v1';
+  let WHY_IMGS = ['', '', ''];
+  function applyWhyImgs() {
+    for (let i = 1; i <= 3; i++) {
+      const img = document.getElementById('why-img-' + i);
+      if (WHY_IMGS[i - 1]) img.src = WHY_IMGS[i - 1];
+      const pv = document.getElementById('why-prev-' + i);
+      if (pv) pv.src = img.src;
+    }
+  }
+  async function handleWhyPhoto(event, idx) {
+    const input = event.target, file = input.files && input.files[0];
+    if (!file) return;
+    try { WHY_IMGS[idx] = await compressImage(file, 900, 0.78); } catch (e) { showToast('Foto tidak dapat dibaca', 'error'); return; }
+    input.value = '';
+    applyWhyImgs();
+    let ok = true;
+    try { localStorage.setItem(WHY_KEY, JSON.stringify(WHY_IMGS)); } catch (e) { ok = false; }
+    showToast(ok ? 'Foto berhasil diperbarui!' : 'Foto aktif, tetapi terlalu besar untuk disimpan permanen di browser', ok ? 'success' : 'error');
+  }
+
   // ---------- Dosen: link akun & jabatan ----------
   function renderDosen() {
     const defs = [['SINTA', 'sinta', 'bg-maroon-50 text-maroon-700 hover:bg-maroon-700 hover:text-white'],
@@ -1866,6 +1987,12 @@ tailwind.config = { theme: { extend: { colors: {
     if (Array.isArray(al)) ALUMNI = al.filter(x => x && typeof x.src === 'string' && x.src.startsWith('data:image/')).map(x => ({ src: x.src, title: String(x.title || ''), desc: String(x.desc || '') }));
   } catch (e) {}
   renderAlumni();
+  try {
+    const wi = JSON.parse(localStorage.getItem(WHY_KEY) || 'null');
+    if (Array.isArray(wi)) WHY_IMGS = [0, 1, 2].map(i => (typeof wi[i] === 'string' && wi[i].startsWith('data:image/')) ? wi[i] : '');
+  } catch (e) {}
+  applyWhyImgs();
+  buildTicker();
   applyLogos();
   renderStats();
   applyBanners();
@@ -1938,6 +2065,14 @@ tailwind.config = { theme: { extend: { colors: {
     }
     renderStats();
 
+    document.getElementById('hero-badge').textContent = document.getElementById('edit-hero-badge').value;
+    document.getElementById('ticker-text').textContent = document.getElementById('edit-ticker-text').value;
+    buildTicker();
+    document.getElementById('why-heading').textContent = document.getElementById('edit-why-heading').value;
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById(`why-title-${i}`).textContent = document.getElementById(`edit-why-title-${i}`).value;
+      document.getElementById(`why-desc-${i}`).textContent = document.getElementById(`edit-why-desc-${i}`).value;
+    }
     document.getElementById('alumni-intro').textContent = document.getElementById('edit-alumni-intro').value;
     syncAlumni();
     renderAlumni();
