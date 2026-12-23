@@ -2340,6 +2340,15 @@ tailwind.config = { theme: { extend: { colors: {
       ghStatus('Mengirim ' + mb + ' MB ke GitHub...');
       const api = 'https://api.github.com/repos/' + encodeURIComponent(g.owner) + '/' + encodeURIComponent(g.repo) + '/contents/' + g.path.split('/').map(encodeURIComponent).join('/');
       const headers = { 'Authorization': 'Bearer ' + g.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+      const repoUrl = 'https://api.github.com/repos/' + encodeURIComponent(g.owner) + '/' + encodeURIComponent(g.repo);
+      const rr = await fetch(repoUrl, { headers, cache: 'no-store' });
+      if (rr.status === 401) throw new Error('Token ditolak (salah atau kedaluwarsa). Buat token baru.');
+      if (rr.status === 404) throw new Error('Repo "' + g.owner + '/' + g.repo + '" tidak ditemukan oleh token ini. Periksa ejaan username dan nama repo (lihat alamat repo di GitHub). Jika repo milik organisasi, saat membuat token pilih Resource owner = organisasi tersebut. Pada token fine-grained, pilih juga repo ini di "Repository access".');
+      if (!rr.ok) throw new Error('GitHub: gagal memeriksa repo (' + rr.status + ').');
+      const info = await rr.json();
+      if (info.permissions && info.permissions.push === false) throw new Error('Token hanya bisa membaca repo ini. Ubah izin token: Contents = Read and write.');
+      const rb = await fetch(repoUrl + '/branches/' + encodeURIComponent(g.branch), { headers, cache: 'no-store' });
+      if (rb.status === 404) throw new Error('Branch "' + g.branch + '" tidak ada. Branch utama repo ini adalah "' + (info.default_branch || 'main') + '". Isi kolom Branch dengan nama itu.');
       let sha;
       const r1 = await fetch(api + '?ref=' + encodeURIComponent(g.branch) + '&t=' + Date.now(), { headers, cache: 'no-store' });
       if (r1.ok) { const m = await r1.json(); sha = m.sha; }
@@ -2352,7 +2361,7 @@ tailwind.config = { theme: { extend: { colors: {
       const r2 = await fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body) });
       if (!r2.ok) {
         const t = await r2.json().catch(() => ({}));
-        throw new Error(r2.status === 404 ? 'Repo/branch tidak ditemukan atau token tidak punya akses ke repo ini.' : r2.status === 409 ? 'Konflik versi. Coba klik Terbitkan sekali lagi.' : r2.status === 422 ? 'GitHub menolak: ' + (t.message || '') : 'GitHub: ' + (t.message || r2.status));
+        throw new Error(r2.status === 404 ? 'Token tidak boleh menulis ke repo ini. Pastikan izin Contents = Read and write dan repo ini dipilih pada token. Periksa juga kolom Lokasi file (folder) bila index.html ada di dalam subfolder.' : r2.status === 409 ? 'Konflik versi. Coba klik Terbitkan sekali lagi.' : r2.status === 422 ? 'GitHub menolak: ' + (t.message || '') : 'GitHub: ' + (t.message || r2.status));
       }
       const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
       ghStatus('Berhasil terkirim ke GitHub pukul ' + waktu + '. Tunggu 1-2 menit sampai EdgeOne selesai deploy, lalu muat ulang website di HP.');
