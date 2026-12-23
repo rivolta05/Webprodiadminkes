@@ -14,6 +14,18 @@ tailwind.config = { theme: { extend: { colors: {
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
+  /* Ukuran panel admin */
+  #admin-modal.adm-wide #admin-card { max-width: min(96vw, 80rem); }
+  #admin-modal.adm-wide #admin-dashboard-view { max-height: 94vh !important; max-height: 94dvh !important; }
+  #admin-modal.adm-full { padding: 0; align-items: stretch; }
+  #admin-modal.adm-full #admin-card { max-width: none; width: 100%; margin: 0; border-radius: 0; height: 100vh; height: 100dvh; }
+  #admin-modal.adm-full #admin-dashboard-view { max-height: none !important; height: 100%; }
+  #admin-modal.adm-wide .admin-tab-content, #admin-modal.adm-full .admin-tab-content { max-width: 64rem; margin-left: auto; margin-right: auto; }
+  #admin-modal.adm-wide #admin-scroll, #admin-modal.adm-full #admin-scroll { padding-left: 2rem; padding-right: 2rem; }
+  #admin-modal.adm-wide #admin-dashboard-view > div:first-child, #admin-modal.adm-full #admin-dashboard-view > div:first-child { padding-left: 2rem; padding-right: 2rem; }
+  #admin-modal.adm-wide #admin-dashboard-view > div:last-child, #admin-modal.adm-full #admin-dashboard-view > div:last-child { padding-left: 2rem; padding-right: 2rem; }
+  #admin-modal .admin-size-btn.on { background:#7f1d1d; border-color:#7f1d1d; color:#fff; }
+  #admin-modal.adm-full input, #admin-modal.adm-full textarea, #admin-modal.adm-full select, #admin-modal.adm-wide input, #admin-modal.adm-wide textarea, #admin-modal.adm-wide select { font-size: 0.95rem; }
   html { scroll-behavior: smooth; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .page { display: none; }
@@ -494,14 +506,14 @@ tailwind.config = { theme: { extend: { colors: {
   </div>
 
   <div class="text-center border-t border-white/10 py-4 space-y-1">
-    <p class="text-xs text-maroon-200">&copy; 2026 Prodi Administrasi Kesehatan STIKES Bethesda Tomohon</p>
+    <p class="text-xs text-maroon-200">&copy; 2027 Prodi Administrasi Kesehatan STIKES Bethesda Tomohon</p>
     <p class="text-sm font-bold text-white tracking-wide">Web Design by Rivolta Alfiko</p>
   </div>
 </footer>
 
 <!-- MODAL ADMIN -->
 <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-start md:items-center justify-center p-3 overflow-y-auto">
-  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl my-4 relative">
+  <div id="admin-card" class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl my-4 relative">
     <button onclick="closeAdmin()" aria-label="Tutup" class="absolute top-3 right-4 text-gray-400 hover:text-gray-700 text-xl z-10"><i class="fa-solid fa-xmark"></i></button>
 
     <!-- LOGIN -->
@@ -517,7 +529,13 @@ tailwind.config = { theme: { extend: { colors: {
       <div class="flex-shrink-0 p-6 pb-3 space-y-3 border-b border-gray-200">
       <div class="flex flex-wrap justify-between items-center gap-2 bg-green-50 border border-green-200 p-3 rounded-xl mr-8">
         <span class="text-sm text-green-800 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i> Mode Editor Penuh Aktif</span>
-        <button onclick="logoutAdmin()" class="text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg font-bold">Logout</button>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] text-gray-500 font-semibold mr-0.5">Ukuran:</span>
+          <button type="button" data-size="normal" onclick="setAdminSize('normal')" class="admin-size-btn text-xs px-2.5 py-1.5 rounded-lg font-bold bg-white border border-gray-300 text-gray-700"><i class="fa-solid fa-compress mr-1"></i>Normal</button>
+          <button type="button" data-size="wide" onclick="setAdminSize('wide')" class="admin-size-btn text-xs px-2.5 py-1.5 rounded-lg font-bold bg-white border border-gray-300 text-gray-700"><i class="fa-solid fa-left-right mr-1"></i>Lebar</button>
+          <button type="button" data-size="full" onclick="setAdminSize('full')" class="admin-size-btn text-xs px-2.5 py-1.5 rounded-lg font-bold bg-white border border-gray-300 text-gray-700"><i class="fa-solid fa-expand mr-1"></i>Layar penuh</button>
+          <button onclick="logoutAdmin()" class="text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg font-bold ml-1">Logout</button>
+        </div>
       </div>
 
       <!-- Tab Navigasi Admin -->
@@ -1416,10 +1434,25 @@ tailwind.config = { theme: { extend: { colors: {
     if (sc) sc.scrollTop = 0;
   }
   function closeAdmin() { document.getElementById('admin-modal').classList.add('hidden'); }
+  const ADMIN_SIZE_KEY = 'adminkes-bethesda-adminsize-v1';
+  function setAdminSize(mode) {
+    if (!['normal', 'wide', 'full'].includes(mode)) mode = 'wide';
+    const m = document.getElementById('admin-modal');
+    m.classList.toggle('adm-wide', mode === 'wide');
+    m.classList.toggle('adm-full', mode === 'full');
+    document.querySelectorAll('.admin-size-btn').forEach(b => b.classList.toggle('on', b.dataset.size === mode));
+    try { localStorage.setItem(ADMIN_SIZE_KEY, mode); } catch (e) {}
+  }
+  function initAdminSize() {
+    let mode = 'wide';
+    try { mode = localStorage.getItem(ADMIN_SIZE_KEY) || 'wide'; } catch (e) {}
+    setAdminSize(mode);
+  }
   function renderAdminView() {
     document.getElementById('admin-login-view').classList.toggle('hidden', isAdmin);
     document.getElementById('admin-dashboard-view').classList.toggle('hidden', !isAdmin);
-    if (isAdmin) populateAdminFields();
+    if (isAdmin) { populateAdminFields(); initAdminSize(); }
+    else { const m = document.getElementById('admin-modal'); m.classList.remove('adm-wide', 'adm-full'); }
   }
   async function loginAdmin() {
     const pw = document.getElementById('admin-password');
@@ -2366,11 +2399,6 @@ tailwind.config = { theme: { extend: { colors: {
         const t = await r2.json().catch(() => ({}));
         throw new Error(r2.status === 404 ? 'Token tidak boleh menulis ke repo ini. Pastikan izin Contents = Read and write dan repo ini dipilih pada token. Periksa juga kolom Lokasi file (folder) bila index.html ada di dalam subfolder.' : r2.status === 409 ? 'Konflik versi. Coba klik Terbitkan sekali lagi.' : r2.status === 422 ? 'GitHub menolak: ' + (t.message || '') : 'GitHub: ' + (t.message || r2.status));
       }
-      const nowIso = new Date().toISOString();
-      BASE_STORE = collectContent();
-      BASE_LOADED = true;
-      BASE_AT = new Date(nowIso).toLocaleString('id-ID');
-      updateSourceInfo();
       const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
       ghStatus('Berhasil terkirim ke GitHub pukul ' + waktu + '. Tunggu 1-2 menit sampai EdgeOne selesai deploy, lalu muat ulang website di HP.');
       showToast('Terkirim ke GitHub. Website akan diperbarui sebentar lagi.', 'success');
@@ -2452,13 +2480,11 @@ tailwind.config = { theme: { extend: { colors: {
 
   // Upload & Ganti Gambar secara langsung
   async function handleImageUpload(event, targetElementId) {
-    const input = event.target;
-    const file = input.files && input.files[0];
+    const file = event.target.files[0];
     if (!file) return;
     let src;
     try { src = await compressImage(file, targetElementId === 'brosur-img' ? 1600 : 1000, 0.82); }
-    catch (e) { input.value = ''; showToast('Foto tidak dapat dibaca', 'error'); return; }
-    input.value = '';
+    catch (e) { showToast('Foto tidak dapat dibaca', 'error'); return; }
     const imgElement = document.getElementById(targetElementId);
     if (imgElement) {
       imgElement.src = src;
