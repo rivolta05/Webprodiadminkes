@@ -530,6 +530,7 @@ tailwind.config = { theme: { extend: { colors: {
         <button onclick="switchAdminTab('banner')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="banner"><i class="fa-solid fa-panorama mr-1"></i>Banner</button>
         <button onclick="switchAdminTab('statistik')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="statistik"><i class="fa-solid fa-chart-column mr-1"></i>Pengunjung</button>
         <button onclick="switchAdminTab('kontak')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="kontak"><i class="fa-solid fa-address-book mr-1"></i>PMB & Kontak</button>
+        <button onclick="switchAdminTab('terbit')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="terbit"><i class="fa-brands fa-github mr-1"></i>Terbitkan</button>
       </div>
       </div>
 
@@ -1237,6 +1238,27 @@ tailwind.config = { theme: { extend: { colors: {
         </div>
       </div>
 
+      <div id="admin-tab-terbit" class="admin-tab-content hidden space-y-3">
+        <div class="bg-maroon-50 border border-maroon-100 rounded-xl p-3 text-xs text-gray-700 leading-relaxed">
+          <b>Mengapa perubahan tidak terlihat di HP / PC lain?</b> Perubahan admin hanya tersimpan di browser ini. Agar terlihat oleh semua pengunjung, isi perubahan harus ditulis ke file <b>site-data.json</b> di GitHub. Tombol di bawah melakukannya otomatis; EdgeOne lalu memperbarui website (sekitar 1-2 menit).
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-xs font-bold text-maroon-800 mb-1">Pemilik repo (username)</label><input id="gh-owner" type="text" class="w-full border border-gray-300 rounded-lg p-2 text-sm" placeholder="contoh: rivolta"></div>
+          <div><label class="block text-xs font-bold text-maroon-800 mb-1">Nama repo</label><input id="gh-repo" type="text" class="w-full border border-gray-300 rounded-lg p-2 text-sm" placeholder="contoh: web-adminkes"></div>
+          <div><label class="block text-xs font-bold text-maroon-800 mb-1">Branch</label><input id="gh-branch" type="text" class="w-full border border-gray-300 rounded-lg p-2 text-sm" placeholder="main"></div>
+          <div><label class="block text-xs font-bold text-maroon-800 mb-1">Lokasi file</label><input id="gh-path" type="text" class="w-full border border-gray-300 rounded-lg p-2 text-sm" placeholder="site-data.json"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-maroon-800 mb-1">Token GitHub (fine-grained, izin Contents: Read and write)</label>
+          <input id="gh-token" type="password" autocomplete="off" class="w-full border border-gray-300 rounded-lg p-2 text-sm" placeholder="github_pat_...">
+          <p class="text-[11px] text-gray-400 mt-1">Token disimpan hanya di browser admin ini, tidak masuk ke site-data.json. Buat token khusus untuk repo ini saja di GitHub &rarr; Settings &rarr; Developer settings &rarr; Fine-grained tokens.</p>
+        </div>
+        <button type="button" onclick="saveGhSettings(true)" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2 px-3 rounded-xl text-xs">Simpan pengaturan GitHub</button>
+        <button type="button" id="gh-publish-btn" onclick="publishToGithub()" class="w-full bg-maroon-700 hover:bg-maroon-800 text-white font-bold py-3 rounded-xl text-sm shadow-md"><i class="fa-brands fa-github mr-1.5"></i>Terbitkan perubahan ke website</button>
+        <p id="gh-status" class="text-xs text-gray-600"></p>
+        <p class="text-[11px] text-gray-400">Catatan: bila file terlalu besar (foto banyak), foto otomatis sudah dikompres. Setelah terbit, buka website di HP lalu muat ulang; bila belum berubah tunggu 1-2 menit sampai EdgeOne selesai deploy.</p>
+      </div>
+
       </div>
 
       <!-- Tombol Simpan Semua (selalu terlihat di bawah) -->
@@ -1249,7 +1271,8 @@ tailwind.config = { theme: { extend: { colors: {
         <button type="button" id="use-base-btn" onclick="useBaseContent()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2 rounded-xl text-xs">Pakai konten terbit</button>
       </div>
       <p id="admin-source-info" class="text-[11px] text-gray-500"></p>
-      <p class="text-[11px] text-gray-400">Simpan hanya menyimpan di browser ini. Agar tampil di HP dan untuk semua pengunjung: klik Ekspor konten, lalu taruh file site-data.json satu folder dengan index.html (atau kirim file itu ke Claude untuk dipasang di artifact).</p>
+      <button type="button" onclick="switchAdminTab('terbit')" class="w-full bg-maroon-100 hover:bg-maroon-200 text-maroon-800 font-bold py-2 rounded-xl text-xs"><i class="fa-brands fa-github mr-1"></i>Terbitkan ke website (agar terlihat di HP &amp; semua pengunjung)</button>
+      <p class="text-[11px] text-gray-400">"Simpan" hanya menyimpan di browser ini. Agar tampil di HP dan PC lain, buka tab Terbitkan lalu klik Terbitkan.</p>
       </div>
     </div>
   </div>
@@ -1467,6 +1490,7 @@ tailwind.config = { theme: { extend: { colors: {
   }
 
   function populateAdminFields() {
+    try { loadGhSettings(); } catch (e) {}
     // Header & Hero
     document.getElementById('edit-site-title-main').value = document.getElementById('site-title-main').textContent.trim();
     document.getElementById('edit-site-title-sub').value = document.getElementById('site-title-sub').textContent.trim();
@@ -2225,6 +2249,7 @@ tailwind.config = { theme: { extend: { colors: {
   // admin mengekspor konten (site-data.json) lalu menaruhnya satu folder dengan index.html.
   let BASE_STORE = {};
   let BASE_LOADED = false;
+  let BASE_AT = '';
   function getStore(key) {
     let v = null;
     try { v = localStorage.getItem(key); } catch (e) {}
@@ -2233,10 +2258,12 @@ tailwind.config = { theme: { extend: { colors: {
   }
   async function loadPublished() {
     try {
-      const r = await fetch('site-data.json', { cache: 'no-cache' });
+      let r = null;
+      try { r = await fetch('site-data.json?v=' + Math.floor(Date.now() / 120000), { cache: 'no-cache' }); } catch (e) { r = null; }
+      if (!r || !r.ok) r = await fetch('site-data.json', { cache: 'no-cache' });
       if (!r.ok) return false;
       const j = await r.json();
-      if (j && j.store && typeof j.store === 'object') { BASE_STORE = j.store; BASE_LOADED = true; return true; }
+      if (j && j.store && typeof j.store === 'object') { BASE_STORE = j.store; BASE_LOADED = true; BASE_AT = j.exportedAt ? new Date(j.exportedAt).toLocaleString('id-ID') : ''; return true; }
     } catch (e) {}
     return false;
   }
@@ -2273,6 +2300,70 @@ tailwind.config = { theme: { extend: { colors: {
     if (res === 'declined') showToast('Ekspor dibatalkan', 'error');
     else showToast('site-data.json (' + mb + ' MB) siap. Taruh satu folder dengan index.html.', 'success');
   }
+  // ---------- Terbitkan langsung ke GitHub ----------
+  const GH_KEY = 'adminkes-bethesda-gh-v1';
+  function loadGhSettings() {
+    let g = {};
+    try { g = JSON.parse(localStorage.getItem(GH_KEY) || '{}') || {}; } catch (e) {}
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    set('gh-owner', g.owner); set('gh-repo', g.repo); set('gh-branch', g.branch || 'main'); set('gh-path', g.path || 'site-data.json'); set('gh-token', g.token);
+    return g;
+  }
+  function saveGhSettings(announce) {
+    const v = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    const g = { owner: v('gh-owner'), repo: v('gh-repo'), branch: v('gh-branch') || 'main', path: (v('gh-path') || 'site-data.json').replace(/^\/+/, ''), token: v('gh-token') };
+    let ok = true;
+    try { localStorage.setItem(GH_KEY, JSON.stringify(g)); } catch (e) { ok = false; }
+    if (announce) showToast(ok ? 'Pengaturan GitHub disimpan di browser ini' : 'Gagal menyimpan pengaturan', ok ? 'success' : 'error');
+    return g;
+  }
+  function ghStatus(msg, bad) {
+    const el = document.getElementById('gh-status');
+    if (el) { el.textContent = msg; el.className = 'text-xs ' + (bad ? 'text-red-600 font-bold' : 'text-gray-600'); }
+  }
+  function toBase64Utf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  async function publishToGithub() {
+    const g = saveGhSettings(false);
+    if (!g.owner || !g.repo || !g.token) { ghStatus('Isi username, nama repo, dan token GitHub terlebih dahulu.', true); return; }
+    const btn = document.getElementById('gh-publish-btn');
+    const old = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = 'Mengirim...';
+    try {
+      saveTextChanges();
+      const text = JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), store: collectContent() });
+      const mb = (new Blob([text]).size / 1048576).toFixed(1);
+      ghStatus('Mengirim ' + mb + ' MB ke GitHub...');
+      const api = 'https://api.github.com/repos/' + encodeURIComponent(g.owner) + '/' + encodeURIComponent(g.repo) + '/contents/' + g.path.split('/').map(encodeURIComponent).join('/');
+      const headers = { 'Authorization': 'Bearer ' + g.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+      let sha;
+      const r1 = await fetch(api + '?ref=' + encodeURIComponent(g.branch) + '&t=' + Date.now(), { headers, cache: 'no-store' });
+      if (r1.ok) { const m = await r1.json(); sha = m.sha; }
+      else if (r1.status !== 404) {
+        const t = await r1.json().catch(() => ({}));
+        throw new Error(r1.status === 401 ? 'Token ditolak (salah atau kedaluwarsa).' : r1.status === 403 ? 'Token tidak punya izin Contents: Read and write untuk repo ini.' : 'GitHub: ' + (t.message || r1.status));
+      }
+      const body = { message: 'Perbarui konten website dari panel admin', content: toBase64Utf8(text), branch: g.branch };
+      if (sha) body.sha = sha;
+      const r2 = await fetch(api, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(body) });
+      if (!r2.ok) {
+        const t = await r2.json().catch(() => ({}));
+        throw new Error(r2.status === 404 ? 'Repo/branch tidak ditemukan atau token tidak punya akses ke repo ini.' : r2.status === 409 ? 'Konflik versi. Coba klik Terbitkan sekali lagi.' : r2.status === 422 ? 'GitHub menolak: ' + (t.message || '') : 'GitHub: ' + (t.message || r2.status));
+      }
+      const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      ghStatus('Berhasil terkirim ke GitHub pukul ' + waktu + '. Tunggu 1-2 menit sampai EdgeOne selesai deploy, lalu muat ulang website di HP.');
+      showToast('Terkirim ke GitHub. Website akan diperbarui sebentar lagi.', 'success');
+    } catch (e) {
+      const msg = (e && e.message) ? e.message : 'Gagal terhubung ke GitHub.';
+      ghStatus(/Failed to fetch|NetworkError|Load failed/i.test(msg) ? 'Tidak bisa terhubung ke GitHub. Periksa internet. (Fitur ini hanya berjalan di website yang di-hosting sendiri, bukan di pratinjau artifact.)' : msg, true);
+    } finally {
+      btn.disabled = false; btn.innerHTML = old;
+    }
+  }
   let useBaseArmed = false;
   function useBaseContent() {
     const btn = document.getElementById('use-base-btn');
@@ -2290,7 +2381,7 @@ tailwind.config = { theme: { extend: { colors: {
     if (!el) return;
     let local = false;
     try { local = localStorage.getItem(STORE_KEY) !== null; } catch (e) {}
-    el.textContent = 'Sumber konten: ' + (BASE_LOADED ? 'site-data.json (terbit)' : 'belum ada site-data.json') + (local ? ' + perubahan di perangkat ini' : '') + '.';
+    el.textContent = 'Sumber konten: ' + (BASE_LOADED ? 'site-data.json (terbit' + (BASE_AT ? ', ' + BASE_AT : '') + ')' : 'site-data.json TIDAK terbaca (periksa file di hosting)') + (local ? ' + perubahan di perangkat ini' : '') + '.';
   }
 
   // Menerapkan semua konten tersimpan ke tampilan (dipanggil saat buka, dan lagi saat konten terbit selesai dimuat)
