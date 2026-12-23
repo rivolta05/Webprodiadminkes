@@ -1244,7 +1244,12 @@ tailwind.config = { theme: { extend: { colors: {
       <button onclick="saveTextChanges()" class="w-full bg-maroon-700 hover:bg-maroon-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">
         <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Semua Perubahan Teks
       </button>
-      <p class="text-[11px] text-gray-400">Perubahan tersimpan di browser ini saja (tidak terlihat oleh pengunjung lain).</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="exportContent()" class="bg-gold-400 hover:bg-gold-500 text-maroon-900 font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-file-export mr-1"></i>Ekspor konten (site-data.json)</button>
+        <button type="button" id="use-base-btn" onclick="useBaseContent()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2 rounded-xl text-xs">Pakai konten terbit</button>
+      </div>
+      <p id="admin-source-info" class="text-[11px] text-gray-500"></p>
+      <p class="text-[11px] text-gray-400">Simpan hanya menyimpan di browser ini. Agar tampil di HP dan untuk semua pengunjung: klik Ekspor konten, lalu taruh file site-data.json satu folder dengan index.html (atau kirim file itu ke Claude untuk dipasang di artifact).</p>
       </div>
     </div>
   </div>
@@ -1504,6 +1509,7 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`edit-stat-label-${i}`).value = document.getElementById(`stat-label-${i}`).textContent.trim();
       document.getElementById(`edit-stat-desc-${i}`).value = document.getElementById(`stat-desc-${i}`).textContent.trim();
     }
+    updateSourceInfo();
     document.getElementById('edit-soc-ig').value = FOOT.ig;
     document.getElementById('edit-soc-fb').value = FOOT.fb;
     document.getElementById('edit-soc-tt').value = FOOT.tt;
@@ -2176,18 +2182,18 @@ tailwind.config = { theme: { extend: { colors: {
   }
 
   // Penyimpanan di browser (opsional, aman jika gagal)
+  function mainData() {
+    const data = { pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, dosen: DOSEN, misi: MISI, foot: FOOT, vis: VIS, text: {}, img: {} };
+    TEXT_IDS.forEach(id => data.text[id] = document.getElementById(id).textContent);
+    IMG_IDS.forEach(id => { const s = document.getElementById(id).src; if (s.startsWith('data:image/') && !s.startsWith('data:image/svg+xml')) data.img[id] = s; });
+    return data;
+  }
   function persist() {
-    try {
-      const data = { pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, dosen: DOSEN, misi: MISI, foot: FOOT, vis: VIS, text: {}, img: {} };
-      TEXT_IDS.forEach(id => data.text[id] = document.getElementById(id).textContent);
-      IMG_IDS.forEach(id => { const s = document.getElementById(id).src; if (s.startsWith('data:image/') && !s.startsWith('data:image/svg+xml')) data.img[id] = s; });
-      localStorage.setItem(STORE_KEY, JSON.stringify(data));
-      return true;
-    } catch (e) { return false; }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(mainData())); return true; } catch (e) { return false; }
   }
   function restore() {
     try {
-      const raw = localStorage.getItem(STORE_KEY);
+      const raw = getStore(STORE_KEY);
       if (!raw) return;
       const data = JSON.parse(raw);
       Object.entries(data.text || {}).forEach(([id, v]) => { const el = document.getElementById(id); if (el) el.textContent = v; });
@@ -2214,48 +2220,127 @@ tailwind.config = { theme: { extend: { colors: {
     akademik: ['Kegiatan Akademik', 'Kegiatan akademik mahasiswa Prodi Administrasi Kesehatan meliputi kuliah umum, seminar, praktik lapangan, penelitian, dan pengabdian kepada masyarakat.'],
     nonakademik: ['Kegiatan Non Akademik', 'Kegiatan non akademik mencakup organisasi kemahasiswaan (HIMA), olahraga, seni, pelayanan sosial, dan kegiatan kerohanian yang membentuk karakter mahasiswa.']
   };
-  ACT_KEYS.forEach(k => {
-    document.getElementById('act-title-' + k).textContent = ACT_DEFAULT[k][0];
-    document.getElementById('act-desc-' + k).textContent = ACT_DEFAULT[k][1];
-  });
-  restore();
-  try {
-    const g = JSON.parse(localStorage.getItem(GAL_KEY) || 'null');
-    if (g) ACT_KEYS.forEach(k => { if (Array.isArray(g[k])) ACT[k].photos = g[k].filter(p => p && typeof p.src === 'string' && p.src.startsWith('data:image/')).map(p => ({ src: p.src, cap: String(p.cap || '') })); });
-  } catch (e) {}
-  try {
-    const bs = JSON.parse(localStorage.getItem(BANNER_KEY) || 'null');
-    if (bs) BANNER_KEYS.forEach(k => { if (bs[k]) BANNERS[k] = { src: (typeof bs[k].src === 'string' && bs[k].src.startsWith('data:image/')) ? bs[k].src : '', pos: POS[bs[k].pos] ? bs[k].pos : 'tengah' }; });
-  } catch (e) {}
-  try {
-    const lg = JSON.parse(localStorage.getItem(LOGO_KEY) || 'null');
-    if (lg) ['site', 'campus'].forEach(k => { if (typeof lg[k] === 'string' && lg[k].startsWith('data:image/')) LOGOS[k] = lg[k]; });
-  } catch (e) {}
-  try {
-    const al = JSON.parse(localStorage.getItem(ALUMNI_KEY) || 'null');
-    if (Array.isArray(al)) ALUMNI = al.filter(x => x && typeof x.src === 'string' && x.src.startsWith('data:image/')).map(x => ({ src: x.src, title: String(x.title || ''), desc: String(x.desc || '') }));
-  } catch (e) {}
-  renderAlumni();
-  try {
-    const wi = JSON.parse(localStorage.getItem(WHY_KEY) || 'null');
-    if (Array.isArray(wi)) WHY_IMGS = [0, 1, 2].map(i => (typeof wi[i] === 'string' && wi[i].startsWith('data:image/')) ? wi[i] : '');
-  } catch (e) {}
-  applyWhyImgs();
-  buildTicker();
-  renderFooter();
+  // ---------- Konten terbit (site-data.json) ----------
+  // Perubahan admin disimpan di browser perangkat admin. Agar tampil di HP dan untuk semua pengunjung,
+  // admin mengekspor konten (site-data.json) lalu menaruhnya satu folder dengan index.html.
+  let BASE_STORE = {};
+  let BASE_LOADED = false;
+  function getStore(key) {
+    let v = null;
+    try { v = localStorage.getItem(key); } catch (e) {}
+    if (v !== null) return v;
+    return Object.prototype.hasOwnProperty.call(BASE_STORE, key) ? BASE_STORE[key] : null;
+  }
+  async function loadPublished() {
+    try {
+      const r = await fetch('site-data.json', { cache: 'no-cache' });
+      if (!r.ok) return false;
+      const j = await r.json();
+      if (j && j.store && typeof j.store === 'object') { BASE_STORE = j.store; BASE_LOADED = true; return true; }
+    } catch (e) {}
+    return false;
+  }
+  function contentKeys() { return [STORE_KEY, GAL_KEY, BANNER_KEY, LOGO_KEY, ALUMNI_KEY, WHY_KEY]; }
+  function collectContent() {
+    const gal = {};
+    ACT_KEYS.forEach(k => gal[k] = ACT[k].photos);
+    const s = {};
+    s[STORE_KEY] = JSON.stringify(mainData());
+    s[GAL_KEY] = JSON.stringify(gal);
+    s[BANNER_KEY] = JSON.stringify(BANNERS);
+    s[LOGO_KEY] = JSON.stringify(LOGOS);
+    s[ALUMNI_KEY] = JSON.stringify(ALUMNI);
+    s[WHY_KEY] = JSON.stringify(WHY_IMGS);
+    return s;
+  }
+  async function saveFile(name, text) {
+    try {
+      const dl = (window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+      if (dl) { await dl.save({ filename: name, data: text }); return 'saved'; }
+    } catch (e) { if (e && e.code === 'declined') return 'declined'; }
+    const blob = new Blob([text], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return 'saved';
+  }
+  async function exportContent() {
+    saveTextChanges(); // masukkan isian admin yang belum disimpan
+    const text = JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), store: collectContent() });
+    const mb = (new Blob([text]).size / 1048576).toFixed(1);
+    const res = await saveFile('site-data.json', text);
+    if (res === 'declined') showToast('Ekspor dibatalkan', 'error');
+    else showToast('site-data.json (' + mb + ' MB) siap. Taruh satu folder dengan index.html.', 'success');
+  }
+  let useBaseArmed = false;
+  function useBaseContent() {
+    const btn = document.getElementById('use-base-btn');
+    if (!useBaseArmed) {
+      useBaseArmed = true; btn.textContent = 'Klik lagi untuk konfirmasi';
+      setTimeout(() => { useBaseArmed = false; btn.textContent = 'Pakai konten terbit'; }, 4000);
+      return;
+    }
+    contentKeys().forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    showToast('Perubahan di perangkat ini dihapus, memuat ulang...', 'success');
+    setTimeout(() => { try { location.reload(); } catch (e) { showToast('Muat ulang halaman untuk melihat konten terbit', 'success'); } }, 700);
+  }
+  function updateSourceInfo() {
+    const el = document.getElementById('admin-source-info');
+    if (!el) return;
+    let local = false;
+    try { local = localStorage.getItem(STORE_KEY) !== null; } catch (e) {}
+    el.textContent = 'Sumber konten: ' + (BASE_LOADED ? 'site-data.json (terbit)' : 'belum ada site-data.json') + (local ? ' + perubahan di perangkat ini' : '') + '.';
+  }
+
+  // Menerapkan semua konten tersimpan ke tampilan (dipanggil saat buka, dan lagi saat konten terbit selesai dimuat)
+  function initContent() {
+    ACT_KEYS.forEach(k => {
+      document.getElementById('act-title-' + k).textContent = ACT_DEFAULT[k][0];
+      document.getElementById('act-desc-' + k).textContent = ACT_DEFAULT[k][1];
+    });
+    restore();
+    try {
+      const g = JSON.parse(getStore(GAL_KEY) || 'null');
+      if (g) ACT_KEYS.forEach(k => { if (Array.isArray(g[k])) ACT[k].photos = g[k].filter(p => p && typeof p.src === 'string' && p.src.startsWith('data:image/')).map(p => ({ src: p.src, cap: String(p.cap || '') })); });
+    } catch (e) {}
+    try {
+      const bs = JSON.parse(getStore(BANNER_KEY) || 'null');
+      if (bs) BANNER_KEYS.forEach(k => { if (bs[k]) BANNERS[k] = { src: (typeof bs[k].src === 'string' && bs[k].src.startsWith('data:image/')) ? bs[k].src : '', pos: POS[bs[k].pos] ? bs[k].pos : 'tengah' }; });
+    } catch (e) {}
+    try {
+      const lg = JSON.parse(getStore(LOGO_KEY) || 'null');
+      if (lg) ['site', 'campus'].forEach(k => { if (typeof lg[k] === 'string' && lg[k].startsWith('data:image/')) LOGOS[k] = lg[k]; });
+    } catch (e) {}
+    try {
+      const al = JSON.parse(getStore(ALUMNI_KEY) || 'null');
+      if (Array.isArray(al)) ALUMNI = al.filter(x => x && typeof x.src === 'string' && x.src.startsWith('data:image/')).map(x => ({ src: x.src, title: String(x.title || ''), desc: String(x.desc || '') }));
+    } catch (e) {}
+    try {
+      const wi = JSON.parse(getStore(WHY_KEY) || 'null');
+      if (Array.isArray(wi)) WHY_IMGS = [0, 1, 2].map(i => (typeof wi[i] === 'string' && wi[i].startsWith('data:image/')) ? wi[i] : '');
+    } catch (e) {}
+    renderAlumni();
+    applyWhyImgs();
+    buildTicker();
+    renderFooter();
+    renderVisitors();
+    applyLogos();
+    renderStats();
+    applyBanners();
+    renderMisi();
+    renderPmb();
+    renderBrosur();
+    renderNews();
+    renderContact();
+    renderDosen();
+    renderActivities();
+  }
+  initContent();
   const visitorState = loadVisitorLocal();
   renderVisitors();
   syncVisitorRemote(visitorState);
-  applyLogos();
-  renderStats();
-  applyBanners();
-  renderMisi();
-  renderPmb();
-  renderBrosur();
-  renderNews();
-  renderContact();
-  renderDosen();
-  renderActivities();
+  loadPublished().then(ok => { if (ok) initContent(); updateSourceInfo(); });
 
   // Upload & Ganti Gambar secara langsung
   async function handleImageUpload(event, targetElementId) {
