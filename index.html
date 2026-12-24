@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prodi Administrasi Kesehatan - STIKES Bethesda Tomohon</title>
+<link rel="icon" id="site-favicon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" id="site-apple-icon" href="favicon.png">
 <meta name="claude:search" content="Website sederhana program studi Sarjana Administrasi Kesehatan STIKES Bethesda Tomohon. Berisi beranda, profil dan sambutan kaprodi, daftar dosen, berita, informasi PMB, dan kontak, dengan panel admin untuk mengubah teks dan mengunggah foto. Tema merah marun dan emas; konten contoh bersifat placeholder.">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -52,39 +54,13 @@ tailwind.config = { theme: { extend: { colors: {
       </span>
     </button>
     <nav class="hidden md:flex items-center gap-5 text-sm font-semibold">
-      <button data-nav="beranda" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('beranda')">Beranda</button>
-      <button data-nav="profil" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('profil')">Profil</button>
-      <button data-nav="dosen" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('dosen')">Dosen</button>
-      <button data-nav="berita" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('berita')">Berita</button>
-      <div id="nav-kegiatan-wrap" class="relative" onmouseenter="toggleKegiatanMenu(true)" onmouseleave="toggleKegiatanMenu(false)">
-        <button data-nav="kegiatan" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700 flex items-center gap-1" onclick="toggleKegiatanMenu()">Mahasiswa <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
-        <div id="kegiatan-menu" class="hidden absolute left-0 top-full pt-2 w-60 z-50">
-          <div class="bg-white rounded-xl shadow-lg border border-gray-100 py-1 overflow-hidden">
-            <button class="block w-full text-left px-4 py-2 hover:bg-maroon-50 hover:text-maroon-700" onclick="showPage('akademik')">Kegiatan Akademik</button>
-            <button class="block w-full text-left px-4 py-2 hover:bg-maroon-50 hover:text-maroon-700" onclick="showPage('nonakademik')">Kegiatan Non Akademik</button>
-          </div>
-        </div>
-      </div>
-      <button data-nav="alumni" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('alumni')">Alumni</button>
-      <button data-nav="pmb" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('pmb')">PMB</button>
-      <button data-nav="kontak" class="nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700" onclick="showPage('kontak')">Kontak</button>
+      <div id="nav-desktop-items" class="flex items-center gap-5"></div>
       <button onclick="openAdmin()" class="bg-maroon-700 hover:bg-maroon-800 text-white px-3 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-lock mr-1"></i>Admin</button>
     </nav>
     <button class="md:hidden text-maroon-800 text-xl" aria-label="Menu" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"><i class="fa-solid fa-bars"></i></button>
   </div>
   <div id="mobile-menu" class="hidden md:hidden border-t bg-white px-4 py-2 flex flex-col text-sm font-semibold">
-    <button class="py-2 text-left" onclick="showPage('beranda')">Beranda</button>
-    <button class="py-2 text-left" onclick="showPage('profil')">Profil</button>
-    <button class="py-2 text-left" onclick="showPage('dosen')">Dosen</button>
-    <button class="py-2 text-left" onclick="showPage('berita')">Berita</button>
-    <button class="py-2 text-left flex items-center justify-between" onclick="document.getElementById('mobile-kegiatan').classList.toggle('hidden')">Mahasiswa <i class="fa-solid fa-chevron-down text-[10px]"></i></button>
-    <div id="mobile-kegiatan" class="hidden pl-4 flex flex-col border-l-2 border-gold-400 ml-1">
-      <button class="py-2 text-left font-normal" onclick="showPage('akademik')">Kegiatan Akademik</button>
-      <button class="py-2 text-left font-normal" onclick="showPage('nonakademik')">Kegiatan Non Akademik</button>
-    </div>
-    <button class="py-2 text-left" onclick="showPage('alumni')">Alumni</button>
-    <button class="py-2 text-left" onclick="showPage('pmb')">PMB</button>
-    <button class="py-2 text-left" onclick="showPage('kontak')">Kontak</button>
+    <div id="mobile-nav-items" class="flex flex-col"></div>
     <button class="py-2 text-left text-maroon-700" onclick="openAdmin()"><i class="fa-solid fa-lock mr-1"></i>Admin</button>
   </div>
 </header>
@@ -359,37 +335,6 @@ tailwind.config = { theme: { extend: { colors: {
 </section>
 
 <!-- KEGIATAN MAHASISWA: AKADEMIK -->
-<section id="page-akademik" class="page">
-  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
-    <img id="banner-img-akademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
-    <div class="absolute inset-0 bg-black/40"></div>
-    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
-      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">Mahasiswa</p>
-      <h1 id="act-title-akademik" class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight"></h1>
-    </div>
-  </div>
-  <div class="max-w-6xl mx-auto px-4 py-12">
-    <p id="act-desc-akademik" class="text-gray-700 leading-relaxed max-w-3xl mb-8"></p>
-    <div id="act-gallery-akademik" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
-  </div>
-</section>
-
-<!-- KEGIATAN MAHASISWA: NONAKADEMIK -->
-<section id="page-nonakademik" class="page">
-  <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
-    <img id="banner-img-nonakademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover">
-    <div class="absolute inset-0 bg-black/40"></div>
-    <div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">
-      <p class="text-xs font-bold text-gold-400 uppercase tracking-wider mb-1">Mahasiswa</p>
-      <h1 id="act-title-nonakademik" class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight"></h1>
-    </div>
-  </div>
-  <div class="max-w-6xl mx-auto px-4 py-12">
-    <p id="act-desc-nonakademik" class="text-gray-700 leading-relaxed max-w-3xl mb-8"></p>
-    <div id="act-gallery-nonakademik" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
-  </div>
-</section>
-
 <!-- ALUMNI -->
 <section id="page-alumni" class="page">
   <div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">
@@ -548,6 +493,7 @@ tailwind.config = { theme: { extend: { colors: {
         <button onclick="switchAdminTab('banner')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="banner"><i class="fa-solid fa-panorama mr-1"></i>Banner</button>
         <button onclick="switchAdminTab('statistik')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="statistik"><i class="fa-solid fa-chart-column mr-1"></i>Pengunjung</button>
         <button onclick="switchAdminTab('kontak')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="kontak"><i class="fa-solid fa-address-book mr-1"></i>PMB & Kontak</button>
+        <button onclick="switchAdminTab('menu')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="menu"><i class="fa-solid fa-sitemap mr-1"></i>Menu & Submenu</button>
         <button onclick="switchAdminTab('terbit')" class="admin-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-700 hover:bg-maroon-50" data-tab="terbit"><i class="fa-brands fa-github mr-1"></i>Terbitkan</button>
       </div>
       </div>
@@ -567,6 +513,13 @@ tailwind.config = { theme: { extend: { colors: {
             <label class="block text-xs font-semibold text-gray-700 mb-1">Upload Logo Kampus (Beranda, di atas tulisan Terakreditasi)</label>
             <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'campus')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-maroon-700 file:text-white">
             <button type="button" onclick="resetLogo('campus')" class="mt-1.5 text-[11px] text-red-700 hover:underline">Samakan dengan logo header</button>
+          </div>
+          <div class="p-3 bg-gray-50 rounded-xl border">
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Ikon tab browser (favicon)</label>
+            <div class="flex items-center gap-2 mb-1.5"><img id="favicon-prev" alt="" class="w-8 h-8 object-contain rounded border bg-white"><span class="text-[11px] text-gray-500">Pratinjau ikon di tab browser</span></div>
+            <input type="file" accept="image/*" onchange="handleLogoUpload(event, 'icon')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-maroon-700 file:text-white">
+            <button type="button" onclick="resetLogo('icon')" class="mt-1.5 text-[11px] text-red-700 hover:underline">Samakan dengan logo header</button>
+            <p class="text-[11px] text-gray-400 mt-1">Bila tidak diunggah, ikon memakai logo header. Gunakan logo persegi agar jelas di tab kecil.</p>
           </div>
           <div class="p-3 bg-gray-50 rounded-xl border">
             <label class="block text-xs font-semibold text-gray-700 mb-1">Banner semua halaman</label>
@@ -912,22 +865,7 @@ tailwind.config = { theme: { extend: { colors: {
       <!-- ADMIN TAB: KEGIATAN MAHASISWA -->
       <div id="admin-tab-kegiatan" class="admin-tab-content hidden space-y-4">
         <p class="text-xs text-gray-500">Kelola galeri foto dan uraian untuk menu Mahasiswa. Foto otomatis diperkecil agar muat disimpan. Ubah keterangan foto lalu klik Simpan.</p>
-        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
-          <h5 class="font-bold text-xs text-maroon-800 uppercase">Kegiatan Akademik</h5>
-          <input type="text" id="edit-act-title-akademik" placeholder="Judul halaman" class="w-full px-3 py-1.5 border rounded-lg text-xs">
-          <textarea id="edit-act-desc-akademik" rows="3" placeholder="Uraian kegiatan akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
-          <label class="block text-[11px] font-semibold text-gray-600">Unggah foto galeri (boleh pilih banyak foto sekaligus)</label>
-          <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(event, 'akademik')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
-          <div id="act-admin-list-akademik" class="space-y-2"></div>
-        </div>
-        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
-          <h5 class="font-bold text-xs text-maroon-800 uppercase">Kegiatan Non Akademik</h5>
-          <input type="text" id="edit-act-title-nonakademik" placeholder="Judul halaman" class="w-full px-3 py-1.5 border rounded-lg text-xs">
-          <textarea id="edit-act-desc-nonakademik" rows="3" placeholder="Uraian kegiatan non akademik" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>
-          <label class="block text-[11px] font-semibold text-gray-600">Unggah foto galeri (boleh pilih banyak foto sekaligus)</label>
-          <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(event, 'nonakademik')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
-          <div id="act-admin-list-nonakademik" class="space-y-2"></div>
-        </div>
+        <div id="act-admin-forms" class="space-y-4"></div>
       </div>
 
       <!-- ADMIN TAB: ALUMNI -->
@@ -1036,52 +974,7 @@ tailwind.config = { theme: { extend: { colors: {
             </div>
           </div>
         </div>
-        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
-          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Kegiatan Akademik</h5>
-          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'akademik')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
-          <div class="flex items-center gap-2">
-            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
-            <select id="banner-pos-akademik" onchange="setBannerPos('akademik', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
-              <option value="atas">Atas</option>
-              <option value="tengah">Tengah</option>
-              <option value="bawah">Bawah</option>
-            </select>
-            <button type="button" onclick="removeBanner('akademik')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
-          </div>
-          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
-            <div>
-              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
-              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-akademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
-            </div>
-            <div>
-              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
-              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-akademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
-            </div>
-          </div>
-        </div>
-        <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
-          <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Kegiatan Non Akademik</h5>
-          <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'nonakademik')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
-          <div class="flex items-center gap-2">
-            <label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>
-            <select id="banner-pos-nonakademik" onchange="setBannerPos('nonakademik', this.value)" class="flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white">
-              <option value="atas">Atas</option>
-              <option value="tengah">Tengah</option>
-              <option value="bawah">Bawah</option>
-            </select>
-            <button type="button" onclick="removeBanner('nonakademik')" class="text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button>
-          </div>
-          <div class="grid grid-cols-[1fr_auto] gap-2 items-end">
-            <div>
-              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>
-              <div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-nonakademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
-            </div>
-            <div>
-              <p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p>
-              <div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-nonakademik" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div>
-            </div>
-          </div>
-        </div>
+        <div id="banner-dyn-list" class="space-y-4"></div>
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Banner Alumni</h5>
           <input type="file" accept="image/*" onchange="handleBannerUpload(event, 'alumni')" class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">
@@ -1256,6 +1149,13 @@ tailwind.config = { theme: { extend: { colors: {
         </div>
       </div>
 
+      <div id="admin-tab-menu" class="admin-tab-content hidden space-y-3">
+        <div class="bg-maroon-50 border border-maroon-100 rounded-xl p-3 text-xs text-gray-700 leading-relaxed">
+          Ubah tulisan menu utama dan submenu, tambah submenu baru, atau hapus submenu kapan saja. Submenu yang ditambahkan menjadi halaman baru (banner, judul, uraian, dan galeri foto) yang diisi pada tab <b>Kegiatan</b> dan <b>Banner</b>. Menu utama muncul sebagai daftar pilihan saat kursor diarahkan ke menu (di HP: ketuk tanda panah). Klik <b>Simpan Semua Perubahan</b> setelah mengganti tulisan.
+        </div>
+        <div id="admin-nav-list" class="space-y-3"></div>
+      </div>
+
       <div id="admin-tab-terbit" class="admin-tab-content hidden space-y-3">
         <div class="bg-maroon-50 border border-maroon-100 rounded-xl p-3 text-xs text-gray-700 leading-relaxed">
           <b>Mengapa perubahan tidak terlihat di HP / PC lain?</b> Perubahan admin hanya tersimpan di browser ini. Agar terlihat oleh semua pengunjung, isi perubahan harus ditulis ke file <b>site-data.json</b> di GitHub. Tombol di bawah melakukannya otomatis; EdgeOne lalu memperbarui website (sekitar 1-2 menit).
@@ -1316,8 +1216,7 @@ tailwind.config = { theme: { extend: { colors: {
   const STORE_KEY = 'adminkes-bethesda-v1';
   const N_NEWS = 6, N_DOSEN = 5;
   const TEXT_IDS = ['site-title-main','site-title-sub','hero-title','hero-desc','kaprodi-name','sambutan-text',
-    'pmb-syarat-intro','pmb-jalur-intro','brosur-desc',
-    'act-title-akademik','act-desc-akademik','act-title-nonakademik','act-desc-nonakademik'];
+    'pmb-syarat-intro','pmb-jalur-intro','brosur-desc'];
   const IMG_IDS = ['dosen-img-1','brosur-img'];
   TEXT_IDS.push('visi-text', 'alumni-intro', 'hero-badge', 'ticker-text', 'why-heading');
   for (let i = 1; i <= 3; i++) TEXT_IDS.push('why-title-' + i, 'why-desc-' + i);
@@ -1373,7 +1272,8 @@ tailwind.config = { theme: { extend: { colors: {
 
   // Galeri Kegiatan Mahasiswa (foto disimpan terpisah agar tidak mengganggu data lain)
   const GAL_KEY = 'adminkes-bethesda-gallery-v1';
-  const ACT_KEYS = ['akademik', 'nonakademik'];
+  let ACT_KEYS = [];
+  let NAV = { next: 1, menus: [] };
   let ACT = {
     akademik: { photos: [
       { src: ph(600, 450, '#800000', 'Contoh Foto 1'), cap: 'Contoh: kuliah umum (ganti dengan foto asli)' },
@@ -1403,10 +1303,10 @@ tailwind.config = { theme: { extend: { colors: {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const el = document.getElementById('page-' + name);
     if (el) el.classList.add('active');
-    const navKey = (name === 'akademik' || name === 'nonakademik') ? 'kegiatan' : name;
+    const owner = NAV.menus.find(m => m.page === name || m.subs.some(x => x.id === name));
+    const navKey = owner ? owner.id : name;
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === navKey));
-    toggleKegiatanMenu(false);
-    document.getElementById('mobile-kegiatan').classList.add('hidden');
+    closeNavMenus();
     document.getElementById('mobile-menu').classList.add('hidden');
     if (name === 'beranda') buildTicker();
     window.scrollTo({ top: 0 });
@@ -1556,7 +1456,9 @@ tailwind.config = { theme: { extend: { colors: {
       document.getElementById(`edit-dosen-jab-${d}`).value = JABATAN.includes(x.jab) ? x.jab : '';
     }
 
-    // Kegiatan Mahasiswa
+    // Kegiatan (submenu)
+    renderAdminNav();
+    renderAdminActForms(true);
     ACT_KEYS.forEach(k => {
       document.getElementById('edit-act-title-' + k).value = document.getElementById('act-title-' + k).textContent.trim();
       document.getElementById('edit-act-desc-' + k).value = document.getElementById('act-desc-' + k).textContent.trim();
@@ -1661,10 +1563,12 @@ tailwind.config = { theme: { extend: { colors: {
 
   // ---------- Banner halaman ----------
   const BANNER_KEY = 'adminkes-bethesda-banner-v1';
-  const BANNER_KEYS = ['beranda','profil','dosen','berita','akademik','nonakademik','alumni','pmb','kontak'];
+  let BANNER_KEYS = ['beranda','profil','dosen','berita','alumni','pmb','kontak'];
+  const BASE_PAGE_KEYS = ['beranda','profil','dosen','berita','alumni','pmb','kontak'];
   const POS = { atas: 'center top', tengah: 'center center', bawah: 'center bottom' };
   let BANNERS = {};
   BANNER_KEYS.forEach(k => BANNERS[k] = { src: '', pos: 'tengah' });
+  ['akademik','nonakademik','pkm','penelitian'].forEach(k => BANNERS[k] = { src: '', pos: 'tengah' });
 
   function bannerEl(key) { return document.getElementById(key === 'beranda' ? 'hero-banner-img' : 'banner-img-' + key); }
 
@@ -1729,11 +1633,41 @@ tailwind.config = { theme: { extend: { colors: {
 
   // ---------- Logo (header & kampus), disimpan terpisah dan tetap tajam ----------
   const LOGO_KEY = 'adminkes-bethesda-logo-v1';
-  let LOGOS = { site: '', campus: '' };
+  let LOGOS = { site: '', campus: '', icon: '' };
   function applyLogos() {
     const site = document.getElementById('site-logo'), campus = document.getElementById('campus-logo-img');
     if (LOGOS.site) site.src = LOGOS.site;
     campus.src = LOGOS.campus || LOGOS.site || site.src;
+    applyFavicon();
+  }
+  // Ikon tab browser: diperkecil lewat canvas agar ringan; PNG-nya juga dikirim sebagai favicon.png saat Terbitkan
+  let FAV_PNG = '', favToken = 0;
+  function applyFavicon() {
+    const own = LOGOS.icon || LOGOS.site || '';
+    const src = own || ph(128, 128, '#800000', 'LOGO');
+    const setHref = h => {
+      ['site-favicon', 'site-apple-icon'].forEach(id => { const l = document.getElementById(id); if (l) { l.href = h; if (id === 'site-favicon') l.removeAttribute('type'); } });
+      const pv = document.getElementById('favicon-prev'); if (pv) pv.src = h;
+    };
+    setHref(src);
+    const tok = ++favToken;
+    if (!own) { FAV_PNG = ''; return; }
+    try {
+      const im = new Image();
+      im.onload = () => {
+        if (tok !== favToken) return;
+        try {
+          const S = 192, c = document.createElement('canvas'); c.width = S; c.height = S;
+          const ctx = c.getContext('2d'); if (!ctx) return;
+          const k = Math.min(S / im.width, S / im.height), w = im.width * k, h = im.height * k;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(im, (S - w) / 2, (S - h) / 2, w, h);
+          const url = c.toDataURL('image/png');
+          if (url.startsWith('data:image/png;base64,')) { FAV_PNG = url.split(',')[1]; setHref(url); }
+        } catch (e) {}
+      };
+      im.src = src;
+    } catch (e) {}
   }
   function persistLogos() {
     try { localStorage.setItem(LOGO_KEY, JSON.stringify(LOGOS)); return true; } catch (e) { return false; }
@@ -2093,13 +2027,6 @@ tailwind.config = { theme: { extend: { colors: {
   }
 
   // ---------- Kegiatan Mahasiswa ----------
-  function toggleKegiatanMenu(force) {
-    const m = document.getElementById('kegiatan-menu');
-    const show = typeof force === 'boolean' ? force : m.classList.contains('hidden');
-    m.classList.toggle('hidden', !show);
-  }
-  document.addEventListener('click', e => { if (!e.target.closest('#nav-kegiatan-wrap')) toggleKegiatanMenu(false); });
-
   function openLightbox(src, cap) {
     document.getElementById('lightbox-img').src = src;
     document.getElementById('lightbox-cap').textContent = cap || '';
@@ -2241,7 +2168,7 @@ tailwind.config = { theme: { extend: { colors: {
   // Penyimpanan di browser (opsional, aman jika gagal)
   function mainData() {
     const data = { pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, dosen: DOSEN, misi: MISI, foot: FOOT, vis: VIS, text: {}, img: {} };
-    TEXT_IDS.forEach(id => data.text[id] = document.getElementById(id).textContent);
+    TEXT_IDS.forEach(id => { const el = document.getElementById(id); if (el) data.text[id] = el.textContent; });
     IMG_IDS.forEach(id => { const s = document.getElementById(id).src; if (s.startsWith('data:image/') && !s.startsWith('data:image/svg+xml')) data.img[id] = s; });
     return data;
   }
@@ -2277,6 +2204,318 @@ tailwind.config = { theme: { extend: { colors: {
     akademik: ['Kegiatan Akademik', 'Kegiatan akademik mahasiswa Prodi Administrasi Kesehatan meliputi kuliah umum, seminar, praktik lapangan, penelitian, dan pengabdian kepada masyarakat.'],
     nonakademik: ['Kegiatan Non Akademik', 'Kegiatan non akademik mencakup organisasi kemahasiswaan (HIMA), olahraga, seni, pelayanan sosial, dan kegiatan kerohanian yang membentuk karakter mahasiswa.']
   };
+
+  // ---------- Menu & submenu (dapat diubah admin) ----------
+  const NAV_KEY = 'adminkes-bethesda-nav-v1';
+  const RESERVED_IDS = ['beranda', 'profil', 'dosen', 'berita', 'alumni', 'pmb', 'kontak', 'kegiatan'];
+  function defaultNav() {
+    return { next: 1, menus: [
+      { id: 'beranda', label: 'Beranda', page: 'beranda', subs: [] },
+      { id: 'profil', label: 'Profil', page: 'profil', subs: [] },
+      { id: 'dosen', label: 'Dosen', page: 'dosen', subs: [{ id: 'pkm', label: 'PKM Dosen' }, { id: 'penelitian', label: 'Penelitian Dosen' }] },
+      { id: 'berita', label: 'Berita', page: 'berita', subs: [] },
+      { id: 'kegiatan', label: 'Mahasiswa', page: null, subs: [{ id: 'akademik', label: 'Kegiatan Akademik' }, { id: 'nonakademik', label: 'Kegiatan Non Akademik' }] },
+      { id: 'alumni', label: 'Alumni', page: 'alumni', subs: [] },
+      { id: 'pmb', label: 'PMB', page: 'pmb', subs: [] },
+      { id: 'kontak', label: 'Kontak', page: 'kontak', subs: [] }
+    ] };
+  }
+  NAV = defaultNav();
+  function loadNav() {
+    NAV = defaultNav();
+    try {
+      const raw = getStore(NAV_KEY);
+      if (!raw) return;
+      const sv = JSON.parse(raw);
+      if (!sv || !Array.isArray(sv.menus)) return;
+      if (Number.isInteger(sv.next) && sv.next > 0) NAV.next = sv.next;
+      const seen = new Set();
+      NAV.menus.forEach(m => {
+        const sm = sv.menus.find(x => x && x.id === m.id);
+        if (!sm) return;
+        if (typeof sm.label === 'string' && sm.label.trim()) m.label = sm.label.trim().slice(0, 40);
+        if (Array.isArray(sm.subs)) {
+          m.subs = sm.subs.filter(x => x && typeof x.id === 'string' && /^[a-z][a-z0-9]{0,19}$/.test(x.id) && !RESERVED_IDS.includes(x.id) && typeof x.label === 'string' && !seen.has(x.id) && seen.add(x.id))
+            .map(x => ({ id: x.id, label: x.label.trim().slice(0, 60) || 'Submenu' }));
+        }
+      });
+    } catch (e) { NAV = defaultNav(); }
+  }
+  function persistNav() { try { localStorage.setItem(NAV_KEY, JSON.stringify(NAV)); return true; } catch (e) { return false; } }
+  function allSubs() { return NAV.menus.flatMap(m => m.subs.map(x => ({ id: x.id, label: x.label, parent: m }))); }
+  function subLabel(id) { const x = allSubs().find(y => y.id === id); return x ? x.label : id; }
+  const ACT_DEFAULT_EXTRA = {
+    pkm: ['PKM Dosen', 'Kegiatan Pengabdian kepada Masyarakat (PKM) yang dilaksanakan dosen Program Studi Administrasi Kesehatan.'],
+    penelitian: ['Penelitian Dosen', 'Penelitian dan publikasi ilmiah dosen Program Studi Administrasi Kesehatan.']
+  };
+  function getActDefault(k) { return ACT_DEFAULT[k] || ACT_DEFAULT_EXTRA[k] || [subLabel(k), '']; }
+
+  function buildActSection(id) {
+    const sec = document.createElement('section');
+    sec.id = 'page-' + id; sec.className = 'page'; sec.dataset.dyn = '1';
+    sec.innerHTML = '<div class="relative bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 overflow-hidden h-40 sm:h-52 md:h-64">' +
+      '<img id="banner-img-' + id + '" alt="" class="hidden absolute inset-0 w-full h-full object-cover">' +
+      '<div class="absolute inset-0 bg-black/40"></div>' +
+      '<div class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-center text-white">' +
+      '<p class="act-eyebrow text-xs font-bold text-gold-400 uppercase tracking-wider mb-1"></p>' +
+      '<h1 id="act-title-' + id + '" class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight"></h1></div></div>' +
+      '<div class="max-w-6xl mx-auto px-4 py-12">' +
+      '<p id="act-desc-' + id + '" class="text-gray-700 leading-relaxed max-w-3xl mb-8"></p>' +
+      '<div id="act-gallery-' + id + '" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div></div>';
+    return sec;
+  }
+
+  function closeNavMenus() {
+    document.querySelectorAll('.nav-dd').forEach(d => d.classList.add('hidden'));
+    document.querySelectorAll('.nav-mdd').forEach(d => d.classList.add('hidden'));
+    const mm = document.getElementById('mobile-menu'); if (mm) mm.classList.add('hidden');
+  }
+  document.addEventListener('click', e => { if (!e.target.closest('.nav-wrap')) document.querySelectorAll('.nav-dd').forEach(d => d.classList.add('hidden')); });
+
+  function renderNav() {
+    const dBox = document.getElementById('nav-desktop-items'), mBox = document.getElementById('mobile-nav-items');
+    if (!dBox || !mBox) return;
+    dBox.replaceChildren(); mBox.replaceChildren();
+    NAV.menus.forEach(menu => {
+      const has = menu.subs.length > 0;
+      if (!menu.page && !has) return;
+      const btnCls = 'nav-btn border-b-2 border-transparent py-1 hover:text-maroon-700';
+      if (!has) {
+        const b = document.createElement('button');
+        b.dataset.nav = menu.id; b.className = btnCls; b.textContent = menu.label;
+        b.addEventListener('click', () => showPage(menu.page));
+        dBox.appendChild(b);
+        const mb = document.createElement('button');
+        mb.className = 'py-2 text-left'; mb.textContent = menu.label;
+        mb.addEventListener('click', () => showPage(menu.page));
+        mBox.appendChild(mb);
+        return;
+      }
+      // desktop dropdown
+      const wrap = document.createElement('div');
+      wrap.className = 'nav-wrap relative';
+      const dd = document.createElement('div');
+      dd.className = 'nav-dd hidden absolute left-0 top-full pt-2 w-60 z-50';
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-xl shadow-lg border border-gray-100 py-1 overflow-hidden';
+      menu.subs.forEach(sb => {
+        const it = document.createElement('button');
+        it.className = 'block w-full text-left px-4 py-2 hover:bg-maroon-50 hover:text-maroon-700';
+        it.textContent = sb.label;
+        it.addEventListener('click', () => showPage(sb.id));
+        card.appendChild(it);
+      });
+      dd.appendChild(card);
+      const b = document.createElement('button');
+      b.dataset.nav = menu.id; b.className = btnCls + ' flex items-center gap-1';
+      const t = document.createElement('span'); t.textContent = menu.label;
+      const ch = document.createElement('i'); ch.className = 'fa-solid fa-chevron-down text-[10px] px-1';
+      b.append(t, ch);
+      const toggle = (force) => { const show = typeof force === 'boolean' ? force : dd.classList.contains('hidden'); document.querySelectorAll('.nav-dd').forEach(x => { if (x !== dd) x.classList.add('hidden'); }); dd.classList.toggle('hidden', !show); };
+      b.addEventListener('click', e => { if (menu.page && !e.target.closest('i')) showPage(menu.page); else toggle(); });
+      wrap.addEventListener('mouseenter', () => toggle(true));
+      wrap.addEventListener('mouseleave', () => toggle(false));
+      wrap.append(b, dd);
+      dBox.appendChild(wrap);
+      // mobile
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between';
+      const lb = document.createElement('button');
+      lb.className = 'py-2 text-left flex-1'; lb.textContent = menu.label;
+      const sub = document.createElement('div');
+      sub.className = 'nav-mdd hidden pl-4 flex flex-col border-l-2 border-gold-400 ml-1';
+      const tg = document.createElement('button');
+      tg.className = 'py-2 px-3'; tg.setAttribute('aria-label', 'Buka submenu ' + menu.label);
+      tg.innerHTML = '<i class="fa-solid fa-chevron-down text-[10px]"></i>';
+      const mtoggle = () => sub.classList.toggle('hidden');
+      lb.addEventListener('click', () => { if (menu.page) showPage(menu.page); else mtoggle(); });
+      tg.addEventListener('click', mtoggle);
+      menu.subs.forEach(sb => {
+        const it = document.createElement('button');
+        it.className = 'py-2 text-left font-normal'; it.textContent = sb.label;
+        it.addEventListener('click', () => showPage(sb.id));
+        sub.appendChild(it);
+      });
+      row.append(lb, tg);
+      mBox.append(row, sub);
+    });
+    const cur = document.querySelector('.page.active');
+    if (cur) { const name = cur.id.slice(5); const o = NAV.menus.find(m => m.page === name || m.subs.some(x => x.id === name)); document.querySelectorAll('.nav-btn').forEach(bn => bn.classList.toggle('active', !!o && bn.dataset.nav === o.id)); }
+  }
+
+  function applyNav() {
+    const subs = allSubs(), keys = subs.map(x => x.id);
+    const cur = document.querySelector('.page.active');
+    document.querySelectorAll('section.page[data-dyn]').forEach(sec => { if (!keys.includes(sec.id.slice(5))) sec.remove(); });
+    subs.forEach(x => {
+      if (!document.getElementById('page-' + x.id)) document.querySelector('main').appendChild(buildActSection(x.id));
+      if (!ACT[x.id]) ACT[x.id] = { photos: [] };
+      if (!BANNERS[x.id]) BANNERS[x.id] = { src: '', pos: 'tengah' };
+      ['act-title-', 'act-desc-'].forEach(pr => { if (!TEXT_IDS.includes(pr + x.id)) TEXT_IDS.push(pr + x.id); });
+      const ey = document.querySelector('#page-' + x.id + ' .act-eyebrow'); if (ey) ey.textContent = x.parent.label;
+    });
+    for (let i = TEXT_IDS.length - 1; i >= 0; i--) { const m = /^act-(title|desc)-(.+)$/.exec(TEXT_IDS[i]); if (m && !keys.includes(m[2])) TEXT_IDS.splice(i, 1); }
+    ACT_KEYS = keys; BANNER_KEYS = BASE_PAGE_KEYS.concat(keys);
+    renderNav();
+    buildBannerBlocks();
+    if (!document.querySelector('.page.active')) showPage('beranda');
+    else if (cur && !document.body.contains(cur)) showPage('beranda');
+  }
+  function setActDefaultsIfEmpty() {
+    ACT_KEYS.forEach(k => {
+      const t = document.getElementById('act-title-' + k), d = document.getElementById('act-desc-' + k);
+      const df = getActDefault(k);
+      if (t && !t.textContent.trim()) t.textContent = df[0];
+      if (d && !d.textContent.trim() && df[1]) d.textContent = df[1];
+    });
+  }
+
+  // blok banner untuk halaman submenu
+  function buildBannerBlocks() {
+    const box = document.getElementById('banner-dyn-list');
+    if (!box) return;
+    box.replaceChildren();
+    allSubs().forEach(x => {
+      const k = x.id;
+      const blk = document.createElement('div');
+      blk.className = 'p-3 bg-gray-50 rounded-xl border space-y-2';
+      blk.innerHTML = '<h5 class="banner-h5 font-bold text-xs text-maroon-800 uppercase"></h5>' +
+        '<input type="file" accept="image/*" class="b-file w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">' +
+        '<div class="flex items-center gap-2"><label class="text-[11px] font-semibold text-gray-600 whitespace-nowrap">Fokus foto</label>' +
+        '<select id="banner-pos-' + k + '" class="b-pos flex-1 px-2 py-1.5 border rounded-lg text-xs bg-white"><option value="atas">Atas</option><option value="tengah">Tengah</option><option value="bawah">Bawah</option></select>' +
+        '<button type="button" class="b-reset text-[11px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-semibold whitespace-nowrap">Kembalikan standar</button></div>' +
+        '<div class="grid grid-cols-[1fr_auto] gap-2 items-end"><div><p class="text-[10px] text-gray-500 mb-0.5">Tampilan desktop</p>' +
+        '<div class="relative w-full aspect-[5/1] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-d-' + k + '" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div></div>' +
+        '<div><p class="text-[10px] text-gray-500 mb-0.5">Tampilan HP</p><div class="relative w-24 aspect-[7/3] rounded overflow-hidden bg-gradient-to-r from-maroon-900 to-maroon-700"><img id="banner-prev-m-' + k + '" alt="" class="hidden absolute inset-0 w-full h-full object-cover"></div></div></div>';
+      blk.querySelector('.banner-h5').textContent = 'Banner ' + x.label;
+      blk.querySelector('.b-file').addEventListener('change', e => handleBannerUpload(e, k));
+      blk.querySelector('.b-pos').addEventListener('change', e => setBannerPos(k, e.target.value));
+      blk.querySelector('.b-reset').addEventListener('click', () => removeBanner(k));
+      box.appendChild(blk);
+    });
+    try { renderAdminBanners(); } catch (e) {}
+  }
+
+  // formulir kegiatan di panel admin (satu per submenu)
+  function renderAdminActForms(fresh) {
+    const box = document.getElementById('act-admin-forms');
+    if (!box) return;
+    const keep = {};
+    if (!fresh) box.querySelectorAll('input[type=text],textarea').forEach(el => { keep[el.id] = el.value; });
+    box.replaceChildren();
+    allSubs().forEach(x => {
+      const k = x.id;
+      const blk = document.createElement('div');
+      blk.className = 'p-3 bg-gray-50 rounded-xl border space-y-2';
+      blk.innerHTML = '<h5 class="f-h5 font-bold text-xs text-maroon-800 uppercase"></h5>' +
+        '<input type="text" id="edit-act-title-' + k + '" placeholder="Judul halaman" class="w-full px-3 py-1.5 border rounded-lg text-xs">' +
+        '<textarea id="edit-act-desc-' + k + '" rows="3" placeholder="Uraian halaman" class="w-full px-3 py-1.5 border rounded-lg text-xs"></textarea>' +
+        '<label class="block text-[11px] font-semibold text-gray-600">Unggah foto galeri (boleh pilih banyak foto sekaligus)</label>' +
+        '<input type="file" accept="image/*" multiple class="f-file w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-maroon-700 file:text-white">' +
+        '<div id="act-admin-list-' + k + '" class="space-y-2"></div>';
+      blk.querySelector('.f-h5').textContent = x.label + ' (menu ' + x.parent.label + ')';
+      blk.querySelector('.f-file').addEventListener('change', e => handleGalleryUpload(e, k));
+      box.appendChild(blk);
+      const ti = blk.querySelector('#edit-act-title-' + k), de = blk.querySelector('#edit-act-desc-' + k);
+      const pt = document.getElementById('act-title-' + k), pd = document.getElementById('act-desc-' + k);
+      ti.value = keep[ti.id] !== undefined ? keep[ti.id] : (pt ? pt.textContent.trim() : '');
+      de.value = keep[de.id] !== undefined ? keep[de.id] : (pd ? pd.textContent.trim() : '');
+    });
+    renderAdminGallery();
+  }
+
+  // ---- editor menu di panel admin
+  function syncNavLabels() {
+    document.querySelectorAll('.nav-menu-input').forEach(inp => {
+      const m = NAV.menus.find(x => x.id === inp.dataset.menu);
+      if (m && inp.value.trim()) m.label = inp.value.trim().slice(0, 40);
+    });
+    document.querySelectorAll('.nav-sub-input').forEach(inp => {
+      const x = allSubs().find(y => y.id === inp.dataset.sub);
+      if (!x) return;
+      const sub = NAV.menus.flatMap(m => m.subs).find(y => y.id === x.id);
+      const nv = inp.value.trim().slice(0, 60);
+      if (!sub || !nv || nv === sub.label) return;
+      const old = sub.label; sub.label = nv;
+      const t = document.getElementById('act-title-' + sub.id); if (t && t.textContent.trim() === old) t.textContent = nv;
+      const ti = document.getElementById('edit-act-title-' + sub.id); if (ti && ti.value.trim() === old) ti.value = nv;
+    });
+  }
+  function commitNav() { syncNavLabels(); applyNav(); return persistNav(); }
+  function renderAdminNav() {
+    const box = document.getElementById('admin-nav-list');
+    if (!box) return;
+    box.replaceChildren();
+    NAV.menus.forEach(menu => {
+      const card = document.createElement('div');
+      card.className = 'p-3 bg-gray-50 rounded-xl border space-y-2';
+      const head = document.createElement('div');
+      head.className = 'flex items-center gap-2';
+      const lbl = document.createElement('span');
+      lbl.className = 'text-[11px] font-bold text-maroon-800 uppercase whitespace-nowrap'; lbl.textContent = 'Menu utama';
+      const inp = document.createElement('input');
+      inp.type = 'text'; inp.value = menu.label; inp.maxLength = 40; inp.dataset.menu = menu.id;
+      inp.className = 'nav-menu-input flex-1 min-w-0 px-3 py-1.5 border rounded-lg text-sm font-semibold bg-white';
+      head.append(lbl, inp); card.appendChild(head);
+      const note = document.createElement('p');
+      note.className = 'text-[11px] text-gray-400';
+      note.textContent = menu.page ? 'Klik menu ini membuka halamannya sendiri; submenu muncul saat kursor diarahkan.' : 'Menu ini hanya berisi submenu (tidak punya halaman sendiri).' + (menu.subs.length ? '' : ' Tanpa submenu, menu ini disembunyikan.');
+      card.appendChild(note);
+      menu.subs.forEach((sb, i) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-1.5 pl-3 border-l-2 border-gold-400';
+        const si = document.createElement('input');
+        si.type = 'text'; si.value = sb.label; si.maxLength = 60; si.dataset.sub = sb.id;
+        si.className = 'nav-sub-input flex-1 min-w-0 px-2 py-1.5 border rounded-lg text-xs bg-white';
+        const mk = (html, title, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.title = title; b.className = cls || 'text-xs bg-white border hover:bg-gray-100 text-gray-700 px-2 py-1.5 rounded font-bold'; b.innerHTML = html; b.addEventListener('click', fn); return b; };
+        const up = mk('<i class="fa-solid fa-arrow-up"></i>', 'Naikkan', () => moveSub(menu.id, i, -1));
+        const dn = mk('<i class="fa-solid fa-arrow-down"></i>', 'Turunkan', () => moveSub(menu.id, i, 1));
+        if (i === 0) up.disabled = true, up.classList.add('opacity-40');
+        if (i === menu.subs.length - 1) dn.disabled = true, dn.classList.add('opacity-40');
+        let armed = false, tm = null;
+        const del = mk('<i class="fa-solid fa-trash"></i>', 'Hapus submenu', () => {
+          if (!armed) { armed = true; del.innerHTML = 'Yakin hapus?'; tm = setTimeout(() => { armed = false; del.innerHTML = '<i class="fa-solid fa-trash"></i>'; }, 3500); return; }
+          clearTimeout(tm); removeSub(sb.id);
+        }, 'text-xs bg-red-50 text-red-700 hover:bg-red-600 hover:text-white px-2 py-1.5 rounded font-bold whitespace-nowrap');
+        row.append(si, up, dn, del); card.appendChild(row);
+      });
+      const add = document.createElement('button');
+      add.type = 'button'; add.className = 'text-xs bg-maroon-700 hover:bg-maroon-800 text-white px-3 py-1.5 rounded-lg font-bold';
+      add.innerHTML = '<i class="fa-solid fa-plus mr-1"></i>Tambah submenu';
+      add.addEventListener('click', () => addSub(menu.id));
+      card.appendChild(add);
+      box.appendChild(card);
+    });
+  }
+  function refreshAdminMenus() {
+    renderAdminNav(); renderAdminActForms(false); buildBannerBlocks(); renderActivities(); applyBanners();
+  }
+  function addSub(menuId) {
+    syncNavLabels();
+    const menu = NAV.menus.find(m => m.id === menuId); if (!menu) return;
+    let id; const used = allSubs().map(x => x.id);
+    do { id = 'c' + (NAV.next++); } while (used.includes(id) || document.getElementById('page-' + id));
+    menu.subs.push({ id, label: 'Submenu Baru' });
+    applyNav(); setActDefaultsIfEmpty(); persistNav(); persist();
+    refreshAdminMenus();
+    showToast('Submenu ditambahkan. Isi uraian dan foto di tab Kegiatan.', 'success');
+  }
+  function removeSub(id) {
+    syncNavLabels();
+    NAV.menus.forEach(m => { m.subs = m.subs.filter(x => x.id !== id); });
+    delete ACT[id]; delete BANNERS[id];
+    applyNav(); persistNav(); persistGallery(); persistBanners(); persist();
+    refreshAdminMenus();
+    showToast('Submenu dihapus', 'success');
+  }
+  function moveSub(menuId, i, dir) {
+    syncNavLabels();
+    const menu = NAV.menus.find(m => m.id === menuId); if (!menu) return;
+    const j = i + dir; if (j < 0 || j >= menu.subs.length) return;
+    [menu.subs[i], menu.subs[j]] = [menu.subs[j], menu.subs[i]];
+    applyNav(); persistNav(); renderAdminNav();
+  }
+
   // ---------- Konten terbit (site-data.json) ----------
   // Perubahan admin disimpan di browser perangkat admin. Agar tampil di HP dan untuk semua pengunjung,
   // admin mengekspor konten (site-data.json) lalu menaruhnya satu folder dengan index.html.
@@ -2303,7 +2542,7 @@ tailwind.config = { theme: { extend: { colors: {
     } catch (e) {}
     return false;
   }
-  function contentKeys() { return [STORE_KEY, GAL_KEY, BANNER_KEY, LOGO_KEY, ALUMNI_KEY, WHY_KEY]; }
+  function contentKeys() { return [STORE_KEY, GAL_KEY, BANNER_KEY, LOGO_KEY, ALUMNI_KEY, WHY_KEY, NAV_KEY]; }
   function collectContent() {
     const gal = {};
     ACT_KEYS.forEach(k => gal[k] = ACT[k].photos);
@@ -2314,6 +2553,7 @@ tailwind.config = { theme: { extend: { colors: {
     s[LOGO_KEY] = JSON.stringify(LOGOS);
     s[ALUMNI_KEY] = JSON.stringify(ALUMNI);
     s[WHY_KEY] = JSON.stringify(WHY_IMGS);
+    s[NAV_KEY] = JSON.stringify(NAV);
     return s;
   }
   async function saveFile(name, text) {
@@ -2399,8 +2639,24 @@ tailwind.config = { theme: { extend: { colors: {
         const t = await r2.json().catch(() => ({}));
         throw new Error(r2.status === 404 ? 'Token tidak boleh menulis ke repo ini. Pastikan izin Contents = Read and write dan repo ini dipilih pada token. Periksa juga kolom Lokasi file (folder) bila index.html ada di dalam subfolder.' : r2.status === 409 ? 'Konflik versi. Coba klik Terbitkan sekali lagi.' : r2.status === 422 ? 'GitHub menolak: ' + (t.message || '') : 'GitHub: ' + (t.message || r2.status));
       }
+      let favNote = '';
+      if (FAV_PNG) {
+        try {
+          const dir = g.path.includes('/') ? g.path.replace(/[^/]*$/, '') : '';
+          const fapi = 'https://api.github.com/repos/' + encodeURIComponent(g.owner) + '/' + encodeURIComponent(g.repo) + '/contents/' + (dir + 'favicon.png').split('/').map(encodeURIComponent).join('/');
+          const f1 = await fetch(fapi + '?ref=' + encodeURIComponent(g.branch) + '&t=' + Date.now(), { headers, cache: 'no-store' });
+          let fsha, same = false;
+          if (f1.ok) { const fm = await f1.json(); fsha = fm.sha; same = typeof fm.content === 'string' && fm.content.replace(/\s/g, '') === FAV_PNG; }
+          if (!same) {
+            const fb = { message: 'Perbarui ikon website (favicon)', content: FAV_PNG, branch: g.branch };
+            if (fsha) fb.sha = fsha;
+            const f2 = await fetch(fapi, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: JSON.stringify(fb) });
+            if (!f2.ok) favNote = ' Ikon favicon.png gagal dikirim.';
+          }
+        } catch (e) { favNote = ' Ikon favicon.png gagal dikirim.'; }
+      }
       const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      ghStatus('Berhasil terkirim ke GitHub pukul ' + waktu + '. Tunggu 1-2 menit sampai EdgeOne selesai deploy, lalu muat ulang website di HP.');
+      ghStatus('Berhasil terkirim ke GitHub pukul ' + waktu + '.' + favNote + ' Tunggu 1-2 menit sampai EdgeOne selesai deploy, lalu muat ulang website di HP.');
       showToast('Terkirim ke GitHub. Website akan diperbarui sebentar lagi.', 'success');
     } catch (e) {
       const msg = (e && e.message) ? e.message : 'Gagal terhubung ke GitHub.';
@@ -2431,9 +2687,11 @@ tailwind.config = { theme: { extend: { colors: {
 
   // Menerapkan semua konten tersimpan ke tampilan (dipanggil saat buka, dan lagi saat konten terbit selesai dimuat)
   function initContent() {
+    loadNav();
+    applyNav();
     ACT_KEYS.forEach(k => {
-      document.getElementById('act-title-' + k).textContent = ACT_DEFAULT[k][0];
-      document.getElementById('act-desc-' + k).textContent = ACT_DEFAULT[k][1];
+      document.getElementById('act-title-' + k).textContent = getActDefault(k)[0];
+      document.getElementById('act-desc-' + k).textContent = getActDefault(k)[1];
     });
     restore();
     try {
@@ -2446,7 +2704,7 @@ tailwind.config = { theme: { extend: { colors: {
     } catch (e) {}
     try {
       const lg = JSON.parse(getStore(LOGO_KEY) || 'null');
-      if (lg) ['site', 'campus'].forEach(k => { if (typeof lg[k] === 'string' && lg[k].startsWith('data:image/')) LOGOS[k] = lg[k]; });
+      if (lg) ['site', 'campus', 'icon'].forEach(k => { if (typeof lg[k] === 'string' && lg[k].startsWith('data:image/')) LOGOS[k] = lg[k]; });
     } catch (e) {}
     try {
       const al = JSON.parse(getStore(ALUMNI_KEY) || 'null');
@@ -2577,7 +2835,8 @@ tailwind.config = { theme: { extend: { colors: {
     MISI = document.getElementById('edit-misi').value.split('\n').map(s => s.trim()).filter(Boolean);
     renderMisi();
 
-    // Kegiatan Mahasiswa
+    // Menu & submenu, lalu Kegiatan
+    if (!commitNav()) warn = warn || 'pengaturan menu terlalu besar untuk disimpan';
     syncCaptions();
     ACT_KEYS.forEach(k => {
       document.getElementById('act-title-' + k).textContent = document.getElementById('edit-act-title-' + k).value;
