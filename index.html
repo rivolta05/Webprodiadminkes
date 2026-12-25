@@ -66,6 +66,14 @@ tailwind.config = { theme: { extend: { colors: {
 </header>
 
 <main>
+<!-- TEKS BERJALAN INFO TERKINI (semua halaman selain Beranda) -->
+<div id="info-ticker" class="ticker hidden bg-maroon-800 text-gold-400 overflow-hidden border-b border-maroon-900" role="marquee" aria-label="Informasi terkini">
+  <div class="flex items-stretch">
+    <span class="flex-shrink-0 bg-gold-400 text-maroon-900 text-xs font-extrabold uppercase tracking-wider px-3 flex items-center z-10"><i class="fa-solid fa-bullhorn mr-1.5"></i>Info Terkini</span>
+    <div class="overflow-hidden flex-1"><div id="ticker2-track" class="ticker-track py-2 text-sm font-semibold"></div></div>
+  </div>
+  <span id="ticker2-text" class="hidden">Informasi Terkini: Pendaftaran Mahasiswa Baru (PMB) TA 2027/2028 Program Studi Sarjana Administrasi Kesehatan STIKES Bethesda Tomohon telah dibuka. Informasi lengkap dapat dilihat pada menu PMB dan Kontak.</span>
+</div>
 <!-- BERANDA -->
 <section id="page-beranda" class="page active">
   <div class="ticker bg-gold-400 text-maroon-900 overflow-hidden border-b border-gold-500/40" role="marquee" aria-label="Informasi berjalan">
@@ -549,6 +557,11 @@ tailwind.config = { theme: { extend: { colors: {
         <div>
           <label class="block text-xs font-semibold text-gray-700 mb-1">Teks berjalan di bawah menu (hanya tampil di Beranda)</label>
           <textarea id="edit-ticker-text" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Teks berjalan "Info Terkini" (tampil di semua halaman selain Beranda, bergerak kanan ke kiri)</label>
+          <textarea id="edit-ticker2-text" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" placeholder="Tulis informasi terkini. Kosongkan untuk menyembunyikan."></textarea>
+          <p class="text-[11px] text-gray-400 mt-1">Kosongkan kolom ini bila tidak ingin menampilkan teks berjalan di halaman selain Beranda.</p>
         </div>
         <div class="space-y-3 pt-2 border-t">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Bagian &quot;Mengapa Adminkes Bethesda?&quot;</h5>
@@ -1218,7 +1231,7 @@ tailwind.config = { theme: { extend: { colors: {
   const TEXT_IDS = ['site-title-main','site-title-sub','hero-title','hero-desc','kaprodi-name','sambutan-text',
     'pmb-syarat-intro','pmb-jalur-intro','brosur-desc'];
   const IMG_IDS = ['dosen-img-1','brosur-img'];
-  TEXT_IDS.push('visi-text', 'alumni-intro', 'hero-badge', 'ticker-text', 'why-heading');
+  TEXT_IDS.push('visi-text', 'alumni-intro', 'hero-badge', 'ticker-text', 'ticker2-text', 'why-heading');
   for (let i = 1; i <= 3; i++) TEXT_IDS.push('why-title-' + i, 'why-desc-' + i);
   for (let i = 1; i <= 4; i++) TEXT_IDS.push('stat-val-' + i, 'stat-label-' + i, 'stat-desc-' + i);
   for (let i = 1; i <= N_NEWS; i++) { TEXT_IDS.push('news-tag-' + i, 'news-title-' + i, 'news-desc-' + i); IMG_IDS.push('gallery-img-' + i); }
@@ -1308,7 +1321,9 @@ tailwind.config = { theme: { extend: { colors: {
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === navKey));
     closeNavMenus();
     document.getElementById('mobile-menu').classList.add('hidden');
-    if (name === 'beranda') buildTicker();
+    const it = document.getElementById('info-ticker');
+    if (it) it.classList.toggle('hidden', name === 'beranda' || !document.getElementById('ticker2-text').textContent.trim());
+    buildTicker();
     window.scrollTo({ top: 0 });
   }
   showPage('beranda');
@@ -1488,6 +1503,7 @@ tailwind.config = { theme: { extend: { colors: {
     document.getElementById('vis-admin-counts').textContent = `Hitungan saat ini (${countsFrom}): ${VIS.l1} ${COUNTS.lokal} | ${VIS.l2} ${COUNTS.nasional} | ${VIS.l3} ${COUNTS.luar}`;
     document.getElementById('edit-hero-badge').value = document.getElementById('hero-badge').textContent.trim();
     document.getElementById('edit-ticker-text').value = document.getElementById('ticker-text').textContent.trim();
+    document.getElementById('edit-ticker2-text').value = document.getElementById('ticker2-text').textContent.trim();
     document.getElementById('edit-why-heading').value = document.getElementById('why-heading').textContent.trim();
     for (let i = 1; i <= 3; i++) {
       document.getElementById(`edit-why-title-${i}`).value = document.getElementById(`why-title-${i}`).textContent.trim();
@@ -1822,9 +1838,16 @@ tailwind.config = { theme: { extend: { colors: {
 
   // ---------- Teks berjalan (hanya Beranda; bergerak kiri ke kanan) ----------
   function buildTicker() {
-    const track = document.getElementById('ticker-track');
-    const txt = document.getElementById('ticker-text').textContent.trim();
+    const home = document.getElementById('page-beranda').classList.contains('active');
+    fillTicker(document.getElementById('ticker-track'), document.getElementById('ticker-text').textContent.trim(), home);
+    const it = document.getElementById('info-ticker');
+    const t2 = document.getElementById('ticker2-text').textContent.trim();
+    if (it) it.classList.toggle('hidden', home || !t2);
+    fillTicker(document.getElementById('ticker2-track'), t2, !home && !!t2);
+  }
+  function fillTicker(track, txt, visible) {
     track.replaceChildren();
+    if (!visible) return;
     if (!txt) return;
     const mk = () => { const s = document.createElement('span'); s.className = 'pr-16'; s.textContent = txt; return s; };
     const first = mk();
@@ -1841,7 +1864,7 @@ tailwind.config = { theme: { extend: { colors: {
     track.style.animationDuration = Math.max(12, (w * k) / 60) + 's'; // kecepatan normal, sekitar 60 px/detik
   }
   let tickerTimer;
-  window.addEventListener('resize', () => { clearTimeout(tickerTimer); tickerTimer = setTimeout(() => { if (document.getElementById('page-beranda').classList.contains('active')) buildTicker(); }, 250); });
+  window.addEventListener('resize', () => { clearTimeout(tickerTimer); tickerTimer = setTimeout(() => { buildTicker(); }, 250); });
 
   // ---------- Foto "Mengapa Adminkes Bethesda?" ----------
   const WHY_KEY = 'adminkes-bethesda-why-v1';
@@ -2821,6 +2844,7 @@ tailwind.config = { theme: { extend: { colors: {
     renderVisitors();
     document.getElementById('hero-badge').textContent = document.getElementById('edit-hero-badge').value;
     document.getElementById('ticker-text').textContent = document.getElementById('edit-ticker-text').value;
+    document.getElementById('ticker2-text').textContent = document.getElementById('edit-ticker2-text').value;
     buildTicker();
     document.getElementById('why-heading').textContent = document.getElementById('edit-why-heading').value;
     for (let i = 1; i <= 3; i++) {
