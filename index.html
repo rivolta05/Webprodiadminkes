@@ -465,7 +465,22 @@ tailwind.config = { theme: { extend: { colors: {
 </footer>
 
 <!-- MODAL ADMIN -->
-<div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-start md:items-center justify-center p-3 overflow-y-auto">
+<div id="maint-overlay" class="hidden fixed inset-0 z-[90] bg-gradient-to-br from-maroon-900 via-maroon-800 to-maroon-700 text-white overflow-y-auto" role="alertdialog" aria-labelledby="maint-title">
+  <div class="min-h-full flex flex-col items-center justify-center text-center px-5 py-10">
+    <img id="maint-logo" alt="Logo prodi" class="w-24 h-24 sm:w-28 sm:h-28 object-contain mb-5">
+    <div class="text-gold-400 text-4xl mb-3"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+    <h1 id="maint-title" class="text-2xl sm:text-4xl font-extrabold mb-4"></h1>
+    <p id="maint-text" class="max-w-2xl text-sm sm:text-base leading-relaxed text-white/90 whitespace-pre-line mb-7"></p>
+    <div class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-3">Contact Center Admin</div>
+    <div class="flex flex-col sm:flex-row gap-3 items-center justify-center">
+      <a id="maint-wa" target="_blank" rel="noopener" class="hidden bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-3 rounded-xl text-sm"><i class="fa-brands fa-whatsapp mr-2"></i><span></span></a>
+      <a id="maint-email" target="_blank" rel="noopener" class="hidden bg-white text-maroon-800 hover:bg-gold-400 font-bold px-5 py-3 rounded-xl text-sm"><i class="fa-solid fa-envelope mr-2"></i><span></span></a>
+    </div>
+    <p class="mt-10 text-[11px] text-white/60">&copy; 2027 Prodi Administrasi Kesehatan STIKES Bethesda Tomohon</p>
+    <button type="button" onclick="openAdmin()" class="mt-2 text-[11px] text-white/40 hover:text-white underline">Login Admin</button>
+  </div>
+</div>
+<div id="admin-modal" class="hidden fixed inset-0 z-[100] bg-black/60 flex items-start md:items-center justify-center p-3 overflow-y-auto">
   <div id="admin-card" class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl my-4 relative">
     <button onclick="closeAdmin()" aria-label="Tutup" class="absolute top-3 right-4 text-gray-400 hover:text-gray-700 text-xl z-10"><i class="fa-solid fa-xmark"></i></button>
 
@@ -1104,6 +1119,20 @@ tailwind.config = { theme: { extend: { colors: {
       <div id="admin-tab-kontak" class="admin-tab-content hidden space-y-3">
         <p class="text-xs text-gray-500">Perbarui uraian PMB, brosur, dan informasi kontak yang tampil di website.</p>
 
+        <div class="p-3 rounded-xl border-2 border-amber-300 bg-amber-50 space-y-2">
+          <h5 class="font-bold text-xs text-maroon-800 uppercase"><i class="fa-solid fa-screwdriver-wrench mr-1"></i>Mode Pemeliharaan Website</h5>
+          <p id="maint-status" class="text-xs font-bold"></p>
+          <input type="text" id="edit-maint-title" placeholder="Judul pengumuman" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
+          <textarea id="edit-maint-text" rows="4" placeholder="Teks pengumuman pemeliharaan" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white"></textarea>
+          <p class="text-[11px] font-semibold text-gray-600">Contact center admin (tampil di bawah pengumuman, bisa diklik)</p>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input type="text" id="edit-maint-wa" placeholder="Nomor WhatsApp admin (kosong = pakai kontak website)" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
+            <input type="text" id="edit-maint-email" placeholder="Email admin (kosong = pakai kontak website)" class="w-full px-3 py-1.5 border rounded-lg text-xs bg-white">
+          </div>
+          <button type="button" id="maint-toggle-btn" onclick="toggleMaintenance()" class="w-full font-bold py-2.5 rounded-xl text-sm text-white"></button>
+          <p class="text-[11px] text-gray-500 leading-relaxed">Saat aktif, seluruh halaman website terkunci dan pengunjung hanya melihat pengumuman ini. Admin tetap dapat masuk lewat tautan kecil "Login Admin" di layar pemeliharaan, lalu membuka kembali website dari tombol ini. Agar berlaku untuk semua pengunjung, perubahan harus <b>Terbitkan</b> (otomatis bila pengaturan GitHub sudah diisi). Kunci ini hanya tampilan; bukan pengaman data.</p>
+        </div>
+
         <div class="p-3 bg-gray-50 rounded-xl border space-y-2">
           <h5 class="font-bold text-xs text-maroon-800 uppercase">Persyaratan Pendaftaran</h5>
           <input type="text" id="edit-pmb-syarat-intro" placeholder="Kalimat pengantar persyaratan" class="w-full px-3 py-1.5 border rounded-lg text-xs">
@@ -1217,7 +1246,7 @@ tailwind.config = { theme: { extend: { colors: {
 </div>
 
 <!-- TOAST -->
-<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-lg text-sm font-semibold text-white shadow-lg"></div>
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-lg text-sm font-semibold text-white shadow-lg"></div>
 
 <script>
   // Kata sandi disimpan sebagai hash SHA-256 (bukan teks asli)
@@ -1271,6 +1300,7 @@ tailwind.config = { theme: { extend: { colors: {
     { d: '2026-11-25', p: true }, { d: '2026-11-18', p: true }, { d: '2026-11-10', p: true }
   ];
   // Kontak: teks tampilan + link (link kosong = dibuat otomatis)
+  let MAINT = { on: false, title: 'Website Sedang Dalam Pemeliharaan', text: 'Mohon maaf, website Program Studi Sarjana Administrasi Kesehatan STIKES Bethesda Tomohon sedang dalam pemeliharaan untuk peningkatan layanan. Silakan kembali beberapa saat lagi.', wa: '', email: '' };
   let CONTACT = { wa: '+62 812-3456-7890', waUrl: '', email: 'adminkes@stikesbethesdatomohon.ac.id', emailUrl: '' };
 
   // Dosen: link akun & jabatan fungsional
@@ -1333,7 +1363,7 @@ tailwind.config = { theme: { extend: { colors: {
   function showToast(msg, type) {
     const t = document.getElementById('toast');
     t.textContent = msg;
-    t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-lg text-sm font-semibold text-white shadow-lg ' + (type === 'error' ? 'bg-red-600' : 'bg-green-600');
+    t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-lg text-sm font-semibold text-white shadow-lg ' + (type === 'error' ? 'bg-red-600' : 'bg-green-600');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
   }
@@ -1431,10 +1461,51 @@ tailwind.config = { theme: { extend: { colors: {
     if (CONTACT.emailUrl && validLink(CONTACT.emailUrl, true)) return CONTACT.emailUrl;
     return CONTACT.email.includes('@') ? 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT.email.trim()) : '';
   }
+  // ---------- Mode pemeliharaan ----------
+  function renderMaint() {
+    const ov = document.getElementById('maint-overlay');
+    document.getElementById('maint-title').textContent = MAINT.title;
+    document.getElementById('maint-text').textContent = MAINT.text;
+    document.getElementById('maint-logo').src = document.getElementById('site-logo').src;
+    const wNum = MAINT.wa.trim(), eMail = MAINT.email.trim();
+    let wUrl = '', wLabel = '';
+    if (wNum) { let dg = wNum.replace(/\D/g, ''); if (dg.startsWith('0')) dg = '62' + dg.slice(1); wUrl = dg ? 'https://wa.me/' + dg : ''; wLabel = wNum; }
+    else { wUrl = waHref(); wLabel = CONTACT.wa; }
+    let eUrl = '', eLabel = '';
+    if (eMail) { eUrl = eMail.includes('@') ? 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(eMail) : ''; eLabel = eMail; }
+    else { eUrl = emailHref(); eLabel = CONTACT.email; }
+    const setLink = (id, url, label) => { const a = document.getElementById(id); a.classList.toggle('hidden', !url); if (url) { a.href = url; a.querySelector('span').textContent = label; } else a.removeAttribute('href'); };
+    setLink('maint-wa', wUrl, wLabel); setLink('maint-email', eUrl, eLabel);
+    ov.classList.toggle('hidden', !MAINT.on);
+    document.body.style.overflow = MAINT.on ? 'hidden' : '';
+    const st = document.getElementById('maint-status'), bt = document.getElementById('maint-toggle-btn');
+    if (st) { st.textContent = MAINT.on ? 'STATUS: WEBSITE SEDANG TERKUNCI (mode pemeliharaan aktif)' : 'STATUS: Website terbuka normal'; st.className = 'text-xs font-bold ' + (MAINT.on ? 'text-red-700' : 'text-green-700'); }
+    if (bt) { bt.textContent = MAINT.on ? 'Buka Kembali Website' : 'Aktifkan Mode Pemeliharaan'; bt.className = 'w-full font-bold py-2.5 rounded-xl text-sm text-white ' + (MAINT.on ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'); }
+  }
+  function readMaintFields() {
+    const v = id => document.getElementById(id).value.trim();
+    MAINT.title = v('edit-maint-title') || 'Website Sedang Dalam Pemeliharaan';
+    MAINT.text = document.getElementById('edit-maint-text').value.trim() || 'Website sedang dalam pemeliharaan. Silakan kembali beberapa saat lagi.';
+    MAINT.wa = v('edit-maint-wa'); MAINT.email = v('edit-maint-email');
+  }
+  async function toggleMaintenance() {
+    readMaintFields();
+    MAINT.on = !MAINT.on;
+    persist(); renderMaint();
+    let g = {};
+    try { g = JSON.parse(localStorage.getItem(GH_KEY) || '{}') || {}; } catch (e) {}
+    if (g.owner && g.repo && g.token) {
+      showToast(MAINT.on ? 'Mode pemeliharaan aktif. Mengirim ke GitHub...' : 'Website dibuka kembali. Mengirim ke GitHub...', 'success');
+      await publishToGithub();
+    } else {
+      showToast((MAINT.on ? 'Website terkunci di browser ini.' : 'Website dibuka kembali di browser ini.') + ' Klik Terbitkan agar berlaku untuk semua pengunjung.', 'success');
+    }
+  }
   function renderContact() {
     const wa = waHref(), em = emailHref();
     document.querySelectorAll('.contact-wa').forEach(e => { e.textContent = CONTACT.wa; if (wa) e.href = wa; else e.removeAttribute('href'); });
     document.querySelectorAll('.contact-email').forEach(e => { e.textContent = CONTACT.email; if (em) e.href = em; else e.removeAttribute('href'); });
+    renderMaint();
   }
 
   function populateAdminFields() {
@@ -1526,6 +1597,11 @@ tailwind.config = { theme: { extend: { colors: {
     document.getElementById('edit-brosur-url').value = brosurUrl;
 
     // Kontak
+    document.getElementById('edit-maint-title').value = MAINT.title;
+    document.getElementById('edit-maint-text').value = MAINT.text;
+    document.getElementById('edit-maint-wa').value = MAINT.wa;
+    document.getElementById('edit-maint-email').value = MAINT.email;
+    renderMaint();
     document.getElementById('edit-contact-wa').value = CONTACT.wa;
     document.getElementById('edit-contact-wa-link').value = CONTACT.waUrl;
     document.getElementById('edit-contact-email').value = CONTACT.email;
@@ -1654,6 +1730,7 @@ tailwind.config = { theme: { extend: { colors: {
     const site = document.getElementById('site-logo'), campus = document.getElementById('campus-logo-img');
     if (LOGOS.site) site.src = LOGOS.site;
     campus.src = LOGOS.campus || LOGOS.site || site.src;
+    const ml = document.getElementById('maint-logo'); if (ml) ml.src = site.src;
     applyFavicon();
   }
   // Ikon tab browser: diperkecil lewat canvas agar ringan; PNG-nya juga dikirim sebagai favicon.png saat Terbitkan
@@ -2190,7 +2267,7 @@ tailwind.config = { theme: { extend: { colors: {
 
   // Penyimpanan di browser (opsional, aman jika gagal)
   function mainData() {
-    const data = { pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, dosen: DOSEN, misi: MISI, foot: FOOT, vis: VIS, text: {}, img: {} };
+    const data = { maint: MAINT, pmb: PMB, brosurUrl: brosurUrl, news: NEWS, contact: CONTACT, dosen: DOSEN, misi: MISI, foot: FOOT, vis: VIS, text: {}, img: {} };
     TEXT_IDS.forEach(id => { const el = document.getElementById(id); if (el) data.text[id] = el.textContent; });
     IMG_IDS.forEach(id => { const s = document.getElementById(id).src; if (s.startsWith('data:image/') && !s.startsWith('data:image/svg+xml')) data.img[id] = s; });
     return data;
@@ -2208,6 +2285,10 @@ tailwind.config = { theme: { extend: { colors: {
       if (data.contact && typeof data.contact.wa === 'string' && typeof data.contact.email === 'string') {
         CONTACT = Object.assign(CONTACT, data.contact);
       } else if (data.wa && data.email) { CONTACT.wa = data.wa; CONTACT.email = data.email; }
+      if (data.maint && typeof data.maint === 'object') {
+        ['title', 'text', 'wa', 'email'].forEach(k => { if (typeof data.maint[k] === 'string') MAINT[k] = data.maint[k]; });
+        MAINT.on = data.maint.on === true;
+      }
       if (data.foot && typeof data.foot === 'object') ['ig', 'fb', 'tt', 'yt', 'mapQuery', 'mapLink'].forEach(k => { if (typeof data.foot[k] === 'string') FOOT[k] = data.foot[k]; });
       if (data.vis && typeof data.vis === 'object') {
         ['title', 'l1', 'l2', 'l3', 'total', 'note', 'url'].forEach(k => { if (typeof data.vis[k] === 'string') VIS[k] = data.vis[k]; });
@@ -2683,6 +2764,7 @@ tailwind.config = { theme: { extend: { colors: {
       showToast('Terkirim ke GitHub. Website akan diperbarui sebentar lagi.', 'success');
     } catch (e) {
       const msg = (e && e.message) ? e.message : 'Gagal terhubung ke GitHub.';
+      showToast('Gagal menerbitkan: ' + msg.slice(0, 90), 'error');
       ghStatus(/Failed to fetch|NetworkError|Load failed/i.test(msg) ? 'Tidak bisa terhubung ke GitHub. Periksa internet. (Fitur ini hanya berjalan di website yang di-hosting sendiri, bukan di pratinjau artifact.)' : msg, true);
     } finally {
       btn.disabled = false; btn.innerHTML = old;
@@ -2896,6 +2978,7 @@ tailwind.config = { theme: { extend: { colors: {
     else CONTACT.waUrl = waUrl;
     if (emailUrl && !validLink(emailUrl, true)) warn = warn || 'Link email harus diawali https:// atau mailto:';
     else CONTACT.emailUrl = emailUrl;
+    readMaintFields();
     renderContact();
 
     persist();
